@@ -279,7 +279,7 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .gift__reveal[hidden] { display: none; }
 .gift__reveal p { margin: 0; color: #d6d9cd; font-family: var(--font-display); font-size: 17px; line-height: 1.6; }
 .gift__reveal span { color: var(--color-gold); }
-.gift__lottery { margin-top: 16px; border: 1px solid rgb(233 199 119 / 74%); border-radius: 12px; padding: 16px; background: linear-gradient(135deg, rgb(255 241 204 / 96%), rgb(210 171 99 / 95%)); box-shadow: inset 0 0 0 4px rgb(255 255 255 / 23%), 0 12px 24px rgb(0 0 0 / 28%); color: #56371f; }
+.gift__lottery { position: relative; z-index: 1; margin: 16px auto 50%; border: 1px solid rgb(233 199 119 / 74%); border-radius: 12px; padding: 16px; background: linear-gradient(135deg, rgb(255 241 204 / 96%), rgb(210 171 99 / 95%)); box-shadow: inset 0 0 0 4px rgb(255 255 255 / 23%), 0 12px 24px rgb(0 0 0 / 28%), 0 0 28px rgb(255 221 143 / 62%), 0 0 64px rgb(255 205 102 / 30%); color: #56371f; transform: scale(1.5); transform-origin: top center; }
 .gift__lottery--vanishing { animation: gift-lottery-vanish .9s cubic-bezier(.55,.05,.8,.4) both; pointer-events: none; }
 .gift__lottery[hidden], .gift__chocolate-reward[hidden] { display: none; }
 .gift__lottery .gift__lottery-title { color: #57351b; font-family: var(--font-display); font-size: clamp(20px, 4vw, 27px); font-weight: 600; }
@@ -359,7 +359,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @keyframes gift-coffee-pop { 0%, 8% { opacity: 0; transform: translate(-50%, calc(-50% + 36px)) scale(.7) rotate(-4deg); } 18%, 76% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); } 100% { opacity: 0; transform: translate(-50%, calc(-50% - 24px)) scale(.94) rotate(3deg); } }
 @keyframes gift-letter-point { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
 @keyframes gift-next-prompt { 0%, 100% { opacity: .76; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, -6px); } }
-@keyframes gift-lottery-vanish { 0% { opacity: 1; transform: scale(1) rotate(0); filter: brightness(1); clip-path: inset(0 round 12px); } 35% { opacity: 1; transform: scale(1.04) rotate(1deg); filter: brightness(1.7); } 100% { opacity: 0; transform: translateY(-42px) scale(.72) rotate(-7deg); filter: blur(7px) brightness(2); clip-path: inset(48% 20% 48% round 50%); } }
+@keyframes gift-lottery-vanish { 0% { opacity: 1; transform: scale(1.5) rotate(0); filter: brightness(1); clip-path: inset(0 round 12px); } 35% { opacity: 1; transform: scale(1.56) rotate(1deg); filter: brightness(1.7); } 100% { opacity: 0; transform: translateY(-42px) scale(1.08) rotate(-7deg); filter: blur(7px) brightness(2); clip-path: inset(48% 20% 48% round 50%); } }
 @keyframes gift-finale-arrive { from { opacity: 0; transform: translateY(18px) scale(.84); } 65% { opacity: 1; transform: translateY(-4px) scale(1.04); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes kittens-pop { from { opacity: 0; transform: translateX(-50%) translateY(28px) scale(.8); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
 @keyframes coffee-rise { from { opacity: 0; transform: translate(15px, 12px) scale(.75); } to { opacity: 1; transform: translate(0) scale(1); } }
@@ -431,7 +431,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .gift__letter-prompt { gap: 8px; font-size: 16px; }
   .gift__letter-arrow { font-size: 42px; }
   .gift__letter-icon { font-size: 50px; }
-  .gift__lottery { padding: 12px; }
+  .gift__lottery { width: 64%; margin-bottom: 32%; padding: 10px; }
   .gift__lottery-attempts { gap: 6px; }
   .gift__lottery-attempt { min-height: 62px; padding: 6px 4px; font-size: 10px; }
   .gift__chocolate-button { width: min(100%, 520px); }

@@ -101,31 +101,114 @@ const chocolateReward = document.querySelector<HTMLElement>('[data-chocolate-rew
 const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocolate]');
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
-const giftOpenSound = document.querySelector<HTMLAudioElement>('[data-gift-open-sound]');
+const kittenPurrSound = document.querySelector<HTMLAudioElement>('[data-kitten-purr-sound]');
+let giftAudioContext: AudioContext | undefined;
+let giftOpenSoundSource: AudioBufferSourceNode | undefined;
+let giftOpenSoundGeneration = 0;
 let giftShakeTimer: number | undefined;
 let giftContentTimer: number | undefined;
 let giftFinaleTimer: number | undefined;
 let giftStage = 0;
 let chocolateBites = 0;
 
-const playGiftOpenSound = (skipSilence = false) => {
-  if (!giftOpenSound) return;
+const playGiftOpenSound = () => {
+  const AudioContextConstructor = window.AudioContext;
+  if (!AudioContextConstructor) return;
 
-  giftOpenSound.pause();
-  giftOpenSound.currentTime = skipSilence ? 1 : 0;
-  void giftOpenSound.play().catch(() => {});
+  cancelGiftOpenSound();
+  const generation = giftOpenSoundGeneration;
+  giftAudioContext ??= new AudioContextConstructor();
+  const context = giftAudioContext;
+  const playChime = () => {
+    if (generation !== giftOpenSoundGeneration) return;
+
+    const duration = 1.8;
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+    const samples = buffer.getChannelData(0);
+    const notes = [
+      { frequency: 523.25, start: 0, volume: .28 },
+      { frequency: 659.25, start: .14, volume: .24 },
+      { frequency: 783.99, start: .28, volume: .21 },
+      { frequency: 1046.5, start: .42, volume: .17 },
+    ];
+
+    notes.forEach(({ frequency, start, volume }) => {
+      const startFrame = Math.floor(start * context.sampleRate);
+      for (let frame = startFrame; frame < samples.length; frame += 1) {
+        const time = (frame - startFrame) / context.sampleRate;
+        const envelope = (1 - Math.exp(-time * 85)) * Math.exp(-time * 3.8);
+        const tone = Math.sin(2 * Math.PI * frequency * time)
+          + .22 * Math.sin(2 * Math.PI * frequency * 2.01 * time)
+          + .08 * Math.sin(2 * Math.PI * frequency * 3.97 * time);
+        samples[frame] += volume * envelope * tone;
+      }
+    });
+
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    gain.gain.value = .55;
+    source.connect(gain);
+    gain.connect(context.destination);
+    source.onended = () => {
+      if (giftOpenSoundSource === source) giftOpenSoundSource = undefined;
+    };
+    giftOpenSoundSource = source;
+    source.start();
+  };
+
+  if (context.state === 'suspended') {
+    void context.resume().then(playChime).catch(() => {});
+  } else {
+    playChime();
+  }
 };
 
 const cancelGiftOpenSound = () => {
-  if (!giftOpenSound) return;
+  giftOpenSoundGeneration += 1;
+  if (!giftOpenSoundSource) return;
 
-  giftOpenSound.pause();
-  giftOpenSound.currentTime = 0;
+  giftOpenSoundSource.onended = null;
+  try {
+    giftOpenSoundSource.stop();
+  } catch {
+    // The sound may already have finished.
+  }
+  giftOpenSoundSource.disconnect();
+  giftOpenSoundSource = undefined;
+};
+
+const stopKittenPurrSound = () => {
+  if (!kittenPurrSound) return;
+
+  kittenPurrSound.pause();
+  kittenPurrSound.currentTime = 0;
+  kittenPurrSound.volume = 0;
+};
+
+const prepareKittenPurrSound = () => {
+  if (!kittenPurrSound) return;
+
+  kittenPurrSound.pause();
+  kittenPurrSound.currentTime = 0;
+  kittenPurrSound.volume = 0;
+  void kittenPurrSound.play().catch(() => {});
+};
+
+const startKittenPurrSound = () => {
+  if (!kittenPurrSound) return;
+
+  if (kittenPurrSound.paused) {
+    kittenPurrSound.currentTime = 0;
+    void kittenPurrSound.play().catch(() => {});
+  }
+  kittenPurrSound.volume = .4;
 };
 
 const resetGiftSurprise = () => {
   window.clearTimeout(giftContentTimer);
   window.clearTimeout(giftFinaleTimer);
+  stopKittenPurrSound();
   giftContentTimer = undefined;
   giftFinaleTimer = undefined;
   giftStage = 0;
@@ -164,6 +247,7 @@ const showGiftContent = (stage: number) => {
 
   window.clearTimeout(giftContentTimer);
   giftContentTimer = undefined;
+  if (stage !== 1) stopKittenPurrSound();
   giftStage = stage;
   gift.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-letter');
   if (giftNextPrompt) giftNextPrompt.hidden = true;
@@ -171,6 +255,7 @@ const showGiftContent = (stage: number) => {
 
   if (stage === 1) {
     gift.classList.add('gift--show-kittens');
+    startKittenPurrSound();
     giftButton.setAttribute('aria-label', 'Пропустить котят и показать кофе');
     giftHint.textContent = 'Пушистые котята появились! Следующий сюрприз — по нажатию на «Жми Жми».';
   } else if (stage === 2) {
@@ -187,6 +272,7 @@ const showGiftContent = (stage: number) => {
 
   giftContentTimer = window.setTimeout(() => {
     if (giftStage !== stage || giftButton.getAttribute('aria-expanded') !== 'true') return;
+    if (stage === 1) stopKittenPurrSound();
     gift.classList.remove(stage === 1 ? 'gift--show-kittens' : 'gift--show-coffee');
     giftContentTimer = undefined;
     if (giftNextPrompt) giftNextPrompt.hidden = false;
@@ -205,6 +291,7 @@ giftButton?.addEventListener('click', () => {
     window.clearTimeout(giftShakeTimer);
     giftShakeTimer = undefined;
     cancelGiftOpenSound();
+    stopKittenPurrSound();
     giftButton.setAttribute('aria-label', 'Открыть подарок');
     giftHint.textContent = 'Нажми на коробочку, чтобы начать снова';
     return;
@@ -226,7 +313,6 @@ giftButton?.addEventListener('click', () => {
   }
 
   const openGift = () => {
-    resetGiftSurprise();
     gift.classList.remove('gift--shaking');
     gift.classList.add('gift--open');
     giftButton.setAttribute('aria-expanded', 'true');
@@ -234,8 +320,10 @@ giftButton?.addEventListener('click', () => {
   };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  resetGiftSurprise();
+  prepareKittenPurrSound();
   if (reduceMotion) {
-    playGiftOpenSound(true);
+    playGiftOpenSound();
     openGift();
     return;
   }
