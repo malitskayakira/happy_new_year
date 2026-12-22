@@ -12,12 +12,12 @@ document.querySelectorAll<HTMLElement>('[data-new-year-year]').forEach((element)
 });
 
 const wishes = [
-  'Пусть в новом году рядом будут те, с кем можно быть собой.',
-  'Пусть смелости хватает на мечты, а времени — на всё, что по-настоящему важно.',
-  'Пусть каждый день приносит хотя бы одну маленькую радость.',
-  'Пусть перемены ведут туда, где тебе станет ещё светлее.',
-  'Пусть в доме будет уютно, на душе — спокойно, а впереди — интересно.',
-  'Пусть всё хорошее, что ты отдаёшь миру, возвращается к тебе вдвойне.',
+  'May the new year bring you people you can be yourself with.',
+  'May you have the courage to dream and time for everything that truly matters.',
+  'May every day bring at least one little joy.',
+  'May every change lead you somewhere brighter.',
+  'May your home be cozy, your heart at peace, and the days ahead full of possibility.',
+  'May all the good you give to the world come back to you twice over.',
 ];
 
 const wishButton = document.querySelector<HTMLButtonElement>('[data-wish-button]');
@@ -66,8 +66,8 @@ bookButton?.addEventListener('click', () => {
     });
     if (bookPrompt) bookPrompt.hidden = false;
     bookButton.setAttribute('aria-expanded', 'false');
-    bookButton.setAttribute('aria-label', 'Открой книгу «Посвящается тебе»');
-    if (bookStatus) bookStatus.textContent = 'Книга закрыта. Нажми, чтобы прочитать её снова.';
+    bookButton.setAttribute('aria-label', 'Open the book dedicated to you');
+    if (bookStatus) bookStatus.textContent = 'The book is closed. Tap to read it again.';
     return;
   }
 
@@ -80,17 +80,18 @@ bookButton?.addEventListener('click', () => {
   bookButton.setAttribute(
     'aria-label',
     currentBookPage === bookPages.length - 1
-      ? 'Закрыть книгу'
-      : `Перевернуть на страницу ${currentBookPage + 2} из ${bookPages.length}`,
+      ? 'Close the book'
+      : `Turn to page ${currentBookPage + 2} of ${bookPages.length}`,
   );
   if (bookStatus) {
-    bookStatus.textContent = `Страница ${currentBookPage + 1} из ${bookPages.length}: ${bookPages[currentBookPage].textContent?.trim()}`;
+    bookStatus.textContent = `Page ${currentBookPage + 1} of ${bookPages.length}: ${bookPages[currentBookPage].textContent?.trim()}`;
   }
 });
 
 const gift = document.querySelector<HTMLElement>('[data-gift]');
 const giftButton = document.querySelector<HTMLButtonElement>('[data-gift-button]');
 const giftHint = document.querySelector<HTMLElement>('[data-gift-hint]');
+const giftOpenSound = document.querySelector<HTMLAudioElement>('[data-gift-open-sound]');
 const giftNextPrompt = document.querySelector<HTMLElement>('[data-gift-next-prompt]');
 const giftReveal = document.querySelector<HTMLElement>('[data-gift-reveal]');
 const giftLetterButton = document.querySelector<HTMLButtonElement>('[data-gift-letter]');
@@ -101,10 +102,11 @@ const chocolateReward = document.querySelector<HTMLElement>('[data-chocolate-rew
 const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocolate]');
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
+const musicReward = document.querySelector<HTMLElement>('[data-music-reward]');
+const musicPlayButton = document.querySelector<HTMLButtonElement>('[data-music-play]');
+const musicVideo = document.querySelector<HTMLElement>('[data-music-video]');
+const musicStatus = document.querySelector<HTMLElement>('[data-music-status]');
 const kittenPurrSound = document.querySelector<HTMLAudioElement>('[data-kitten-purr-sound]');
-let giftAudioContext: AudioContext | undefined;
-let giftOpenSoundSource: AudioBufferSourceNode | undefined;
-let giftOpenSoundGeneration = 0;
 let giftShakeTimer: number | undefined;
 let giftContentTimer: number | undefined;
 let giftFinaleTimer: number | undefined;
@@ -112,70 +114,18 @@ let giftStage = 0;
 let chocolateBites = 0;
 
 const playGiftOpenSound = () => {
-  const AudioContextConstructor = window.AudioContext;
-  if (!AudioContextConstructor) return;
+  if (!giftOpenSound) return;
 
   cancelGiftOpenSound();
-  const generation = giftOpenSoundGeneration;
-  giftAudioContext ??= new AudioContextConstructor();
-  const context = giftAudioContext;
-  const playChime = () => {
-    if (generation !== giftOpenSoundGeneration) return;
-
-    const duration = 1.8;
-    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
-    const samples = buffer.getChannelData(0);
-    const notes = [
-      { frequency: 523.25, start: 0, volume: .28 },
-      { frequency: 659.25, start: .14, volume: .24 },
-      { frequency: 783.99, start: .28, volume: .21 },
-      { frequency: 1046.5, start: .42, volume: .17 },
-    ];
-
-    notes.forEach(({ frequency, start, volume }) => {
-      const startFrame = Math.floor(start * context.sampleRate);
-      for (let frame = startFrame; frame < samples.length; frame += 1) {
-        const time = (frame - startFrame) / context.sampleRate;
-        const envelope = (1 - Math.exp(-time * 85)) * Math.exp(-time * 3.8);
-        const tone = Math.sin(2 * Math.PI * frequency * time)
-          + .22 * Math.sin(2 * Math.PI * frequency * 2.01 * time)
-          + .08 * Math.sin(2 * Math.PI * frequency * 3.97 * time);
-        samples[frame] += volume * envelope * tone;
-      }
-    });
-
-    const source = context.createBufferSource();
-    const gain = context.createGain();
-    source.buffer = buffer;
-    gain.gain.value = .55;
-    source.connect(gain);
-    gain.connect(context.destination);
-    source.onended = () => {
-      if (giftOpenSoundSource === source) giftOpenSoundSource = undefined;
-    };
-    giftOpenSoundSource = source;
-    source.start();
-  };
-
-  if (context.state === 'suspended') {
-    void context.resume().then(playChime).catch(() => {});
-  } else {
-    playChime();
-  }
+  giftOpenSound.currentTime = 0;
+  void giftOpenSound.play().catch(() => {});
 };
 
 const cancelGiftOpenSound = () => {
-  giftOpenSoundGeneration += 1;
-  if (!giftOpenSoundSource) return;
+  if (!giftOpenSound) return;
 
-  giftOpenSoundSource.onended = null;
-  try {
-    giftOpenSoundSource.stop();
-  } catch {
-    // The sound may already have finished.
-  }
-  giftOpenSoundSource.disconnect();
-  giftOpenSoundSource = undefined;
+  giftOpenSound.pause();
+  giftOpenSound.currentTime = 0;
 };
 
 const stopKittenPurrSound = () => {
@@ -218,7 +168,7 @@ const resetGiftSurprise = () => {
   if (giftLetterButton) {
     giftLetterButton.hidden = true;
     giftLetterButton.setAttribute('aria-expanded', 'false');
-    giftLetterButton.setAttribute('aria-label', 'Открыть письмо из подарка');
+    giftLetterButton.setAttribute('aria-label', 'Open the letter from the gift');
   }
   if (giftLottery) {
     giftLottery.hidden = true;
@@ -228,7 +178,7 @@ const resetGiftSurprise = () => {
   chocolateBites = 0;
   lotteryAttempts.forEach((attempt, index) => {
     attempt.disabled = false;
-    attempt.textContent = `Открыть попытку ${index + 1}`;
+    attempt.textContent = `Open slot ${index + 1}`;
     attempt.setAttribute('aria-pressed', 'false');
   });
   if (chocolateReward) chocolateReward.hidden = true;
@@ -237,9 +187,16 @@ const resetGiftSurprise = () => {
     for (let bite = 1; bite <= 3; bite += 1) {
       chocolateButton.classList.remove(`gift__chocolate--bite-${bite}`);
     }
-    chocolateButton.setAttribute('aria-label', 'Съесть шоколад: осталось три укуса');
+    chocolateButton.setAttribute('aria-label', 'Eat the chocolate: three bites left');
   }
-  if (chocolateStatus) chocolateStatus.textContent = 'Нажми на плитку — всего три укуса';
+  if (chocolateStatus) chocolateStatus.textContent = 'Tap the chocolate — just three bites!';
+  if (musicReward) musicReward.hidden = true;
+  if (musicVideo) {
+    musicVideo.replaceChildren();
+    musicVideo.hidden = true;
+  }
+  if (musicPlayButton) musicPlayButton.hidden = false;
+  if (musicStatus) musicStatus.textContent = 'Tap “Play” to start the song.';
 };
 
 const showGiftContent = (stage: number) => {
@@ -256,17 +213,17 @@ const showGiftContent = (stage: number) => {
   if (stage === 1) {
     gift.classList.add('gift--show-kittens');
     startKittenPurrSound();
-    giftButton.setAttribute('aria-label', 'Пропустить котят и показать кофе');
-    giftHint.textContent = 'Пушистые котята появились! Следующий сюрприз — по нажатию на «Жми Жми».';
+    giftButton.setAttribute('aria-label', 'Skip the kittens and show the coffee');
+    giftHint.textContent = 'The fluffy kittens are here! Tap “Tap Tap” for the next surprise.';
   } else if (stage === 2) {
     gift.classList.add('gift--show-coffee');
-    giftButton.setAttribute('aria-label', 'Пропустить кофе и показать письмо');
-    giftHint.textContent = 'Ароматный кофе для тебя! Нажми на «Жми Жми», чтобы достать письмо.';
+    giftButton.setAttribute('aria-label', 'Skip the coffee and show the letter');
+    giftHint.textContent = 'A fragrant coffee just for you! Tap “Tap Tap” to reveal the letter.';
   } else {
     gift.classList.add('gift--show-letter');
-    giftButton.setAttribute('aria-label', 'Закрыть подарок и начать заново');
+    giftButton.setAttribute('aria-label', 'Close the gift and start over');
     if (giftLetterButton) giftLetterButton.hidden = false;
-    giftHint.textContent = 'Письмо уже здесь — нажми на него, чтобы открыть билет.';
+    giftHint.textContent = 'The letter is here — tap it to reveal your ticket.';
     return;
   }
 
@@ -276,10 +233,10 @@ const showGiftContent = (stage: number) => {
     gift.classList.remove(stage === 1 ? 'gift--show-kittens' : 'gift--show-coffee');
     giftContentTimer = undefined;
     if (giftNextPrompt) giftNextPrompt.hidden = false;
-    giftButton.setAttribute('aria-label', stage === 1 ? 'Показать кофе' : 'Показать письмо');
+    giftButton.setAttribute('aria-label', stage === 1 ? 'Show the coffee' : 'Show the letter');
     giftHint.textContent = stage === 1
-      ? 'Котята спрятались. Нажми «Жми Жми» на коробке — появится кофе.'
-      : 'Кофе исчезло. Нажми «Жми Жми» на коробке — появится письмо.';
+      ? 'The kittens have disappeared. Tap “Tap Tap” on the box to reveal the coffee.'
+      : 'The coffee has disappeared. Tap “Tap Tap” on the box to reveal the letter.';
   }, 4_000);
 };
 
@@ -292,19 +249,19 @@ giftButton?.addEventListener('click', () => {
     giftShakeTimer = undefined;
     cancelGiftOpenSound();
     stopKittenPurrSound();
-    giftButton.setAttribute('aria-label', 'Открыть подарок');
-    giftHint.textContent = 'Нажми на коробочку, чтобы начать снова';
+    giftButton.setAttribute('aria-label', 'Open the gift');
+    giftHint.textContent = 'Tap the box to start again.';
     return;
   }
 
   if (giftButton.getAttribute('aria-expanded') === 'true') {
     if (giftStage === 3) {
       giftButton.setAttribute('aria-expanded', 'false');
-      giftButton.setAttribute('aria-label', 'Открыть подарок');
+      giftButton.setAttribute('aria-label', 'Open the gift');
       gift.classList.remove('gift--open');
       giftReveal.hidden = true;
       resetGiftSurprise();
-      giftHint.textContent = 'Подарок закрыт. Нажми на коробочку, чтобы начать заново';
+      giftHint.textContent = 'The gift is closed. Tap the box to start again.';
       return;
     }
 
@@ -330,8 +287,8 @@ giftButton?.addEventListener('click', () => {
 
   playGiftOpenSound();
   gift.classList.add('gift--shaking');
-  giftButton.setAttribute('aria-label', 'Отменить открытие подарка');
-  giftHint.textContent = 'Подарок волнуется… Нажми ещё раз, чтобы отменить';
+  giftButton.setAttribute('aria-label', 'Cancel opening the gift');
+  giftHint.textContent = 'The gift is getting excited… Tap again to cancel.';
   giftShakeTimer = window.setTimeout(() => {
     giftShakeTimer = undefined;
     if (gift.classList.contains('gift--shaking')) openGift();
@@ -344,7 +301,7 @@ giftLetterButton?.addEventListener('click', () => {
   giftLetterButton.hidden = true;
   giftLetterButton.setAttribute('aria-expanded', 'true');
   giftLottery.hidden = false;
-  giftHint && (giftHint.textContent = 'Выбери любую ячейку — и сразу получишь приз!');
+  giftHint && (giftHint.textContent = 'Choose any slot to reveal your prize!');
 });
 
 lotteryAttempts.forEach((attempt, index) => {
@@ -353,12 +310,41 @@ lotteryAttempts.forEach((attempt, index) => {
 
     attempt.disabled = true;
     attempt.setAttribute('aria-pressed', 'true');
-    attempt.textContent = `Попытка ${index + 1} — выигрыш!`;
+    const isMusicPrize = index === 1;
+    attempt.textContent = isMusicPrize ? 'Slot 2 — music prize!' : `Slot ${index + 1} — winner!`;
     lotteryAttempts.forEach((otherAttempt) => { otherAttempt.disabled = true; });
-    chocolateReward.hidden = false;
-    chocolateStatus.textContent = 'Ты выиграл! Нажимай на шоколад — съедим его за три укуса.';
-    giftHint && (giftHint.textContent = 'Ура, целая гора шоколада!');
+    if (isMusicPrize && musicReward) {
+      musicReward.hidden = false;
+      chocolateReward.hidden = true;
+      musicStatus && (musicStatus.textContent = 'Tap “Play” to start the song.');
+      giftHint && (giftHint.textContent = 'You won a musical gift from Queen!');
+    } else {
+      chocolateReward.hidden = false;
+      if (musicReward) musicReward.hidden = true;
+      chocolateStatus.textContent = 'You won! Tap the chocolate — let’s eat it in three bites.';
+      giftHint && (giftHint.textContent = 'Hooray, a whole mountain of chocolate!');
+    }
   });
+});
+
+musicPlayButton?.addEventListener('click', () => {
+  if (!musicVideo || musicPlayButton.hidden || musicVideo.firstElementChild) return;
+
+  const player = document.createElement('iframe');
+  player.src = 'https://www.youtube-nocookie.com/embed/qw2TD91Nytg?autoplay=1&controls=1&playsinline=1&rel=0';
+  player.title = 'Queen — Thank God It’s Christmas (Official Lyric Video)';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.addEventListener('load', () => {
+    if (musicStatus && musicReward && !musicReward.hidden) {
+      musicStatus.textContent = 'If the song does not start automatically, press ▶ in the player.';
+    }
+  });
+  musicVideo.append(player);
+  musicVideo.hidden = false;
+  musicPlayButton.hidden = true;
+  if (musicStatus) musicStatus.textContent = 'Loading Queen’s official lyric video…';
 });
 
 chocolateButton?.addEventListener('click', () => {
@@ -373,8 +359,8 @@ chocolateButton?.addEventListener('click', () => {
 
   if (chocolateBites === 3) {
     chocolateButton.hidden = true;
-    chocolateStatus.textContent = 'Весь шоколад съеден за три укуса!';
-    chocolateButton.setAttribute('aria-label', 'Шоколад съеден за три укуса');
+    chocolateStatus.textContent = 'All the chocolate is gone in three bites!';
+    chocolateButton.setAttribute('aria-label', 'The chocolate has been eaten in three bites');
     if (giftLottery) {
       giftLottery.classList.add('gift__lottery--vanishing');
       giftFinaleTimer = window.setTimeout(() => {
@@ -384,17 +370,18 @@ chocolateButton?.addEventListener('click', () => {
       }, 900);
     }
     if (giftFinale) giftFinale.hidden = false;
-    giftHint && (giftHint.textContent = 'Тадам, быстрая энергия!!! А ты везунчик!');
+    giftHint && (giftHint.textContent = 'Ta-da, instant energy! You’re so lucky!');
     return;
   }
 
   const bitesLeft = 3 - chocolateBites;
-  chocolateStatus.textContent = `Вкусно! Осталось ${bitesLeft} ${bitesLeft === 2 ? 'укуса' : 'укус'}.`;
-  chocolateButton.setAttribute('aria-label', `Съесть шоколад: осталось ${bitesLeft} ${bitesLeft === 2 ? 'укуса' : 'укус'}`);
+  chocolateStatus.textContent = `Yum! ${bitesLeft} ${bitesLeft === 1 ? 'bite' : 'bites'} left.`;
+  chocolateButton.setAttribute('aria-label', `Eat the chocolate: ${bitesLeft} ${bitesLeft === 1 ? 'bite' : 'bites'} left`);
 });
 
 const surpriseButton = document.querySelector<HTMLButtonElement>('[data-surprise-button]');
 const surpriseMessage = document.querySelector<HTMLElement>('[data-surprise-message]');
+const surpriseLabel = document.querySelector<HTMLElement>('[data-surprise-label]');
 
 surpriseButton?.addEventListener('click', () => {
   if (!surpriseMessage) return;
@@ -402,7 +389,6 @@ surpriseButton?.addEventListener('click', () => {
   const isExpanded = surpriseButton.getAttribute('aria-expanded') === 'true';
   surpriseButton.setAttribute('aria-expanded', String(!isExpanded));
   surpriseMessage.hidden = isExpanded;
-  surpriseButton.innerHTML = isExpanded
-    ? 'Открыть сюрприз <span aria-hidden="true">↗</span>'
-    : 'Спрятать сюрприз <span aria-hidden="true">↗</span>';
+  surpriseButton.closest<HTMLElement>('.surprise')?.classList.toggle('surprise--open', !isExpanded);
+  if (surpriseLabel) surpriseLabel.textContent = isExpanded ? 'Tap to open your wish' : 'Your wish is open — tap to close';
 });

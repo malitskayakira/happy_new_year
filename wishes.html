@@ -1,14 +1,47 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2c0d1c" />
-    <meta name="description" content="Тёплые пожелания, которые можно открыть прямо сейчас." />
-    <title>Пожелания — новогодняя открытка</title>
+    <meta name="description" content="Warm wishes you can open right now." />
+    <title>Wishes — Happy New Year</title>
   </head>
   <body data-page="wishes">
     <div class="snowfall" aria-hidden="true"></div>
+    <div class="gingerbread-fall" aria-hidden="true">
+      <svg class="gingerbread-fall__symbols" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="gingerbread-person" viewBox="0 0 100 100">
+          <g fill="none" stroke="#59351f" stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
+            <path d="M50 38v30M50 48 29 60M50 48 71 60M50 68 36 88M50 68 64 88" />
+          </g>
+          <g fill="none" stroke="#c77c4b" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+            <path d="M50 38v30M50 48 29 60M50 48 71 60M50 68 36 88M50 68 64 88" />
+          </g>
+          <circle cx="50" cy="22" r="14" fill="#c77c4b" stroke="#59351f" stroke-width="4" />
+          <circle cx="45" cy="20" r="1.7" fill="#59351f" />
+          <circle cx="55" cy="20" r="1.7" fill="#59351f" />
+          <path d="M45 26q5 5 10 0" fill="none" stroke="#fff4df" stroke-linecap="round" stroke-width="2" />
+          <circle cx="50" cy="46" r="3.2" fill="#fff4df" />
+          <circle cx="50" cy="57" r="3.2" fill="#d92642" />
+          <path d="m25 59 7 3m36-3 7 3m-41 15 7 3m26-3-7 3" fill="none" stroke="#fff4df" stroke-linecap="round" stroke-width="3" />
+        </symbol>
+        <symbol id="gingerbread-heart" viewBox="0 0 100 100">
+          <path d="M50 88 16 54C-3 35 10 8 31 8c9 0 15 5 19 13 4-8 10-13 19-13 21 0 34 27 15 46Z" fill="#c77c4b" stroke="#59351f" stroke-linejoin="round" stroke-width="4" />
+          <path d="M19 30c4-8 10-12 17-12m28 0c7 0 13 4 17 12" fill="none" stroke="#fff4df" stroke-linecap="round" stroke-width="5" />
+          <path d="M24 50q8 9 15 9m22 0q7 0 15-9M34 70q7 6 16 6t16-6" fill="none" stroke="#d92642" stroke-linecap="round" stroke-width="4" />
+          <circle cx="50" cy="47" r="3" fill="#fff4df" />
+        </symbol>
+      </svg>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--one"><svg viewBox="0 0 100 100"><use href="#gingerbread-person" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--two"><svg viewBox="0 0 100 100"><use href="#gingerbread-heart" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--three"><svg viewBox="0 0 100 100"><use href="#gingerbread-person" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--four"><svg viewBox="0 0 100 100"><use href="#gingerbread-heart" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--five"><svg viewBox="0 0 100 100"><use href="#gingerbread-person" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--six"><svg viewBox="0 0 100 100"><use href="#gingerbread-heart" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--seven"><svg viewBox="0 0 100 100"><use href="#gingerbread-person" /></svg></span>
+      <span class="gingerbread-fall__cookie gingerbread-fall__cookie--eight"><svg viewBox="0 0 100 100"><use href="#gingerbread-heart" /></svg></span>
+    </div>
     <div class="fireworks" aria-hidden="true">
       <span class="fireworks__burst fireworks__burst--gold"></span>
       <span class="fireworks__burst fireworks__burst--rose"></span>
@@ -16,44 +49,44 @@
       <span class="fireworks__burst fireworks__burst--gold fireworks__burst--fourth"></span>
     </div>
     <div class="site-shell">
-      <aside class="constellation" aria-label="Созвездие Близнецов — Кастор и Поллукс">
+      <aside class="constellation" aria-label="The Gemini constellation — Castor and Pollux">
         <img src="/gemini.svg" alt="" aria-hidden="true" />
       </aside>
 
       <header class="site-header">
-        <a class="wordmark" href="index.html" aria-label="Новогодняя открытка — на главную">
+        <a class="wordmark" href="index.html" aria-label="New Year greeting — home">
           <span class="wordmark__symbol" aria-hidden="true">✳</span>
-          <span>тихое чудо</span>
+          <span>a quiet wonder</span>
         </a>
-        <nav class="site-nav" aria-label="Разделы открытки">
-          <a class="site-nav__link" href="index.html">Открытка <span>01</span></a>
-          <a class="site-nav__link" href="wishes.html" aria-current="page">Пожелания <span>02</span></a>
-          <a class="site-nav__link" href="magic.html">Волшебство <span>03</span></a>
+        <nav class="site-nav" aria-label="Greeting sections">
+          <a class="site-nav__link" href="index.html">Greeting <span>01</span></a>
+          <a class="site-nav__link" href="wishes.html" aria-current="page">Wishes <span>02</span></a>
+          <a class="site-nav__link" href="magic.html">Magic <span>03</span></a>
         </nav>
       </header>
 
       <main class="inner-page" aria-labelledby="page-title">
         <span class="page-moon" aria-hidden="true"><img src="%BASE_URL%moon.svg" alt="" /></span>
         <div class="page-heading">
-          <p class="eyebrow"><span class="eyebrow__line"></span> Страница 02 <span class="eyebrow__separator">/</span> добрые слова</p>
-          <h1 id="page-title">Пусть сбудется<br /><span>самое важное.</span></h1>
-          <p class="page-heading__text">Некоторые желания любят тишину. Другие — когда их произносят вслух. Вот одно для тебя:</p>
+          <p class="eyebrow"><span class="eyebrow__line"></span> Page 02 <span class="eyebrow__separator">/</span> kind words</p>
+          <h1 id="page-title">May what matters<br /><span>most come true.</span></h1>
+          <p class="page-heading__text">Some wishes are best kept quiet. Others are meant to be spoken aloud. Here's one for you:</p>
         </div>
 
-        <div class="pulkit-fireworks" role="img" aria-label="Салют с надписью For my Pulkit">
+        <div class="pulkit-fireworks" role="img" aria-label="Fireworks with the message For my Pulkit">
           <span class="pulkit-fireworks__burst pulkit-fireworks__burst--left" aria-hidden="true"></span>
           <span class="pulkit-fireworks__burst pulkit-fireworks__burst--top" aria-hidden="true"></span>
           <span class="pulkit-fireworks__burst pulkit-fireworks__burst--right" aria-hidden="true"></span>
           <span class="pulkit-fireworks__message">For my Pulkit</span>
         </div>
 
-        <section class="dedication-book" data-book aria-label="Книга с тёплыми словами">
+        <section class="dedication-book" data-book aria-label="A book full of warm words">
           <div class="dedication-book__scene">
             <p class="dedication-book__prompt" data-book-prompt>
-              <span>Чтобы увидеть чудо</span>
+              <span>Open to discover a little magic</span>
               <span class="dedication-book__prompt-arrow" aria-hidden="true">↓</span>
             </p>
-            <button class="dedication-book__button" type="button" data-book-button aria-expanded="false" aria-controls="dedication-book-spread" aria-label="Открой книгу «Посвящается тебе»">
+            <button class="dedication-book__button" type="button" data-book-button aria-expanded="false" aria-controls="dedication-book-spread" aria-label="Open the book dedicated to you">
               <span class="dedication-book__cover" aria-hidden="true">
                 <span class="dedication-book__spine"></span>
                 <svg class="dedication-book__bows" viewBox="0 0 320 150" aria-hidden="true">
@@ -90,14 +123,14 @@
                   </g>
                 </svg>
                 <span class="dedication-book__cover-ornament">✧</span>
-                <span class="dedication-book__title">Посвящается<br />тебе</span>
-                <span class="dedication-book__cover-subtitle">с теплом и нежностью</span>
+                <span class="dedication-book__title">Dedicated<br />to you</span>
+                <span class="dedication-book__cover-subtitle">with warmth and tenderness</span>
                 <span class="dedication-book__cover-flourish" aria-hidden="true">❧</span>
               </span>
               <span class="dedication-book__spread" id="dedication-book-spread" data-book-spread hidden>
-                <span class="dedication-book__page dedication-book__page--letter" data-book-page hidden>My dear! Happee New Year!!! I want to thank you for making this past year so wonderful for me -- filled with magic and joy! You've made me truly happy; I shine every single day because of you, and I wake up full of joy every morning thanks to you! You're always there to offer advice or a helping hand-- there's no single word that can truly describe what you are like, so....Babe, just take a look</span>
+                <span class="dedication-book__page dedication-book__page--letter" data-book-page hidden>My dear! Happy New Year!!! Thank you for making this past year so wonderful — filled with magic and joy. You've made me truly happy; I shine every day because of you, and wake up full of joy each morning. You're always there with advice or a helping hand. No words can truly describe what you're like, so... Babe, just take a look.</span>
                 <span class="dedication-book__left-page" aria-hidden="true">
-                  <span class="dedication-book__left-mark">Для тебя</span>
+                  <span class="dedication-book__left-mark">You</span>
                   <span class="dedication-book__left-ornament">✧</span>
                 </span>
                 <span class="dedication-book__gutter" aria-hidden="true"></span>
@@ -155,26 +188,28 @@
           </div>
         </section>
 
-        <section class="wish-layout" aria-label="Новогоднее пожелание">
+        <section class="wish-layout" aria-label="A New Year wish">
           <div class="wish-card">
             <span class="wish-card__quote" aria-hidden="true">“</span>
-            <p class="wish-card__text" data-wish aria-live="polite">Пусть в новом году рядом будут те, с кем можно быть собой.</p>
-            <div class="wish-card__footer"><span class="wish-card__star" aria-hidden="true">✳</span><span>Твоё пожелание на новый год</span></div>
+            <span class="wish-card__arrow wish-card__arrow--first" aria-hidden="true">↙</span>
+            <span class="wish-card__arrow wish-card__arrow--second" aria-hidden="true">↘</span>
+            <p class="wish-card__text" data-wish aria-live="polite">May the new year bring you people you can be yourself with.</p>
+            <div class="wish-card__footer"><span class="wish-card__star" aria-hidden="true">✳</span><span>Your New Year wish</span></div>
           </div>
           <div class="wish-aside">
             <img class="wish-aside__ornament" src="/snowflake.svg" alt="" aria-hidden="true" />
-            <p>Хочется ещё?</p>
-            <span>У каждого дня есть место для маленького чуда.</span>
-            <button class="button button--outline" type="button" data-wish-button>Ещё одно <span aria-hidden="true">↗</span></button>
+            <p>Want another?</p>
+            <span>Every day has room for a little wonder.</span>
+            <button class="button button--outline" type="button" data-wish-button>One more <span aria-hidden="true">↗</span></button>
           </div>
         </section>
 
-        <a class="next-page-link" href="magic.html"><span>Дальше — чуть-чуть волшебства</span><span aria-hidden="true">→</span></a>
+        <a class="next-page-link" href="magic.html"><span>Next — a little more magic</span><span aria-hidden="true">→</span></a>
       </main>
 
       <footer class="site-footer">
-        <span>Сделано с теплом <span aria-hidden="true">♡</span></span>
-        <span>Зима <span data-current-year></span></span>
+        <span>Made with warmth <span aria-hidden="true">♡</span></span>
+        <span>Winter <span data-current-year></span></span>
       </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
