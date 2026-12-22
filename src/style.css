@@ -166,6 +166,9 @@ main { flex: 1; }
 .hero { position: relative; isolation: isolate; display: grid; min-height: min(690px, calc(100vh - 180px)); grid-template-columns: 1.08fr .92fr; align-items: center; gap: 6%; padding: 48px 0 24px; }
 .hero__winter-art { position: absolute; z-index: 2; inset: 0; overflow: hidden; opacity: .82; pointer-events: none; }
 .hero__winter-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero__moon, .page-moon { position: absolute; z-index: 2; display: block; width: clamp(96px, 12vw, 158px); aspect-ratio: 1; pointer-events: none; }
+.hero__moon { top: 3%; right: 14%; }
+.hero__moon img, .page-moon img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 16px rgb(255 235 167 / 88%)) drop-shadow(0 0 38px rgb(255 214 117 / 64%)); animation: moon-glow 3.8s ease-in-out infinite alternate; }
 .hero__copy { position: relative; z-index: 3; padding: 12px 0 26px; }
 .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 27px; color: var(--color-gold); font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
 .eyebrow__line { display: inline-block; width: 26px; height: 1px; background: var(--color-gold); }
@@ -193,7 +196,9 @@ h1 span { color: var(--color-gold); font-style: italic; }
 
 .site-footer { display: flex; min-height: 52px; align-items: center; justify-content: space-between; color: #7f8e84; font-size: 9px; letter-spacing: .04em; }
 .site-footer span span { color: var(--color-gold); }
-.inner-page { display: flex; flex-direction: column; padding: 72px 0 34px; }
+.inner-page { position: relative; display: flex; flex-direction: column; padding: 72px 0 34px; }
+.inner-page > :not(.page-moon) { position: relative; z-index: 1; }
+.page-moon { top: 20px; right: 8%; width: clamp(104px, 13vw, 168px); }
 .page-heading { max-width: 660px; }
 .page-heading .eyebrow { margin-bottom: 22px; }
 .page-heading h1 { font-size: clamp(48px, 6vw, 76px); }
@@ -334,6 +339,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @keyframes halo-rotate { to { transform: rotate(360deg); } }
 @keyframes tree-glow { from { filter: drop-shadow(0 18px 28px rgb(0 0 0 / 22%)); } to { filter: drop-shadow(0 18px 35px rgb(215 188 129 / 14%)); } }
 @keyframes tree-backlight { from { opacity: .64; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes moon-glow { from { filter: drop-shadow(0 0 12px rgb(255 235 167 / 74%)) drop-shadow(0 0 28px rgb(255 214 117 / 48%)); } to { filter: drop-shadow(0 0 22px rgb(255 245 198 / 100%)) drop-shadow(0 0 52px rgb(255 214 117 / 82%)); } }
 @keyframes gift-glow { from { opacity: .48; transform: scale(.92); } to { opacity: 1; transform: scale(1.05); } }
 @keyframes gift-sparkle { from { opacity: .35; transform: scale(.72) rotate(-18deg); } to { opacity: 1; transform: scale(1.18) rotate(18deg); } }
 @keyframes gift-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
@@ -396,9 +402,10 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   body[data-page='magic'] .starfall__meteor--two { width: 78px; }
   body[data-page='magic'] .starfall__meteor--three { width: 68px; }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 64px 0 26px; }
+  .hero__moon { top: 2%; right: auto; left: min(58vw, 260px); width: 100px; opacity: .78; }
   .hero__copy { padding: 0; }
   .eyebrow { margin-bottom: 20px; font-size: 9px; }
-  .hero h1 { font-size: clamp(52px, 12vw, 76px); }
+  .hero h1 { font-size: clamp(40px, 9vw, 56px); }
   .hero__text { max-width: 360px; margin-top: 20px; font-size: 12px; }
   .hero__actions { gap: 16px; margin-top: 27px; }
   .button { min-height: 44px; padding: 0 15px; font-size: 10px; }
@@ -408,7 +415,8 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .bottom-note p { font-size: 9px; }
   .site-footer { min-height: 45px; font-size: 8px; }
   .inner-page { padding: 52px 0 26px; }
-  .page-heading h1 { font-size: clamp(46px, 10vw, 65px); }
+  .page-moon { top: 8px; right: auto; left: min(58vw, 260px); z-index: 0; width: 112px; opacity: .78; }
+  .page-heading h1 { font-size: clamp(40px, 9vw, 56px); }
   .page-heading__text { font-size: 12px; }
   .wish-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }
   .wish-card { min-height: 190px; padding: 40px 25px 24px; }
