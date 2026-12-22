@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440">
+  <defs>
+    <linearGradient id="cabinet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#573527" />
+      <stop offset=".5" stop-color="#2c1a19" />
+      <stop offset="1" stop-color="#160f14" />
+    </linearGradient>
+    <linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8a5a3f" />
+      <stop offset=".22" stop-color="#593626" />
+      <stop offset="1" stop-color="#291b1a" />
+    </linearGradient>
+    <linearGradient id="gold-trim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e4c384" />
+      <stop offset="1" stop-color="#8a5836" />
+    </linearGradient>
+    <filter id="book-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#09070a" flood-opacity=".55" />
+    </filter>
+  </defs>
+
+  <rect x="25" y="14" width="770" height="410" rx="8" fill="url(#cabinet)" stroke="#9b704b" stroke-width="5" />
+  <path d="M39 28h742v382H39z" fill="#211619" stroke="#c39a63" stroke-opacity=".46" stroke-width="2" />
+  <path d="M49 38h722v164H49zM49 220h722v164H49z" fill="#171317" />
+
+  <g filter="url(#book-shadow)">
+    <path d="M62 65q3-9 13-9h42v128H67q-5 0-5-7Z" fill="#8b3d3b" stroke="#d7b278" stroke-width="2" />
+    <path d="M71 69h36v105H71z" fill="#733130" />
+    <path d="M78 74v95m22-95v95" stroke="#d7b278" stroke-opacity=".7" stroke-width="2" />
+    <text x="89" y="122" fill="#f0d7a1" font-family="Georgia,serif" font-size="12" text-anchor="middle" transform="rotate(-90 89 122)">ПЛАТОН</text>
+
+    <path d="M123 58h58v126h-58z" fill="#335d57" stroke="#d7b278" stroke-width="2" />
+    <path d="M132 64v114m40-114v114" stroke="#9bb79d" stroke-opacity=".65" stroke-width="2" />
+    <text x="152" y="122" fill="#e6d4a9" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 152 122)">АРИСТОТЕЛЬ</text>
+
+    <path d="M184 72q17-12 34 0v112h-34z" fill="#b18a51" stroke="#ead5a2" stroke-width="2" />
+    <path d="M193 78v99m17-99v99" stroke="#6a4630" stroke-opacity=".7" stroke-width="2" />
+    <text x="201" y="130" fill="#3b251e" font-family="Georgia,serif" font-size="12" text-anchor="middle" transform="rotate(-90 201 130)">СОКРАТ</text>
+
+    <path d="M222 54h57v130h-57z" fill="#354d70" stroke="#d7b278" stroke-width="2" />
+    <path d="M231 60v118m39-118v118" stroke="#b6c4d2" stroke-opacity=".65" stroke-width="2" />
+    <text x="250" y="122" fill="#f0d7a1" font-family="Georgia,serif" font-size="13" text-anchor="middle" transform="rotate(-90 250 122)">КАНТ</text>
+
+    <path d="M282 67h49v117h-49z" fill="#74394a" stroke="#d7b278" stroke-width="2" />
+    <path d="M290 73v105m33-105v105" stroke="#e1b581" stroke-opacity=".65" stroke-width="2" />
+    <text x="306" y="126" fill="#f1d8b0" font-family="Georgia,serif" font-size="12" text-anchor="middle" transform="rotate(-90 306 126)">НИЦШЕ</text>
+
+    <path d="M335 62h66v122h-66z" fill="#8a5638" stroke="#d7b278" stroke-width="2" />
+    <path d="M345 68v110m45-110v110" stroke="#e5c28a" stroke-opacity=".66" stroke-width="2" />
+    <text x="368" y="123" fill="#f4dfb4" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 368 123)">МАРК АВРЕЛИЙ</text>
+
+    <path d="M405 75h48v109h-48z" fill="#3a6657" stroke="#d7b278" stroke-width="2" />
+    <path d="M413 81v97m32-97v97" stroke="#c3d0a6" stroke-opacity=".65" stroke-width="2" />
+    <text x="429" y="130" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 429 130)">СПИНОЗА</text>
+
+    <path d="M457 57h62v127h-62z" fill="#a25d3e" stroke="#e4c384" stroke-width="2" />
+    <path d="M467 63v115m41-115v115" stroke="#efd39b" stroke-opacity=".7" stroke-width="2" />
+    <text x="488" y="122" fill="#3e261d" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 488 122)">ДИОГЕН</text>
+
+    <path d="M524 69h55v115h-55z" fill="#465b77" stroke="#d7b278" stroke-width="2" />
+    <path d="M533 75v103m37-103v103" stroke="#c4d2df" stroke-opacity=".62" stroke-width="2" />
+    <text x="551" y="126" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 551 126)">ЭПИКТЕТ</text>
+
+    <path d="M584 58h60v126h-60z" fill="#753f37" stroke="#d7b278" stroke-width="2" />
+    <path d="M593 64v114m42-114v114" stroke="#d3a77c" stroke-opacity=".68" stroke-width="2" />
+    <text x="614" y="122" fill="#f1d8b0" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 614 122)">ЭПИКУР</text>
+
+    <path d="M649 73h53v111h-53z" fill="#967448" stroke="#e4c384" stroke-width="2" />
+    <path d="M658 79v99m35-99v99" stroke="#ead6a6" stroke-opacity=".7" stroke-width="2" />
+    <text x="675" y="128" fill="#3c281c" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 675 128)">ЛАО-ЦЗЫ</text>
+
+    <path d="M708 61h49v123h-49z" fill="#44635b" stroke="#d7b278" stroke-width="2" />
+    <path d="M716 67v111m33-111v111" stroke="#d0d5ae" stroke-opacity=".68" stroke-width="2" />
+    <text x="732" y="124" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 732 124)">КОНФУЦИЙ</text>
+  </g>
+
+  <g filter="url(#book-shadow)">
+    <path d="M62 247h60v125H62z" fill="#41645d" stroke="#d7b278" stroke-width="2" />
+    <path d="M71 253v113m41-113v113" stroke="#c6d3ad" stroke-opacity=".68" stroke-width="2" />
+    <text x="92" y="309" fill="#f0d7a1" font-family="Georgia,serif" font-size="12" text-anchor="middle" transform="rotate(-90 92 309)">СЕНЕКА</text>
+
+    <path d="M126 238h48v134h-48z" fill="#a34f3d" stroke="#e4c384" stroke-width="2" />
+    <path d="M134 244v122m32-122v122" stroke="#f1cc91" stroke-opacity=".7" stroke-width="2" />
+    <text x="150" y="307" fill="#f5dfb5" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 150 307)">ГОББС</text>
+
+    <path d="M178 253h62v119h-62z" fill="#425774" stroke="#d7b278" stroke-width="2" />
+    <path d="M188 259v107m42-107v107" stroke="#c2cfe0" stroke-opacity=".68" stroke-width="2" />
+    <text x="209" y="314" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 209 314)">РУССО</text>
+
+    <path d="M244 232h53v140h-53z" fill="#9a7445" stroke="#e4c384" stroke-width="2" />
+    <path d="M253 238v128m35-128v128" stroke="#f0d9a8" stroke-opacity=".7" stroke-width="2" />
+    <text x="270" y="302" fill="#442d20" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 270 302)">ШОПЕНГАУЭР</text>
+
+    <path d="M301 247h59v125h-59z" fill="#743b48" stroke="#d7b278" stroke-width="2" />
+    <path d="M310 253v113m41-113v113" stroke="#e0bd9b" stroke-opacity=".66" stroke-width="2" />
+    <text x="330" y="309" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 330 309)">ГЕГЕЛЬ</text>
+
+    <path d="M364 239h56v133h-56z" fill="#436356" stroke="#d7b278" stroke-width="2" />
+    <path d="M373 245v121m38-121v121" stroke="#c6d3ad" stroke-opacity=".66" stroke-width="2" />
+    <text x="392" y="307" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 392 307)">МОНТЕНЬ</text>
+
+    <path d="M424 256h52v116h-52z" fill="#a05d3e" stroke="#e4c384" stroke-width="2" />
+    <path d="M432 262v104m36-104v104" stroke="#f0d0a0" stroke-opacity=".68" stroke-width="2" />
+    <text x="450" y="314" fill="#40281e" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 450 314)">ПАСКАЛЬ</text>
+
+    <path d="M480 234h62v138h-62z" fill="#4b5870" stroke="#d7b278" stroke-width="2" />
+    <path d="M490 240v126m42-126v126" stroke="#c4d2df" stroke-opacity=".68" stroke-width="2" />
+    <text x="511" y="302" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 511 302)">МЕРЛО-ПОНТИ</text>
+
+    <path d="M546 251h54v121h-54z" fill="#813d3d" stroke="#d7b278" stroke-width="2" />
+    <path d="M555 257v109m36-109v109" stroke="#e2b59b" stroke-opacity=".68" stroke-width="2" />
+    <text x="573" y="310" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 573 310)">САРТР</text>
+
+    <path d="M604 239h58v133h-58z" fill="#897044" stroke="#e4c384" stroke-width="2" />
+    <path d="M613 245v121m40-121v121" stroke="#ead7a8" stroke-opacity=".7" stroke-width="2" />
+    <text x="633" y="307" fill="#38281d" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 633 307)">КАМЮ</text>
+
+    <path d="M666 247h45v125h-45z" fill="#3c6559" stroke="#d7b278" stroke-width="2" />
+    <path d="M673 253v113m31-113v113" stroke="#ccd7af" stroke-opacity=".68" stroke-width="2" />
+    <text x="688" y="309" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 688 309)">ФУКО</text>
+
+    <path d="M715 257h43v115h-43z" fill="#8b4b42" stroke="#d7b278" stroke-width="2" />
+    <path d="M722 263v103m29-103v103" stroke="#e4c384" stroke-opacity=".68" stroke-width="2" />
+    <text x="736" y="314" fill="#f0d7a1" font-family="Georgia,serif" font-size="11" text-anchor="middle" transform="rotate(-90 736 314)">ДЕКАРТ</text>
+  </g>
+
+  <path d="M43 198h734v19H43zM43 380h734v20H43z" fill="url(#shelf)" stroke="#d2a56d" stroke-width="2" />
+  <path d="M48 201h724m-724 182h724" stroke="#f0d29a" stroke-opacity=".45" stroke-width="2" />
+  <path d="M32 17h756v9H32zm0 397h756v11H32z" fill="url(#gold-trim)" opacity=".8" />
+</svg>

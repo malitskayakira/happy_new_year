@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" fill="none">
+  <style>
+    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite alternate; }
+    .star--pollux { animation-delay: -1.2s; }
+    .star--small { animation-delay: -.6s; }
+    @keyframes twinkle { from { opacity: .68; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .star { animation: none; } }
+  </style>
+  <g stroke="#a9c7ee" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".72" stroke-width="1.5">
+    <path d="m75 21-16 30 28 31-8 17m-4-78 39 27-27 34" />
+    <path d="m225 21 16 30-28 31 8 17m4-78-39 27 27 34" />
+    <path d="m75 21 75 13 75-13" stroke-dasharray="2 7" stroke-opacity=".35" />
+  </g>
+  <g fill="#dceaff">
+    <circle class="star star--castor" cx="75" cy="21" r="4.2" />
+    <circle class="star star--pollux" cx="225" cy="21" r="4.7" />
+    <circle class="star star--small" cx="59" cy="51" r="2.2" />
+    <circle class="star star--small" cx="87" cy="82" r="2.4" />
+    <circle class="star star--small" cx="79" cy="99" r="1.9" />
+    <circle class="star star--small" cx="122" cy="48" r="1.8" />
+    <circle class="star star--small" cx="241" cy="51" r="2.2" />
+    <circle class="star star--small" cx="213" cy="82" r="2.4" />
+    <circle class="star star--small" cx="221" cy="99" r="1.9" />
+    <circle class="star star--small" cx="178" cy="48" r="1.8" />
+  </g>
+  <circle cx="75" cy="21" r="9" stroke="#d7bc81" stroke-opacity=".65" />
+  <circle cx="225" cy="21" r="10" stroke="#d7bc81" stroke-opacity=".72" />
+</svg>

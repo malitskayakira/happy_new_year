@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 510">
+  <defs>
+    <radialGradient id="chess-halo">
+      <stop stop-color="#e3a65c" stop-opacity=".26" />
+      <stop offset="1" stop-color="#e3a65c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="board-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e1bd83" />
+      <stop offset=".48" stop-color="#6d3e2d" />
+      <stop offset="1" stop-color="#2b1718" />
+    </linearGradient>
+    <linearGradient id="light-wood" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0c8" />
+      <stop offset=".45" stop-color="#c99a63" />
+      <stop offset="1" stop-color="#79503a" />
+    </linearGradient>
+    <linearGradient id="dark-wood" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d39b62" />
+      <stop offset=".42" stop-color="#75452f" />
+      <stop offset="1" stop-color="#321d1b" />
+    </linearGradient>
+    <pattern id="squares" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#dfc293" />
+      <rect x="40" y="40" width="40" height="40" fill="#dfc293" />
+      <rect x="40" width="40" height="40" fill="#57362b" />
+      <rect y="40" width="40" height="40" fill="#57362b" />
+    </pattern>
+    <filter id="piece-shadow" x="-40%" y="-30%" width="180%" height="170%">
+      <feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#160c0c" flood-opacity=".65" />
+    </filter>
+    <g id="pawn">
+      <ellipse cx="0" cy="0" rx="13" ry="4" fill="#3b211a" opacity=".55" />
+      <path d="M-13-5q0-5 5-6l3-3h10l3 3q5 1 5 6 0 4-5 5h-16q-5-1-5-5Z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-7-11q2-9 3-14h8q1 5 3 14" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <circle cy="-31" r="7" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-4-34q3-3 6-1" fill="none" stroke="#fff0c8" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <g id="rook">
+      <ellipse cy="0" rx="16" ry="5" fill="#3b211a" opacity=".55" />
+      <path d="M-16-5q0-5 5-6l3-3h16l3 3q5 1 5 6 0 4-5 5h-22q-5-1-5-5Z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-11-11h22l-3-7H-8z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-8-18v-22h16v22" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-11-40v-8h6v5h5v-5h6v5h5v-5h6v8z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-4-36h7" stroke="#fff0c8" stroke-opacity=".6" stroke-width="2" />
+    </g>
+    <g id="bishop">
+      <ellipse cy="0" rx="15" ry="5" fill="#3b211a" opacity=".55" />
+      <path d="M-15-5q0-5 5-6l3-3h14l3 3q5 1 5 6 0 4-5 5h-20q-5-1-5-5Z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-9-11q2-8 7-11-6-8-3-17 3-8 5-13 3 5 7 11 7 11-2 19 5 4 7 11Z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="m-1-49 4 5-4 5-3-5z" fill="#f1d8a4" />
+      <path d="M-6-33q5-4 10 0" fill="none" stroke="#fff0c8" stroke-opacity=".65" stroke-width="2" />
+    </g>
+    <g id="king">
+      <ellipse cy="0" rx="17" ry="5" fill="#3b211a" opacity=".55" />
+      <path d="M-17-5q0-5 6-6l3-3h16l3 3q6 1 6 6 0 4-6 5h-22q-6-1-6-5Z" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-10-11q2-9 5-14h10q3 5 5 14" fill="var(--piece-wood)" stroke="#593723" stroke-width="1.5" />
+      <path d="M-3-25v-17m-7 8h14" fill="none" stroke="#593723" stroke-width="4" stroke-linecap="round" />
+      <path d="M-3-26v-15m-6 7h12" fill="none" stroke="#f0d7a1" stroke-width="1.5" stroke-linecap="round" />
+      <circle cy="-46" r="2" fill="#f0d7a1" />
+    </g>
+  </defs>
+
+  <ellipse cx="225" cy="260" rx="210" ry="200" fill="url(#chess-halo)" />
+  <path d="M31 145h352v320l29 18H59l-28-18Z" fill="url(#board-edge)" stroke="#d8b77c" stroke-width="4" stroke-linejoin="round" />
+  <path d="M47 161h320v320H47z" fill="url(#squares)" stroke="#241619" stroke-width="4" />
+  <path d="M47 481h320l29 18H59z" fill="#4b2a25" stroke="#d8b77c" stroke-width="2" />
+  <path d="M54 168h306v306H54z" fill="none" stroke="#f1d7a0" stroke-opacity=".5" stroke-width="2" />
+
+  <g filter="url(#piece-shadow)">
+    <g style="--piece-wood: url(#dark-wood)">
+      <use href="#rook" transform="translate(87 259) scale(.72)" />
+      <use href="#pawn" transform="translate(125 301) scale(.72)" />
+      <use href="#bishop" transform="translate(205 221) scale(.72)" />
+      <use href="#king" transform="translate(286 301) scale(.72)" />
+    </g>
+    <g style="--piece-wood: url(#light-wood)">
+      <use href="#king" transform="translate(164 382) scale(.82)" />
+      <use href="#bishop" transform="translate(246 382) scale(.82)" />
+      <use href="#pawn" transform="translate(326 382) scale(.82)" />
+    </g>
+  </g>
+
+  <path d="M24 128q1-12 13-12h343q12 0 13 12v13H24z" fill="url(#board-edge)" stroke="#e1c287" stroke-width="3" />
+  <path d="M36 132h335" stroke="#fff0c8" stroke-opacity=".46" stroke-width="2" />
+</svg>

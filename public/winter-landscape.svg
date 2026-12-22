@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="distant-snow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#263d5c" stop-opacity=".6" />
+      <stop offset="1" stop-color="#15243a" stop-opacity=".88" />
+    </linearGradient>
+    <linearGradient id="near-snow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#7189a3" stop-opacity=".76" />
+      <stop offset="1" stop-color="#253b57" stop-opacity=".96" />
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#ff783d" />
+      <stop offset=".62" stop-color="#ffc15f" />
+      <stop offset="1" stop-color="#fff0ad" />
+    </linearGradient>
+    <radialGradient id="firelight">
+      <stop stop-color="#ffad58" stop-opacity=".34" />
+      <stop offset="1" stop-color="#ffad58" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+  <style>
+    .window { animation: window-glow 3.4s ease-in-out infinite alternate; }
+    .window--second { animation-delay: -1.7s; }
+    .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame-flicker .72s ease-in-out infinite alternate; }
+    .flame--inner { animation-delay: -.36s; animation-duration: .58s; }
+    .ember { animation: ember-rise 2.2s ease-out infinite; }
+    .ember--two { animation-delay: -.9s; }
+    .ember--three { animation-delay: -1.6s; }
+    @keyframes window-glow { from { opacity: .75; } to { opacity: 1; } }
+    @keyframes flame-flicker { from { transform: scaleX(.9) scaleY(.94) rotate(-2deg); } to { transform: scaleX(1.08) scaleY(1.08) rotate(2deg); } }
+    @keyframes ember-rise { from { opacity: 0; transform: translateY(8px) scale(.7); } 25% { opacity: .95; } to { opacity: 0; transform: translateY(-38px) scale(.2); } }
+    @media (prefers-reduced-motion: reduce) { .window, .flame, .ember { animation: none; } }
+  </style>
+
+  <ellipse cx="720" cy="282" rx="210" ry="94" fill="url(#firelight)" />
+  <path d="M0 232 115 189l96 28 126-88 128 93 118-54 121 63 126-104 132 92 103-45 125 76 150-88v198H0Z" fill="url(#distant-snow)" />
+  <path d="m94 192 34-28 33 32-33-10Zm242-63 35-27 37 34-38-11Zm474 14 34-28 36 34-37-12Zm310 31 32-24 34 31-33-10Z" fill="#c4d2df" opacity=".55" />
+
+  <g fill="#10243a" opacity=".95">
+    <path d="m68 251 54-119 54 119h-31l31 54H68l31-54Zm1190 12 48-107 49 107h-28l29 49h-99l29-49Z" />
+    <path d="m255 243 42-91 43 91h-24l25 43h-87l25-43Zm847 4 43-94 43 94h-25l26 44h-88l26-44Z" />
+  </g>
+
+  <g>
+    <path d="M435 252v-76l76-57 77 57v76Z" fill="#24334a" />
+    <path d="m420 180 91-72 92 72-15 9-77-59-76 59Z" fill="#d5e0e9" />
+    <path d="m440 178 71-55 73 55-8 5-65-49-64 49Z" fill="#765b55" />
+    <path d="M503 252v-42q8-18 17 0v42Z" fill="#111e30" />
+    <rect class="window" x="458" y="193" width="23" height="27" rx="2" fill="#ffc978" />
+    <rect class="window window--second" x="538" y="193" width="23" height="27" rx="2" fill="#ffd58b" />
+    <path d="M455 224h29m-3-34v33m54 1h29m-3-34v33" fill="none" stroke="#5d4c48" stroke-width="3" opacity=".7" />
+    <path d="M557 133v-34h18v47" fill="#34445a" />
+    <path d="M553 101h26l-5-7h-16Z" fill="#d5e0e9" />
+  </g>
+  <g>
+    <path d="M881 260v-63l61-47 62 47v63Z" fill="#26374e" />
+    <path d="m866 201 76-61 77 61-12 8-65-51-64 51Z" fill="#d5e0e9" />
+    <path d="m883 198 59-47 61 47-8 5-53-41-52 41Z" fill="#65545a" />
+    <path d="M932 260v-35q9-17 18 0v35Z" fill="#111e30" />
+    <rect class="window window--second" x="895" y="209" width="20" height="24" rx="2" fill="#ffd58b" />
+    <rect class="window" x="963" y="209" width="20" height="24" rx="2" fill="#ffc978" />
+    <path d="M892 237h26m-3-30v29m44 1h26m-3-30v29" fill="none" stroke="#5d4c48" stroke-width="3" opacity=".7" />
+  </g>
+
+  <path d="M0 280q115-31 228-1 116 31 229-5 117-37 233 2 116 40 234 0 120-41 238 0 128 44 278 1v83H0Z" fill="url(#near-snow)" />
+  <path d="M0 302q134-21 254 9 118 30 242-6 115-34 229 4 119 40 239 4 123-38 246 1 113 36 230 4v42H0Z" fill="#152a43" opacity=".86" />
+  <path d="M0 282q118-31 228-3m18 18q118 27 236-7m210-4q118 35 238 0m18 12q120-34 240 4m28 0q109 32 224-3" fill="none" stroke="#d7e4ee" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" />
+
+  <g aria-hidden="true">
+    <ellipse cx="720" cy="285" rx="86" ry="54" fill="url(#firelight)" filter="url(#soft-glow)" />
+    <path d="m680 299 63-17 7 11-63 18Zm15 13 61-28 7 10-61 29Z" fill="#60483d" stroke="#b08a68" stroke-width="2" stroke-linejoin="round" />
+    <path class="flame" d="M720 294c-31-23-8-39-5-61 2-13 12-23 13-38 18 22 22 35 15 50 17-11 19-25 16-36 25 31 22 56-3 85Z" fill="url(#flame)" />
+    <path class="flame flame--inner" d="M720 292c-16-15-3-26 1-41 8 13 11 19 9 29 9-7 11-14 9-21 13 20 9 30-7 40Z" fill="#fff1b0" />
+    <circle class="ember" cx="705" cy="217" r="3" fill="#ffd47b" />
+    <circle class="ember ember--two" cx="738" cy="206" r="2.5" fill="#ffe6a1" />
+    <circle class="ember ember--three" cx="725" cy="195" r="2" fill="#ffb55f" />
+  </g>
+</svg>

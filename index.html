@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050914" />
+    <meta name="description" content="Небольшая новогодняя открытка — с теплом, пожеланиями и капелькой волшебства." />
+    <title>С Новым годом — открытка</title>
+  </head>
+  <body data-page="home">
+    <div class="winter-landscape" aria-hidden="true"><img src="/winter-landscape.svg" alt="" /></div>
+    <div class="snowfall" aria-hidden="true"></div>
+    <div class="site-shell">
+      <aside class="constellation" aria-label="Созвездие Близнецов — Кастор и Поллукс">
+        <img src="/gemini.svg" alt="" aria-hidden="true" />
+      </aside>
+
+      <header class="site-header">
+        <a class="wordmark" href="index.html" aria-label="Новогодняя открытка — на главную">
+          <span class="wordmark__symbol" aria-hidden="true">✳</span>
+          <span>тихое чудо</span>
+        </a>
+        <nav class="site-nav" aria-label="Разделы открытки">
+          <a class="site-nav__link" href="index.html" aria-current="page">Открытка <span>01</span></a>
+          <a class="site-nav__link" href="wishes.html">Пожелания <span>02</span></a>
+          <a class="site-nav__link" href="magic.html">Волшебство <span>03</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span> Самое время для чуда</p>
+            <h1 id="hero-title">Пусть новый год<br />будет <span>твоим.</span></h1>
+            <p class="hero__text">Собрали здесь немного зимнего света, добрых слов и веры в то, что впереди обязательно случится хорошее.</p>
+            <div class="hero__actions">
+              <a class="button button--light" href="wishes.html">Открыть пожелания <span aria-hidden="true">↗</span></a>
+              <span class="hero__note">Листай, здесь ещё есть чудо</span>
+            </div>
+            <div class="hero__signoff"><span class="hero__signoff-star" aria-hidden="true">✳</span> С теплом — в <span data-new-year-year>новый</span> год</div>
+          </div>
+
+          <div class="hero-art" aria-label="Иллюстрация праздничной ёлки">
+            <div class="hero-art__halo hero-art__halo--outer"></div>
+            <div class="hero-art__halo hero-art__halo--inner"></div>
+            <span class="hero-art__spark hero-art__spark--one" aria-hidden="true">✳</span>
+            <span class="hero-art__spark hero-art__spark--two" aria-hidden="true">✦</span>
+            <span class="hero-art__spark hero-art__spark--three" aria-hidden="true">·</span>
+            <img class="hero-art__tree" src="/tree.svg" alt="Светящаяся ёлка под звёздным небом" />
+            <div class="hero-art__caption"><span>01</span><span>Маленькая открытка<br />для большого чуда</span></div>
+          </div>
+        </section>
+
+        <section class="bottom-note" aria-label="Подсказка">
+          <span class="bottom-note__line"></span>
+          <p>Остановись на минуту. Загадай что-нибудь хорошее.</p>
+          <a href="magic.html" aria-label="Перейти к новогоднему волшебству">↓</a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Сделано с теплом <span aria-hidden="true">♡</span></span>
+        <span>Зима <span data-current-year></span></span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
