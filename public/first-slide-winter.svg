@@ -77,7 +77,6 @@
       @keyframes tree-bough-sway { 0%, 100% { transform: rotate(-.45deg) translateY(0); } 50% { transform: rotate(.45deg) translateY(2px); } }
       @keyframes tree-snow-drift { 0%, 100% { transform: translateY(-2px); opacity: .68; } 50% { transform: translateY(5px); opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .tree-bough, .tree-snowfall { animation: none; } }
-      @media (max-width: 760px) { .tree-scene, .chess-scene { transform: translateX(-150px); } }
     </style>
     <symbol id="pawn" viewBox="0 0 60 112">
       <circle cx="30" cy="15" r="10" fill="currentColor" />

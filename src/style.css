@@ -402,8 +402,8 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   body[data-page='magic'] .starfall__meteor--two { width: 78px; }
   body[data-page='magic'] .starfall__meteor--three { width: 68px; }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 64px 0 26px; }
-  .hero__winter-art { top: auto; right: auto; bottom: 0; left: 50%; width: 100vw; height: 48.62vw; transform: translateX(-50%); }
-  .hero__winter-art img { object-fit: contain; object-position: center bottom; }
+  .hero__winter-art { top: auto; right: auto; bottom: 0; left: 50%; width: 100vw; height: 97.24vw; transform: translateX(-50%); }
+  .hero__winter-art img { position: relative; left: 21%; width: 200vw; max-width: none; height: 100%; object-fit: contain; object-position: center bottom; transform: translateX(-50%); }
   .hero__moon { top: 2%; right: auto; left: min(58vw, 260px); width: 100px; opacity: .78; }
   .hero__copy { padding: 0; }
   .eyebrow { margin-bottom: 20px; font-size: 9px; }
