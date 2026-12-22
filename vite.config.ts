@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  base: process.env.NODE_ENV === 'development' ? '/' : '/happy_new_year/',
   appType: 'mpa',
   build: {
     rollupOptions: {
