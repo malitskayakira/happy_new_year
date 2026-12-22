@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" fill="none">
+  <defs>
+    <linearGradient id="snow-distant" x1="720" y1="475" x2="720" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dce8f1" stop-opacity=".78" />
+      <stop offset="1" stop-color="#7590ad" stop-opacity=".3" />
+    </linearGradient>
+    <linearGradient id="snow-near" x1="720" y1="525" x2="720" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f5f8fc" stop-opacity=".88" />
+      <stop offset="1" stop-color="#a9bfd2" stop-opacity=".56" />
+    </linearGradient>
+    <radialGradient id="pearl-light" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#fff" />
+      <stop offset=".48" stop-color="#fff9e9" />
+      <stop offset="1" stop-color="#f4d99e" />
+    </radialGradient>
+    <radialGradient id="gold-light" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#fffbe7" />
+      <stop offset=".44" stop-color="#ffe5a0" />
+      <stop offset="1" stop-color="#d79c47" />
+    </radialGradient>
+    <filter id="bulb-glow" x="-250%" y="-250%" width="600%" height="600%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="piece-shadow" x="-40%" y="-20%" width="180%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#182638" flood-opacity=".38" />
+    </filter>
+    <symbol id="pawn" viewBox="0 0 60 112">
+      <circle cx="30" cy="15" r="10" fill="currentColor" />
+      <path d="M22 29c1 9 5 13 1 21-4 8-11 13-11 21h36c0-8-7-13-11-21-4-8 0-12 1-21-4 3-12 3-16 0Z" fill="currentColor" />
+      <path d="M12 72c-3 3-4 7-4 11h44c0-4-1-8-4-11H12Zm-4 12c-4 3-5 7-5 11h54c0-4-1-8-5-11H8Zm-5 12c-2 4-3 8-3 12h60c0-4-1-8-3-12H3Z" fill="currentColor" />
+      <path d="M22 37c-1 6-1 10-5 16m-6 28h38m-42 12h46m-50 12h54" stroke="#fff" stroke-linecap="round" stroke-opacity=".35" stroke-width="2" />
+    </symbol>
+    <symbol id="king" viewBox="0 0 76 142">
+      <path d="M34 1h8v12h12v8H42v12h-8V21H22v-8h12V1Z" fill="currentColor" />
+      <path d="M23 39c0-7 6-12 15-12s15 5 15 12c0 8-5 12-5 20 0 5 3 10 8 15 4 5 6 10 6 16H14c0-6 2-11 6-16 5-5 8-10 8-15 0-8-5-12-5-20Z" fill="currentColor" />
+      <path d="M13 91c-5 3-7 8-7 13h64c0-5-2-10-7-13H13Zm-6 14c-5 4-7 9-7 14h76c0-5-2-10-7-14H7Zm-5 16c-2 5-3 10-3 15h88c0-5-1-10-3-15H2Z" fill="currentColor" />
+      <path d="M27 41c1-5 5-8 11-8m-21 62h42m-48 12h54m-58 12h62" stroke="#fff" stroke-linecap="round" stroke-opacity=".36" stroke-width="2.5" />
+    </symbol>
+    <symbol id="bishop" viewBox="0 0 68 130">
+      <path d="M34 4c9 12 17 22 17 34 0 9-5 14-9 19 1 8 5 14 11 21 4 5 6 10 6 16H9c0-6 2-11 6-16 6-7 10-13 11-21-5-5-9-10-9-19C17 26 25 16 34 4Z" fill="currentColor" />
+      <path d="m45 21-17 30" stroke="#fff" stroke-linecap="round" stroke-opacity=".58" stroke-width="4" />
+      <path d="M10 95c-5 3-7 7-7 11h62c0-4-2-8-7-11H10Zm-6 13c-3 4-4 8-4 12h68c0-4-1-8-4-12H4Zm-3 14c-1 2-1 5-1 8h68c0-3 0-6-1-8H1Z" fill="currentColor" />
+      <path d="M12 100h44m-51 15h58" stroke="#fff" stroke-linecap="round" stroke-opacity=".35" stroke-width="2" />
+    </symbol>
+    <symbol id="rook" viewBox="0 0 70 122">
+      <path d="M13 5h10v13h9V5h10v13h9V5h10v26H13V5Z" fill="currentColor" />
+      <path d="M18 31h34v12c0 12-4 21-8 30 5 6 8 12 8 20H18c0-8 3-14 8-20-4-9-8-18-8-30V31Z" fill="currentColor" />
+      <path d="M17 93c-5 3-7 7-7 11h50c0-4-2-8-7-11H17Zm-6 13c-4 4-5 8-5 12h58c0-4-1-8-5-12H11Z" fill="currentColor" />
+      <path d="M20 36h30m-25 46h20m-30 17h40m-46 12h52" stroke="#fff" stroke-linecap="round" stroke-opacity=".36" stroke-width="2" />
+    </symbol>
+    <symbol id="knight" viewBox="0 0 88 122">
+      <path d="M10 100c0-7 2-13 7-18 7-7 14-12 19-17-7-7-12-16-13-27l-1-13 9 7 3-18 11 13 17-5 10 9-4 12-13 7c-2 11 4 20 14 27 8 6 13 14 13 25v8H10Z" fill="currentColor" />
+      <path d="m33 25 9 9m15-3 6 2m-42 70h58m-55-8c8-8 15-14 23-19" stroke="#fff" stroke-linecap="round" stroke-opacity=".38" stroke-width="2.5" />
+      <circle cx="57" cy="35" r="2.4" fill="#182333" />
+      <path d="M9 99c-5 3-7 7-7 11h84c0-4-2-8-7-11H9Zm-6 13c-2 3-3 6-3 10h88c0-4-1-7-3-10H3Z" fill="currentColor" />
+      <path d="M10 104h68m-75 13h82" stroke="#fff" stroke-linecap="round" stroke-opacity=".36" stroke-width="2" />
+    </symbol>
+  </defs>
+
+  <g opacity=".8">
+    <path d="M-24 71C93 129 205 151 316 97S535 22 671 82s203 102 329 35 247-91 370-38 119 77 174 49" stroke="#edf4fb" stroke-opacity=".66" stroke-width="2" />
+    <path d="M-30 174c111 45 221 24 318 3s176-7 280 43 214 12 312-37 214-52 320 5 184 47 270 5" stroke="#d7bc81" stroke-opacity=".58" stroke-width="1.7" />
+  </g>
+  <g filter="url(#bulb-glow)">
+    <g fill="url(#pearl-light)">
+      <circle cx="42" cy="97" r="5" /><circle cx="126" cy="126" r="5.5" /><circle cx="211" cy="130" r="5" />
+      <circle cx="300" cy="104" r="5.5" /><circle cx="389" cy="61" r="5" /><circle cx="480" cy="44" r="5.5" />
+      <circle cx="574" cy="56" r="5" /><circle cx="665" cy="80" r="5.5" /><circle cx="755" cy="102" r="5" />
+      <circle cx="847" cy="105" r="5.5" /><circle cx="939" cy="81" r="5" /><circle cx="1032" cy="61" r="5.5" />
+      <circle cx="1125" cy="53" r="5" /><circle cx="1217" cy="64" r="5.5" /><circle cx="1307" cy="93" r="5" /><circle cx="1397" cy="113" r="5.5" />
+    </g>
+    <g fill="url(#gold-light)">
+      <circle cx="64" cy="192" r="5.5" /><circle cx="154" cy="198" r="5" /><circle cx="247" cy="184" r="5.5" />
+      <circle cx="341" cy="175" r="5" /><circle cx="435" cy="187" r="5.5" /><circle cx="530" cy="212" r="5" />
+      <circle cx="625" cy="224" r="5.5" /><circle cx="719" cy="215" r="5" /><circle cx="813" cy="187" r="5.5" />
+      <circle cx="907" cy="157" r="5" /><circle cx="1000" cy="151" r="5.5" /><circle cx="1092" cy="163" r="5" />
+      <circle cx="1184" cy="185" r="5.5" /><circle cx="1277" cy="202" r="5" /><circle cx="1371" cy="196" r="5.5" />
+    </g>
+  </g>
+  <g fill="#fff" opacity=".9">
+    <circle cx="40" cy="95" r="1.6" /><circle cx="124" cy="124" r="1.7" /><circle cx="298" cy="102" r="1.7" />
+    <circle cx="478" cy="42" r="1.7" /><circle cx="663" cy="78" r="1.7" /><circle cx="845" cy="103" r="1.7" />
+    <circle cx="1030" cy="59" r="1.7" /><circle cx="1215" cy="62" r="1.7" /><circle cx="1395" cy="111" r="1.7" />
+    <circle cx="62" cy="190" r="1.7" /><circle cx="245" cy="182" r="1.7" /><circle cx="433" cy="185" r="1.7" />
+    <circle cx="623" cy="222" r="1.7" /><circle cx="811" cy="185" r="1.7" /><circle cx="998" cy="149" r="1.7" />
+    <circle cx="1182" cy="183" r="1.7" /><circle cx="1369" cy="194" r="1.7" />
+  </g>
+
+  <path d="M0 504c126-33 239-17 350 10 115 28 203-1 309-20 128-23 236 1 344 19 131 21 225-27 437-17v204H0V504Z" fill="url(#snow-distant)" />
+  <path d="M0 574c143-50 272-35 407-17 147 20 233-11 360-10 138 1 229 45 362 30 105-12 206-56 311-42v165H0V574Z" fill="url(#snow-near)" />
+  <path d="M0 614c176-30 293-8 442 5 172 15 262-16 408-17 183-1 323 34 590-4v102H0V614Z" fill="#f5f8fc" fill-opacity=".24" />
+
+  <g fill="#e9f2f8" opacity=".64">
+    <ellipse cx="624" cy="630" rx="33" ry="7" /><ellipse cx="750" cy="633" rx="31" ry="7" />
+    <ellipse cx="877" cy="632" rx="39" ry="8" /><ellipse cx="1011" cy="633" rx="38" ry="8" />
+    <ellipse cx="1142" cy="632" rx="40" ry="8" />
+  </g>
+  <g filter="url(#piece-shadow)">
+    <use href="#pawn" x="594" y="526" width="54" height="101" style="color:#eaf2f8" />
+    <use href="#rook" x="718" y="515" width="64" height="112" style="color:#26354a" />
+    <use href="#king" x="837" y="488" width="80" height="142" style="color:#eaf2f8" />
+    <use href="#knight" x="973" y="513" width="82" height="114" style="color:#26354a" />
+    <use href="#bishop" x="1108" y="498" width="68" height="130" style="color:#eaf2f8" />
+    <use href="#pawn" x="1220" y="536" width="48" height="90" style="color:#26354a" />
+  </g>
+</svg>

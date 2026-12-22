@@ -55,21 +55,37 @@
             <button class="dedication-book__button" type="button" data-book-button aria-expanded="false" aria-controls="dedication-book-spread" aria-label="Открой книгу «Посвящается тебе»">
               <span class="dedication-book__cover" aria-hidden="true">
                 <span class="dedication-book__spine"></span>
-                <svg class="dedication-book__bows" viewBox="0 0 200 112" aria-hidden="true">
-                  <g class="dedication-book__bow dedication-book__bow--small" transform="translate(28 58) scale(.62)">
-                    <path d="M0 0C-12-19-34-18-31-5-29 5-13 6 0 2c13 4 29 3 31-7C34-18 12-19 0 0Z" />
-                    <path d="M-2 2-17 26-4 19 2 4 18 26 6 20 2 2Z" />
-                    <circle cx="0" cy="0" r="5" />
+                <svg class="dedication-book__bows" viewBox="0 0 320 150" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="dedication-bow-satin" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ff9290" />
+                      <stop offset=".28" stop-color="#dc3d4c" />
+                      <stop offset=".68" stop-color="#a8172b" />
+                      <stop offset="1" stop-color="#74101f" />
+                    </linearGradient>
+                    <linearGradient id="dedication-bow-knot" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffb5a2" />
+                      <stop offset=".42" stop-color="#db3344" />
+                      <stop offset="1" stop-color="#811222" />
+                    </linearGradient>
+                  </defs>
+                  <g class="dedication-book__bow" transform="translate(50 57)">
+                    <path d="M-5 5-28 49-14 42-6 54 4 8Z" />
+                    <path d="M5 5 28 49 14 42 6 54-4 8Z" />
+                    <path d="M-3 1C-18-29-54-36-55-14-56 2-31 13-3 6Z" />
+                    <path d="M3 1C18-29 54-36 55-14 56 2 31 13 3 6Z" />
+                    <path class="dedication-book__bow-highlight" d="M-8-4C-19-19-38-25-46-19M8-4c11-15 30-21 38-15M-16 17-22 34m38-17 6 17" />
+                    <ellipse cx="0" cy="4" rx="10" ry="9" />
+                    <ellipse class="dedication-book__bow-glint" cx="-3" cy="1" rx="3" ry="2" />
                   </g>
-                  <g class="dedication-book__bow" transform="translate(100 36)">
-                    <path d="M0 0C-18-31-54-29-49-9-46 6-20 8 0 3c20 5 46 3 49-12C54-29 18-31 0 0Z" />
-                    <path d="M-3 3-27 42-7 31 3 5 28 42 8 32 3 2Z" />
-                    <circle cx="0" cy="0" r="7" />
-                  </g>
-                  <g class="dedication-book__bow dedication-book__bow--small" transform="translate(172 58) scale(.62)">
-                    <path d="M0 0C-12-19-34-18-31-5-29 5-13 6 0 2c13 4 29 3 31-7C34-18 12-19 0 0Z" />
-                    <path d="M-2 2-17 26-4 19 2 4 18 26 6 20 2 2Z" />
-                    <circle cx="0" cy="0" r="5" />
+                  <g class="dedication-book__bow" transform="translate(270 57)">
+                    <path d="M-5 5-28 49-14 42-6 54 4 8Z" />
+                    <path d="M5 5 28 49 14 42 6 54-4 8Z" />
+                    <path d="M-3 1C-18-29-54-36-55-14-56 2-31 13-3 6Z" />
+                    <path d="M3 1C18-29 54-36 55-14 56 2 31 13 3 6Z" />
+                    <path class="dedication-book__bow-highlight" d="M-8-4C-19-19-38-25-46-19M8-4c11-15 30-21 38-15M-16 17-22 34m38-17 6 17" />
+                    <ellipse cx="0" cy="4" rx="10" ry="9" />
+                    <ellipse class="dedication-book__bow-glint" cx="-3" cy="1" rx="3" ry="2" />
                   </g>
                 </svg>
                 <span class="dedication-book__cover-ornament">✧</span>
@@ -119,6 +135,19 @@
                   <span class="dedication-book__page" data-book-page hidden>My Boyfriend</span>
                   <span class="dedication-book__page" data-book-page hidden>my Love</span>
                 </span>
+                <svg class="dedication-book__wave-border" viewBox="0 0 760 440" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <pattern id="dedication-book-wave" width="28" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M-7 10C0-2 8-2 14 10S28 22 35 10" fill="none" stroke="#fff8ef" stroke-linecap="round" stroke-width="8" />
+                      <path d="M-7 10C0-2 8-2 14 10S28 22 35 10" fill="none" stroke="#bd2638" stroke-dasharray="9 11" stroke-linecap="round" stroke-width="8" />
+                    </pattern>
+                    <mask id="dedication-book-wave-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="440">
+                      <rect width="760" height="440" rx="22" fill="#fff" />
+                      <rect x="19" y="19" width="722" height="402" rx="14" fill="#000" />
+                    </mask>
+                  </defs>
+                  <rect width="760" height="440" fill="url(#dedication-book-wave)" mask="url(#dedication-book-wave-mask)" />
+                </svg>
               </span>
             </button>
             <p class="dedication-book__status" data-book-status aria-live="polite" aria-atomic="true"></p>
