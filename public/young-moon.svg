@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="crescent-fill" x1="32" y1="89" x2="139" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFBE2" />
+      <stop offset=".48" stop-color="#FFE99B" />
+      <stop offset="1" stop-color="#E9B957" />
+    </linearGradient>
+    <radialGradient id="crescent-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 83 -83 0 89 89)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE58A" stop-opacity=".42" />
+      <stop offset="1" stop-color="#FFE58A" stop-opacity="0" />
+    </radialGradient>
+    <filter id="crescent-shadow" x="8" y="7" width="164" height="166" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+  <circle cx="90" cy="90" r="83" fill="url(#crescent-glow)" />
+  <path d="M59 22a70 70 0 1 1 0 136c20-14 32-39 32-68S79 36 59 22Z" fill="#FFECA9" filter="url(#crescent-shadow)" opacity=".8" />
+  <path d="M59 22a70 70 0 1 1 0 136c20-14 32-39 32-68S79 36 59 22Z" fill="url(#crescent-fill)" />
+  <path d="M43 49c-8 12-12 26-12 41m91 43c-8 8-18 14-29 17" stroke="#FFFCE8" stroke-linecap="round" stroke-opacity=".78" stroke-width="2" />
+  <path d="m137 43 2.4 6.6L146 52l-6.6 2.4L137 61l-2.4-6.6L128 52l6.6-2.4L137 43Z" fill="#FFFBE9" />
+  <circle cx="35" cy="76" r="2" fill="#FFFBE9" />
+</svg>

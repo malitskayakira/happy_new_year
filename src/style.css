@@ -181,6 +181,7 @@ main { flex: 1; }
 .hero__moon, .page-moon { position: absolute; z-index: 2; display: block; width: clamp(96px, 12vw, 158px); aspect-ratio: 1; pointer-events: none; }
 .hero__moon { top: 3%; right: 14%; }
 .hero__moon img, .page-moon img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 16px rgb(255 235 167 / 88%)) drop-shadow(0 0 38px rgb(255 214 117 / 64%)); animation: moon-glow 3.8s ease-in-out infinite alternate; }
+.page-moon--magic { top: 6px; right: 2%; width: clamp(88px, 10vw, 132px); }
 .hero__copy { position: relative; z-index: 3; padding: 12px 0 26px; }
 .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 27px; color: var(--color-gold); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
 .eyebrow__line { display: inline-block; width: 26px; height: 1px; background: var(--color-gold); }
@@ -193,6 +194,9 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .button:hover { transform: translateY(-2px); }
 .button--light { background: var(--color-cream); color: #1b2b26; }
 .button--light:hover { background: #fff; }
+.hero__wishes-link { gap: 18px; border-color: #fff0b2; box-shadow: 0 0 0 4px rgb(255 240 178 / 12%), 0 0 25px rgb(255 219 137 / 40%); }
+.hero__wishes-arrow { color: #8c6427; font-size: 25px; line-height: 1; text-shadow: 0 0 10px rgb(255 212 111 / 72%); transition: transform .2s ease; }
+.hero__wishes-link:hover .hero__wishes-arrow { transform: translate(2px, -2px); }
 .button--outline { border-color: rgb(215 188 129 / 50%); background: transparent; color: var(--color-cream); }
 .button--outline:hover { border-color: var(--color-gold); background: rgb(215 188 129 / 8%); }
 .hero__note { color: #c5d0c8; font-size: 12px; text-shadow: 0 1px 6px #050914; }
@@ -472,6 +476,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .site-footer > span { padding: 5px 8px; }
   .inner-page { padding: 52px 0 26px; }
   .page-moon { top: 8px; right: auto; left: min(58vw, 260px); z-index: 0; width: 112px; opacity: .78; }
+  .page-moon--magic { top: 220px; right: -20px; left: auto; width: 76px; opacity: .72; }
   .page-heading h1 { font-size: clamp(40px, 9vw, 56px); }
   .page-heading__text { font-size: 14px; }
   .wish-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }

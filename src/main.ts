@@ -1,5 +1,12 @@
 import './style.css';
 
+if (document.body.dataset.page === 'home') {
+  window.history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', () => {
+    window.requestAnimationFrame(() => window.scrollTo(0, 0));
+  });
+}
+
 const currentYear = new Date().getFullYear();
 const nextYear = currentYear + 1;
 
