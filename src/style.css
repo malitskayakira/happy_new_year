@@ -176,8 +176,8 @@ body[data-page='wishes'] {
 
 main { flex: 1; }
 .hero { position: relative; isolation: isolate; display: grid; min-height: min(690px, calc(100vh - 180px)); grid-template-columns: 1.08fr .92fr; align-items: center; gap: 6%; padding: 48px 0 24px; }
-.hero__winter-art { position: absolute; z-index: 2; inset: 0; overflow: hidden; opacity: .82; pointer-events: none; }
-.hero__winter-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero__winter-art { position: absolute; z-index: 2; inset: 0; overflow: hidden; opacity: .82; }
+.hero__winter-art-image { display: block; width: 100%; height: 100%; border: 0; }
 .hero__moon, .page-moon { position: absolute; z-index: 2; display: block; width: clamp(96px, 12vw, 158px); aspect-ratio: 1; pointer-events: none; }
 .hero__moon { top: 3%; right: 14%; }
 .hero__moon img, .page-moon img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 16px rgb(255 235 167 / 88%)) drop-shadow(0 0 38px rgb(255 214 117 / 64%)); animation: moon-glow 3.8s ease-in-out infinite alternate; }
@@ -203,7 +203,9 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .hero__signoff { display: flex; align-items: center; gap: 9px; margin-top: 58px; color: #bdc9c0; font-size: 12px; letter-spacing: .08em; text-shadow: 0 1px 6px #050914; }
 .hero__signoff-star { color: var(--color-gold); font-size: 17px; }
 
-.hero-art { position: relative; z-index: 1; width: min(100%, 500px); min-height: 492px; justify-self: end; }
+.hero-art { position: relative; z-index: 3; width: min(100%, 500px); min-height: 492px; justify-self: end; pointer-events: none; }
+.hero-art__prompt { position: absolute; top: 7%; right: 0; display: flex; align-items: center; gap: 8px; border: 1px solid rgb(255 240 178 / 58%); border-radius: 999px; padding: 8px 12px; background: rgb(5 9 20 / 72%); box-shadow: 0 0 18px rgb(255 219 137 / 24%); color: #fff0b2; font-size: 12px; font-weight: 600; text-shadow: 0 1px 6px #050914; white-space: nowrap; }
+.hero-art__prompt span { color: #ffe28c; font-size: 18px; line-height: 1; }
 .bottom-note { display: flex; min-height: 70px; align-items: center; gap: 15px; border-top: 1px solid rgb(226 231 220 / 12%); }
 .bottom-note__line { width: 22px; height: 1px; background: var(--color-gold); }
 .bottom-note p { flex: 1; color: #c0cbc3; font-size: 12px; }
@@ -460,7 +462,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   body[data-page='magic'] .starfall__meteor--three { width: 68px; }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 64px 0 26px; }
   .hero__winter-art { top: auto; right: auto; bottom: 0; left: 50%; width: 100vw; height: 97.24vw; transform: translateX(-50%); }
-  .hero__winter-art img { position: relative; left: 21%; width: 200vw; max-width: none; height: 100%; object-fit: contain; object-position: center bottom; transform: translateX(-50%); }
+  .hero__winter-art-image { position: relative; left: 21%; width: 200vw; max-width: none; height: 100%; transform: translateX(-50%); }
   .hero__moon { top: 2%; right: auto; left: min(58vw, 260px); width: 100px; opacity: .78; }
   .hero__copy { padding: 0; }
   .eyebrow { margin-bottom: 20px; font-size: 12px; }
@@ -470,6 +472,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .button { min-height: 46px; padding: 0 15px; font-size: 12px; }
   .hero__signoff { margin-top: 30px; }
   .hero-art { width: min(100%, 390px); min-height: auto; aspect-ratio: 1 / .86; justify-self: center; margin-top: 4px; }
+  .hero-art__prompt { top: 5%; right: 0; gap: 6px; padding: 7px 9px; font-size: 12px; }
   .bottom-note { min-height: 58px; }
   .bottom-note p { font-size: 12px; }
   .site-footer { min-height: 45px; font-size: 12px; }

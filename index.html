@@ -29,8 +29,8 @@
 
       <main>
         <section class="hero" aria-labelledby="hero-title">
-          <div class="hero__winter-art" aria-hidden="true">
-            <img src="%BASE_URL%first-slide-winter.svg" alt="" />
+          <div class="hero__winter-art">
+            <object class="hero__winter-art-image" data="%BASE_URL%first-slide-winter.svg" type="image/svg+xml" data-chess-scene aria-label="Interactive winter chess scene. Select a chess piece to hear its thought."></object>
           </div>
           <span class="hero__moon" aria-hidden="true"><img src="%BASE_URL%young-moon.svg" alt="" /></span>
           <div class="hero__copy">
@@ -44,7 +44,9 @@
             <div class="hero__signoff"><span class="hero__signoff-star" aria-hidden="true">✳</span> With warmth — into the <span data-new-year-year>new</span> year</div>
           </div>
 
-          <div class="hero-art" role="img" aria-label="White and black chess pieces on a snow-covered field"></div>
+          <div class="hero-art">
+            <p class="hero-art__prompt"><span aria-hidden="true">☝</span> Tap a chess piece to hear it speak</p>
+          </div>
         </section>
 
         <section class="bottom-note" aria-label="A little reminder">
