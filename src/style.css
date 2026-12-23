@@ -555,3 +555,73 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .gift__finale { animation: none; }
   .gift--open .gift__steam-wisp { animation: none; opacity: .68; }
 }
+
+body[data-page='entry'],
+body[data-page='success'] {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 25%, #283b68 0, #182544 42%, #0c1428 100%);
+}
+
+body[data-page='entry']::before,
+body[data-page='entry']::after,
+body[data-page='success']::before,
+body[data-page='success']::after {
+  opacity: .23;
+  background-size: 270px 230px;
+}
+
+.password-sky { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.password-sky__clouds { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.password-starfall { position: absolute; inset: 0; overflow: hidden; }
+.password-starfall__meteor { position: absolute; width: 140px; height: 2px; border-radius: 50%; background: linear-gradient(90deg, transparent, rgb(192 224 255 / 28%) 32%, #fff 80%, transparent); box-shadow: 0 0 9px rgb(180 216 255 / 90%), 0 0 22px rgb(145 190 255 / 52%); opacity: 0; transform-origin: left center; animation: starfall-shoot 9s ease-in infinite; }
+.password-starfall__meteor--one { top: 13%; left: 57%; animation-delay: -2.4s; }
+.password-starfall__meteor--two { top: 29%; left: 22%; width: 105px; animation-delay: -6.1s; animation-duration: 11s; }
+.password-starfall__meteor--three { top: 7%; left: 83%; width: 90px; animation-delay: -8.2s; animation-duration: 12s; }
+.entry-page { position: relative; z-index: 1; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; padding: 24px; }
+.entry-card { width: min(100%, 500px); border: 1px solid rgb(222 231 255 / 28%); border-radius: 26px; padding: clamp(30px, 7vw, 56px); background: linear-gradient(145deg, rgb(16 28 54 / 82%), rgb(12 20 40 / 78%)); box-shadow: 0 24px 80px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 12%); backdrop-filter: blur(14px); text-align: center; }
+.entry-card__star { display: inline-block; color: #ffe6a9; font-size: 35px; filter: drop-shadow(0 0 15px rgb(255 220 157 / 70%)); animation: twinkle 2.2s ease-in-out infinite alternate; }
+.entry-card__eyebrow { margin: 15px 0 12px; color: #ead9b6; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.entry-card h1 { margin: 0; color: #f7f3ff; font-family: var(--font-display); font-size: clamp(36px, 7vw, 54px); font-weight: 400; line-height: 1.12; }
+.entry-card h1 span { color: #f2d89e; font-style: italic; }
+.entry-card__text { margin: 18px 0 26px; color: #d3ddf2; font-size: 14px; line-height: 1.7; }
+.password-form { display: grid; gap: 12px; }
+.password-form__label { color: #ede6d9; font-size: 12px; font-weight: 600; }
+.password-form__pin-entry { position: relative; }
+.password-form__pin-display { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.password-form__pin-cell { display: grid; min-height: 58px; place-items: center; border: 1px solid rgb(224 232 255 / 35%); border-radius: 12px; background: rgb(5 11 26 / 54%); color: #fff; font-size: 24px; font-weight: 600; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.password-form__pin-cell--filled { border-color: #f2d89e; background: rgb(242 216 158 / 12%); }
+.password-form__input { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; cursor: text; }
+.password-form__pin-entry:focus-within .password-form__pin-cell { border-color: #f2d89e; box-shadow: 0 0 0 2px rgb(242 216 158 / 17%); }
+.password-form__keypad { display: grid; width: min(100%, 258px); grid-template-columns: repeat(3, 1fr); gap: 8px; justify-self: center; }
+.password-form__key { min-height: 46px; border: 1px solid rgb(224 232 255 / 20%); border-radius: 12px; background: rgb(224 232 255 / 8%); color: #f7f3ff; font: 600 17px 'DM Sans', sans-serif; cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.password-form__key:hover { border-color: rgb(242 216 158 / 65%); background: rgb(242 216 158 / 13%); transform: translateY(-1px); }
+.password-form__key:focus-visible { outline: 2px solid #f2d89e; outline-offset: 2px; }
+.password-form__key--utility { color: #ead9b6; font-size: 20px; }
+.password-form__button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgb(255 244 211 / 66%); border-radius: 999px; padding: 0 22px; background: linear-gradient(135deg, #f8e6bf, #d6bd88); color: #1c2231; font: 600 13px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.password-form__button:hover { box-shadow: 0 8px 26px rgb(242 216 158 / 28%); transform: translateY(-2px); }
+.password-form__button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.password-form__error { margin: 0; color: #ffc0c3; font-size: 13px; font-weight: 600; }
+.password-form__error[hidden] { display: none; }
+.entry-card__note { margin: 24px 0 0; color: #c4cce0; font-size: 11px; letter-spacing: .04em; }
+.entry-card__note span { color: #f2d89e; }
+.entry-card--success h1 { font-size: clamp(34px, 6vw, 48px); }
+.entry-card--success h1 span { display: inline-block; margin-top: 12px; font-size: .73em; line-height: 1.35; }
+.entry-card__continue { margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .entry-page { padding: 16px; }
+  .entry-card { padding: clamp(24px, 6vw, 36px); }
+  .password-starfall__meteor { width: 92px; }
+  .password-starfall__meteor--two { width: 78px; }
+  .password-starfall__meteor--three { width: 68px; }
+  .password-form__keypad { gap: 7px; }
+  .password-form__key { min-height: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .password-starfall__meteor { animation: none; opacity: .48; transform: rotate(35deg); }
+  .entry-card__star { animation: none; }
+}

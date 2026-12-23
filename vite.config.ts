@@ -8,6 +8,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(__dirname, 'index.html'),
+        greeting: resolve(__dirname, 'greeting.html'),
+        success: resolve(__dirname, 'success.html'),
         wishes: resolve(__dirname, 'wishes.html'),
         magic: resolve(__dirname, 'magic.html'),
       },

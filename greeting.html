@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#050914" />
+    <meta name="description" content="A little New Year greeting, filled with warmth, wishes, and a touch of magic." />
+    <title>Happy New Year — A Greeting</title>
+  </head>
+  <body data-page="home">
+    <div class="winter-landscape" aria-hidden="true"><img src="/winter-landscape.svg" alt="" /></div>
+    <div class="snowfall" aria-hidden="true"></div>
+    <div class="site-shell">
+      <aside class="constellation" aria-label="The Gemini constellation — Castor and Pollux">
+        <img src="/gemini.svg" alt="" aria-hidden="true" />
+      </aside>
+
+      <header class="site-header">
+        <a class="wordmark" href="greeting.html" aria-label="New Year greeting — home">
+          <span class="wordmark__symbol" aria-hidden="true">✳</span>
+          <span>a quiet wonder</span>
+        </a>
+        <nav class="site-nav" aria-label="Greeting sections">
+          <a class="site-nav__link" href="greeting.html" aria-current="page">Greeting <span>01</span></a>
+          <a class="site-nav__link" href="wishes.html">Wishes <span>02</span></a>
+          <a class="site-nav__link" href="magic.html">Magic <span>03</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__winter-art">
+            <object class="hero__winter-art-image" data="%BASE_URL%first-slide-winter.svg" type="image/svg+xml" aria-label="Winter chess scene with six chess pieces and thought bubbles appearing every five seconds, briefly overlapping."></object>
+          </div>
+          <span class="hero__moon" aria-hidden="true"><img src="%BASE_URL%young-moon.svg" alt="" /></span>
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span> The perfect time for a little magic</p>
+            <h1 id="hero-title">May the new year<br />be <span>yours.</span></h1>
+            <p class="hero__text">We've gathered a little winter light, kind words, and the hope that something wonderful is waiting just ahead.</p>
+            <div class="hero__actions">
+              <a class="button button--light hero__wishes-link" href="wishes.html">Open your wishes <span class="hero__wishes-arrow" aria-hidden="true">↗</span></a>
+              <span class="hero__note">Keep scrolling — there's more magic</span>
+            </div>
+            <div class="hero__signoff"><span class="hero__signoff-star" aria-hidden="true">✳</span> With warmth — into the <span data-new-year-year>new</span> year</div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true"></div>
+        </section>
+
+        <section class="bottom-note" aria-label="A little reminder">
+          <span class="bottom-note__line"></span>
+          <p>Pause for a moment. Make a wish.</p>
+          <a href="magic.html" aria-label="Go to the New Year magic">↓</a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Made with warmth <span aria-hidden="true">♡</span></span>
+        <span>Winter <span data-current-year></span></span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

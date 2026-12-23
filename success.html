@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#101b37" />
+    <meta name="description" content="Your password was entered correctly — your New Year greeting is ready." />
+    <title>Well Done — Happy New Year</title>
+  </head>
+  <body data-page="success">
+    <div class="password-sky" aria-hidden="true">
+      <img class="password-sky__clouds" src="%BASE_URL%password-sky.svg" alt="" />
+      <div class="password-starfall">
+        <span class="password-starfall__meteor password-starfall__meteor--one"></span>
+        <span class="password-starfall__meteor password-starfall__meteor--two"></span>
+        <span class="password-starfall__meteor password-starfall__meteor--three"></span>
+      </div>
+    </div>
+    <main class="entry-page" aria-labelledby="success-title">
+      <section class="entry-card entry-card--success">
+        <span class="entry-card__star" aria-hidden="true">✦</span>
+        <p class="entry-card__eyebrow">The stars were on your side</p>
+        <h1 id="success-title">Congratulations!<br /><span>You entered the password correctly.</span></h1>
+        <p class="entry-card__text">Your little New Year surprise is ready to open.</p>
+        <a class="password-form__button entry-card__continue" href="greeting.html">Open your greeting <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

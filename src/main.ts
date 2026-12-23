@@ -18,6 +18,64 @@ document.querySelectorAll<HTMLElement>('[data-new-year-year]').forEach((element)
   element.textContent = String(nextYear);
 });
 
+const passwordForm = document.querySelector<HTMLFormElement>('[data-password-form]');
+const passwordInput = document.querySelector<HTMLInputElement>('[data-password-input]');
+const passwordError = document.querySelector<HTMLElement>('[data-password-error]');
+const pinCells = Array.from(document.querySelectorAll<HTMLElement>('[data-pin-cell]'));
+const passwordKeypad = document.querySelector<HTMLElement>('.password-form__keypad');
+
+const renderPin = () => {
+  pinCells.forEach((cell, index) => {
+    const digit = passwordInput?.value[index] ?? '';
+    cell.textContent = digit;
+    cell.classList.toggle('password-form__pin-cell--filled', digit !== '');
+  });
+};
+
+const checkPassword = () => {
+  if (!passwordInput || !passwordError) return;
+
+  if (passwordInput.value === '2709') {
+    window.location.assign('success.html');
+    return;
+  }
+
+  passwordError.textContent = 'Oops, incorrect((( Try again';
+  passwordError.hidden = false;
+  passwordInput.value = '';
+  renderPin();
+  passwordInput.focus();
+};
+
+passwordInput?.addEventListener('input', () => {
+  passwordInput.value = passwordInput.value.replace(/\D/g, '').slice(0, 4);
+  renderPin();
+  if (passwordError) passwordError.hidden = true;
+  if (passwordInput.value.length === 4) checkPassword();
+});
+
+passwordKeypad?.addEventListener('click', (event) => {
+  if (!passwordInput) return;
+
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-pin-digit], [data-pin-backspace], [data-pin-clear]');
+  if (!button) return;
+
+  if (button.hasAttribute('data-pin-digit') && passwordInput.value.length < 4) {
+    passwordInput.value += button.dataset.pinDigit;
+  } else if (button.hasAttribute('data-pin-backspace')) {
+    passwordInput.value = passwordInput.value.slice(0, -1);
+  } else if (button.hasAttribute('data-pin-clear')) {
+    passwordInput.value = '';
+  }
+
+  passwordInput.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+passwordForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  checkPassword();
+});
+
 const wishes = [
   'May the new year bring you people you can be yourself with.',
   'May you have the courage to dream and time for everything that truly matters.',
