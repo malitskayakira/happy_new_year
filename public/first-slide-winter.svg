@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" fill="none" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="snow-distant" x1="720" y1="475" x2="720" y2="700" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#dce8f1" stop-opacity=".78" />
+      <stop offset="0" stop-color="#dce8f1" stop-opacity=".78" />
       <stop offset="1" stop-color="#7590ad" stop-opacity=".3" />
     </linearGradient>
     <linearGradient id="snow-near" x1="720" y1="525" x2="720" y2="700" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f5f8fc" stop-opacity=".88" />
+      <stop offset="0" stop-color="#f5f8fc" stop-opacity=".88" />
       <stop offset="1" stop-color="#a9bfd2" stop-opacity=".56" />
     </linearGradient>
     <radialGradient id="pearl-light" cx=".32" cy=".24" r=".78">
-      <stop stop-color="#fff" />
+      <stop offset="0" stop-color="#fff" />
       <stop offset=".48" stop-color="#fff9e9" />
       <stop offset="1" stop-color="#f4d99e" />
     </radialGradient>
     <radialGradient id="gold-light" cx=".32" cy=".24" r=".78">
-      <stop stop-color="#fffbe7" />
+      <stop offset="0" stop-color="#fffbe7" />
       <stop offset=".44" stop-color="#ffe5a0" />
       <stop offset="1" stop-color="#d79c47" />
     </radialGradient>
@@ -30,31 +30,31 @@
       <feMerge><feMergeNode in="piece-halo" /><feMergeNode in="piece-shadow" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter>
     <linearGradient id="tree-needles" x1="760" y1="300" x2="1110" y2="585" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#39785a" />
+      <stop offset="0" stop-color="#39785a" />
       <stop offset=".48" stop-color="#17513b" />
       <stop offset="1" stop-color="#092f28" />
     </linearGradient>
     <linearGradient id="tree-trunk" x1="900" y1="500" x2="952" y2="620" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#805234" />
+      <stop offset="0" stop-color="#805234" />
       <stop offset="1" stop-color="#392a25" />
     </linearGradient>
     <linearGradient id="tree-star" x1="909" y1="233" x2="943" y2="276" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fffbe5" />
+      <stop offset="0" stop-color="#fffbe5" />
       <stop offset=".48" stop-color="#ffe38a" />
       <stop offset="1" stop-color="#d99134" />
     </linearGradient>
     <radialGradient id="tree-bauble-blue" cx=".3" cy=".24" r=".82">
-      <stop stop-color="#f2fcff" />
+      <stop offset="0" stop-color="#f2fcff" />
       <stop offset=".34" stop-color="#75c8f2" />
       <stop offset="1" stop-color="#245b9a" />
     </radialGradient>
     <radialGradient id="tree-bauble-white" cx=".3" cy=".24" r=".82">
-      <stop stop-color="#fff" />
+      <stop offset="0" stop-color="#fff" />
       <stop offset=".48" stop-color="#eef7ff" />
       <stop offset="1" stop-color="#a9bfd5" />
     </radialGradient>
     <radialGradient id="tree-bauble-gold" cx=".3" cy=".24" r=".82">
-      <stop stop-color="#fffde8" />
+      <stop offset="0" stop-color="#fffde8" />
       <stop offset=".42" stop-color="#f9d578" />
       <stop offset="1" stop-color="#bd7528" />
     </radialGradient>
@@ -222,55 +222,28 @@
     <ellipse cx="1142" cy="632" rx="40" ry="8" />
   </g>
   <g class="chess-scene" filter="url(#piece-shadow)">
-    <g class="chess-piece" data-thought="thought-cloud--one" role="button" tabindex="0" aria-label="White pawn: I am just White">
-      <rect class="chess-piece__hit-area" x="570" y="500" width="100" height="140" />
-      <use href="#pawn" x="594" y="526" width="54" height="101" style="color:#eaf2f8" />
-      <use href="#tap-indicator" x="638" y="507" width="24" height="24" />
-    </g>
-    <g class="chess-piece" data-thought="thought-cloud--two" role="button" tabindex="0" aria-label="Rook: THE ROOOOOOOOOOK!!!!">
-      <use href="#rook" x="718" y="515" width="64" height="112" style="color:#26354a" />
-      <use href="#tap-indicator" x="770" y="496" width="24" height="24" />
-    </g>
-    <g class="chess-piece" data-thought="thought-cloud--three" role="button" tabindex="0" aria-label="King: Where is my Queen?!">
-      <use href="#king" x="837" y="488" width="80" height="142" style="color:#eaf2f8" />
-      <use href="#tap-indicator" x="902" y="469" width="24" height="24" />
-    </g>
-    <g class="chess-piece" data-thought="thought-cloud--four" role="button" tabindex="0" aria-label="Knight: Why I am so small?!">
-      <use href="#knight" x="973" y="513" width="82" height="114" style="color:#26354a" />
-      <use href="#tap-indicator" x="1047" y="494" width="24" height="24" />
-    </g>
-    <g class="chess-piece" data-thought="thought-cloud--five" role="button" tabindex="0" aria-label="Bishop: My diagonal superpower OOOHHOOO!!!">
-      <use href="#bishop" x="1108" y="498" width="68" height="130" style="color:#eaf2f8" />
-      <use href="#tap-indicator" x="1162" y="479" width="24" height="24" />
-    </g>
-    <g class="chess-piece" data-thought="thought-cloud--six" role="button" tabindex="0" aria-label="Black pawn: I am just Black">
-      <use href="#pawn" x="1220" y="536" width="48" height="90" style="color:#26354a" />
-      <use href="#tap-indicator" x="1258" y="517" width="24" height="24" />
-    </g>
+    <use href="#pawn" x="594" y="526" width="54" height="101" style="color:#eaf2f8" />
+    <use href="#rook" x="718" y="515" width="64" height="112" style="color:#26354a" />
+    <use href="#king" x="837" y="488" width="80" height="142" style="color:#eaf2f8" />
+    <use href="#knight" x="973" y="513" width="82" height="114" style="color:#26354a" />
+    <use href="#bishop" x="1108" y="498" width="68" height="130" style="color:#eaf2f8" />
+    <use href="#pawn" x="1220" y="536" width="48" height="90" style="color:#26354a" />
   </g>
 
   <defs>
-    <symbol id="tap-indicator" viewBox="0 0 28 28">
-      <circle cx="14" cy="14" r="12" fill="#ffefb5" stroke="#17283d" stroke-width="1.5" />
-      <path d="M8 5 21 15l-6 .8-2.7 5.2L8 5Z" fill="#17283d" stroke="#fffdf2" stroke-linejoin="round" stroke-width="1.2" />
-    </symbol>
     <symbol id="thought-cloud" viewBox="0 0 220 76" preserveAspectRatio="none">
       <path d="M38 64C21 64 10 54 10 41c0-12 9-21 22-22C36 9 45 4 56 5c8-8 21-7 29 1 10-8 24-6 31 3 9-6 23-4 28 5 11-5 24 1 27 12 14-1 24 8 24 19 0 11-9 19-22 19H38Z" fill="#f8fbff" stroke="#718ba6" stroke-width="3" />
     </symbol>
     <style>
-      .chess-piece { cursor: pointer; outline: none; pointer-events: all; touch-action: manipulation; }
-      .chess-piece__hit-area { fill: transparent; pointer-events: all; }
-      .chess-piece:focus-visible { filter: drop-shadow(0 0 7px #ffe28c); }
-      .thought-cloud { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: thought-cloud-cycle 120s linear infinite; }
+      .thought-cloud { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: thought-cloud-cycle 30s ease-in-out infinite; }
       .thought-cloud--one { animation-delay: 0s; }
-      .thought-cloud--two { animation-delay: -100s; }
-      .thought-cloud--three { animation-delay: -80s; }
-      .thought-cloud--four { animation-delay: -60s; }
-      .thought-cloud--five { animation-delay: -40s; }
-      .thought-cloud--six { animation-delay: -20s; }
-      .thought-cloud.is-speaking { animation: none; opacity: 1; transform: scale(1); }
-      @keyframes thought-cloud-cycle { 0% { opacity: 0; transform: scale(.92); } .5%, 4% { opacity: 1; transform: scale(1); } 4.5%, 100% { opacity: 0; transform: scale(.97); } }
-      @media (prefers-reduced-motion: reduce) { .thought-cloud { animation: none; opacity: 0; transform: none; } }
+      .thought-cloud--two { animation-delay: -5s; }
+      .thought-cloud--three { animation-delay: -10s; }
+      .thought-cloud--four { animation-delay: -15s; }
+      .thought-cloud--five { animation-delay: -20s; }
+      .thought-cloud--six { animation-delay: -25s; }
+      @keyframes thought-cloud-cycle { 0% { opacity: 0; transform: scale(.92); } 1%, 19% { opacity: 1; transform: scale(1); } 21%, 100% { opacity: 0; transform: scale(.97); } }
+      @media (prefers-reduced-motion: reduce) { .thought-cloud { animation: none; opacity: 1; transform: none; } }
     </style>
   </defs>
 

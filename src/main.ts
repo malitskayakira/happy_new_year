@@ -18,45 +18,6 @@ document.querySelectorAll<HTMLElement>('[data-new-year-year]').forEach((element)
   element.textContent = String(nextYear);
 });
 
-const chessScene = document.querySelector<HTMLObjectElement>('[data-chess-scene]');
-let chessSceneInitialized = false;
-const initializeChessScene = () => {
-  if (!chessScene || chessSceneInitialized) return;
-  const sceneDocument = chessScene.contentDocument;
-  if (!sceneDocument) return;
-  chessSceneInitialized = true;
-
-  const pieces = Array.from(sceneDocument.querySelectorAll<SVGGElement>('[data-thought]'));
-  const thoughtClouds = Array.from(sceneDocument.querySelectorAll<SVGGElement>('.thought-cloud'));
-  let speakingTimeout: number | undefined;
-
-  const speak = (piece: SVGGElement) => {
-    const thoughtClass = piece.dataset.thought;
-    const thought = thoughtClouds.find((cloud) => thoughtClass && cloud.classList.contains(thoughtClass));
-    if (!thought) return;
-
-    thoughtClouds.forEach((cloud) => cloud.classList.remove('is-speaking'));
-    if (speakingTimeout !== undefined) window.clearTimeout(speakingTimeout);
-    thought.classList.add('is-speaking');
-    speakingTimeout = window.setTimeout(() => {
-      thought.classList.remove('is-speaking');
-      speakingTimeout = undefined;
-    }, 6000);
-  };
-
-  pieces.forEach((piece) => {
-    piece.addEventListener('click', () => speak(piece));
-    piece.addEventListener('keydown', (event: KeyboardEvent) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        speak(piece);
-      }
-    });
-  });
-};
-chessScene?.addEventListener('load', initializeChessScene);
-if (chessScene?.contentDocument?.readyState === 'complete') initializeChessScene();
-
 const wishes = [
   'May the new year bring you people you can be yourself with.',
   'May you have the courage to dream and time for everything that truly matters.',

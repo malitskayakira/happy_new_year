@@ -204,8 +204,6 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .hero__signoff-star { color: var(--color-gold); font-size: 17px; }
 
 .hero-art { position: relative; z-index: 3; width: min(100%, 500px); min-height: 492px; justify-self: end; pointer-events: none; }
-.hero-art__prompt { position: absolute; top: 7%; right: 0; display: flex; align-items: center; gap: 8px; border: 1px solid rgb(255 240 178 / 58%); border-radius: 999px; padding: 8px 12px; background: rgb(5 9 20 / 72%); box-shadow: 0 0 18px rgb(255 219 137 / 24%); color: #fff0b2; font-size: 12px; font-weight: 600; text-shadow: 0 1px 6px #050914; white-space: nowrap; }
-.hero-art__prompt span { color: #ffe28c; font-size: 18px; line-height: 1; }
 .bottom-note { display: flex; min-height: 70px; align-items: center; gap: 15px; border-top: 1px solid rgb(226 231 220 / 12%); }
 .bottom-note__line { width: 22px; height: 1px; background: var(--color-gold); }
 .bottom-note p { flex: 1; color: #c0cbc3; font-size: 12px; }
@@ -472,7 +470,6 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .button { min-height: 46px; padding: 0 15px; font-size: 12px; }
   .hero__signoff { margin-top: 30px; }
   .hero-art { width: min(100%, 390px); min-height: auto; aspect-ratio: 1 / .86; justify-self: center; margin-top: 4px; }
-  .hero-art__prompt { top: 5%; right: 0; gap: 6px; padding: 7px 9px; font-size: 12px; }
   .bottom-note { min-height: 58px; }
   .bottom-note p { font-size: 12px; }
   .site-footer { min-height: 45px; font-size: 12px; }
