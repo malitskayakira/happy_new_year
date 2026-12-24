@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="only light" />
     <meta name="theme-color" content="#05091e" />
-    <meta name="description" content="A snowy skating scene opens your New Year greeting." />
+    <meta name="description" content="A white rabbit runs through a dark, starry winter sky as your greeting loads." />
     <title>Well Done — Happy New Year</title>
   </head>
   <body data-page="success">
-    <main class="winter-countdown" aria-label="A winter skating scene is opening your greeting">
-      <div class="winter-countdown__aurora" aria-hidden="true"></div>
+    <main class="winter-countdown" aria-label="A white rabbit is running through a snowy night. Your greeting will open in eight seconds.">
+      <div class="winter-countdown__nebula" aria-hidden="true"></div>
+      <div class="winter-countdown__stars" aria-hidden="true"></div>
       <div class="winter-countdown__vortex winter-countdown__vortex--main" aria-hidden="true"><span>✦</span></div>
       <div class="winter-countdown__vortex winter-countdown__vortex--inner" aria-hidden="true"><span>✧</span></div>
       <div class="winter-countdown__snow" aria-hidden="true"></div>
@@ -29,6 +30,20 @@
             <stop offset="0" stop-color="#a9a1ff" stop-opacity=".48" />
             <stop offset="1" stop-color="#6c7dff" stop-opacity="0" />
           </radialGradient>
+          <linearGradient id="rabbit-fur" x1=".2" x2=".8" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".58" stop-color="#f5f7ff" />
+            <stop offset="1" stop-color="#c6d3ec" />
+          </linearGradient>
+          <linearGradient id="rabbit-ear" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffd4e7" />
+            <stop offset="1" stop-color="#e994c4" />
+          </linearGradient>
+          <linearGradient id="rabbit-loader" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#a9baff" />
+            <stop offset=".52" stop-color="#fff" />
+            <stop offset="1" stop-color="#e4aaff" />
+          </linearGradient>
         </defs>
         <path d="M0 320 147 140l78 92 126-173 156 205 136-164 120 152 98-106 99 174v180H0Z" fill="url(#countdown-mountain)" opacity=".48" />
         <path d="m94 209 131 23-78-92Zm257-150 96 205-90-88-48 18-22-21Zm292 41 114 152-110-29-34 25-32-37Z" fill="#f5fbff" opacity=".76" />
@@ -38,28 +53,53 @@
         <ellipse cx="485" cy="411" rx="215" ry="30" fill="none" stroke="#e9f7ff" stroke-opacity=".52" stroke-width="2" />
         <ellipse cx="485" cy="411" rx="170" ry="19" fill="none" stroke="#b6baff" stroke-opacity=".42" stroke-width="1.5" />
         <ellipse cx="485" cy="305" rx="170" ry="145" fill="url(#countdown-halo)" />
-        <g class="winter-countdown__couple">
-          <g class="winter-countdown__skater winter-countdown__skater--left">
-            <path d="M411 264q-19-28-1-42 17-11 30 1l12 15-6 28-24 8Z" fill="#080b18" />
-            <circle cx="430" cy="226" r="13" fill="#090e20" />
-            <path d="M418 221q7-20 24-9l7 10q-11-8-20 1l-9 5Z" fill="#060812" />
-            <path d="m417 241-19 8-11 47q24 16 53 5l10-43-13-16Z" fill="#111329" stroke="#756db4" stroke-width="2" />
-            <path d="m415 247-25 16-23-8m81-6 20 8 18-12" fill="none" stroke="#090d1b" stroke-linecap="round" stroke-width="8" />
-            <path d="m414 295-8 43-26 20m52-20 22 31" fill="none" stroke="#0b1021" stroke-linecap="round" stroke-width="10" />
-            <path d="m378 358-18 4m93-1 16 5" fill="none" stroke="#dce5ff" stroke-linecap="round" stroke-width="4" />
-            <path d="m414 242 18 5 13-7" fill="none" stroke="#433b72" stroke-linecap="round" stroke-width="4" />
+        <path class="winter-countdown__loader-track" d="M55 447c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0" pathLength="1000" />
+        <path class="winter-countdown__loader-fill" d="M55 447c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0" pathLength="1000" />
+        <ellipse class="winter-countdown__rabbit-shadow" cx="485" cy="373" rx="75" ry="12" />
+        <g class="winter-countdown__rabbit">
+          <g class="winter-countdown__rabbit-hind-leg winter-countdown__rabbit-hind-leg--far">
+            <path d="M447 322q-11 13-17 27l-16 8q-8 8 5 12l22-3q15-9 20-30" fill="url(#rabbit-fur)" stroke="#bbc9e2" stroke-width="2" stroke-linejoin="round" />
           </g>
-          <g class="winter-countdown__skater winter-countdown__skater--right">
-            <circle cx="525" cy="223" r="13" fill="#091020" />
-            <path d="M513 219q5-18 23-11l7 13-9-5-8 6-12 1Z" fill="#050812" />
-            <path d="m514 240-17 9-9 47q26 16 54 3l9-45-17-15Z" fill="#0e1830" stroke="#657bb4" stroke-width="2" />
-            <path d="m511 247-16 7-16-9m73 6 20 15 18-2" fill="none" stroke="#080d1a" stroke-linecap="round" stroke-width="8" />
-            <path d="m510 295-20 39-23 13m57-15 17 31" fill="none" stroke="#0a1223" stroke-linecap="round" stroke-width="10" />
-            <path d="m463 348-15 8m98 8 17 4" fill="none" stroke="#dce5ff" stroke-linecap="round" stroke-width="4" />
-            <path d="m514 242 14 6 17-7" fill="none" stroke="#343d71" stroke-linecap="round" stroke-width="4" />
+          <g class="winter-countdown__rabbit-ears">
+            <g class="winter-countdown__rabbit-ear winter-countdown__rabbit-ear--far">
+              <path d="M500 258q-17-37-13-77 2-23 14-21 13 3 14 25l2 76Z" fill="url(#rabbit-fur)" stroke="#d5deef" stroke-width="2" />
+              <path d="M501 245q-11-36-8-61 1-10 6-10 7 3 8 16l2 52Z" fill="url(#rabbit-ear)" />
+            </g>
+            <g class="winter-countdown__rabbit-ear winter-countdown__rabbit-ear--near">
+              <path d="M518 256q-1-42 20-75 12-18 21-10 10 9 1 28-14 32-29 61Z" fill="url(#rabbit-fur)" stroke="#d5deef" stroke-width="2" />
+              <path d="M524 245q3-36 17-55 6-8 10-4 5 7-2 19l-19 39Z" fill="url(#rabbit-ear)" />
+            </g>
           </g>
-          <path d="m466 260 30-3" fill="none" stroke="#241f48" stroke-linecap="round" stroke-width="4" />
-          <path d="M480 244v-11m-5 5h10" stroke="#dce0ff" stroke-linecap="round" stroke-width="2" />
+          <g class="winter-countdown__rabbit-body">
+            <path d="M423 311q-7-21 11-31 13-8 31-2 18 6 32 12 13-10 29-3 21 9 15 31-5 19-28 25-27 12-61 2-22-5-29-20-4-7 0-14Z" fill="url(#rabbit-fur)" stroke="#d8e1f1" stroke-width="2" />
+            <path d="M454 295q21 8 43 2m-42 5q20 8 40 4m-47 7q24 8 45 4m-30 13q19 5 35 1" fill="none" stroke="#d9e2f2" stroke-linecap="round" stroke-width="2" opacity=".8" />
+            <path d="M472 285q6-7 13-7m8 7q7-6 13-4m-61 9q-5-5-10-4m-3 10q-6-4-10-1m100-1q6-4 11-1" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" />
+            <g class="winter-countdown__rabbit-tail">
+              <circle cx="418" cy="303" r="13" fill="url(#rabbit-fur)" />
+              <circle cx="411" cy="299" r="7" fill="#fff" />
+              <circle cx="420" cy="294" r="7" fill="#fff" />
+              <circle cx="425" cy="303" r="7" fill="#f2f5ff" />
+              <path d="m409 309 6-2m4 3 4-2" stroke="#dce5f4" stroke-linecap="round" stroke-width="2" />
+            </g>
+            <path d="M490 299q7-15 22-16 20-2 30 12 9 14-2 28-11 14-29 8-20-7-21-32Z" fill="url(#rabbit-fur)" stroke="#d8e1f1" stroke-width="2" />
+            <ellipse cx="549" cy="300" rx="12" ry="9" fill="#fff" />
+            <path d="M545 298q9-8 17 0-2 8-9 8-6-1-8-8Z" fill="#ef86b7" />
+            <circle cx="535" cy="283" r="4" fill="#15182c" />
+            <circle cx="536" cy="282" r="1.3" fill="#fff" />
+            <path d="M553 300q14-7 24-7m-23 10q14 0 25 5m-32-3q-7 8-15 7" fill="none" stroke="#e9e9f4" stroke-linecap="round" stroke-width="1.5" />
+            <path d="M502 313q10 10 23 5m-93 1q-4 7 3 12m6-48q7-7 14-5" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" />
+          </g>
+          <g class="winter-countdown__rabbit-leg winter-countdown__rabbit-leg--far">
+            <path d="M505 322q8 11 2 23l-13 12q-4 8 8 8l17-10q10-14 2-31" fill="url(#rabbit-fur)" stroke="#bdcbe4" stroke-width="2" stroke-linejoin="round" />
+          </g>
+          <g class="winter-countdown__rabbit-hind-leg winter-countdown__rabbit-hind-leg--near">
+            <path d="M440 322q-4 15 6 24l16 7q7 8-4 12l-22-5q-13-11-12-27" fill="url(#rabbit-fur)" stroke="#bbc9e2" stroke-width="2" stroke-linejoin="round" />
+            <path d="m427 359 15 2m-11-5 10 2" stroke="#ef9abd" stroke-linecap="round" stroke-width="2" />
+          </g>
+          <g class="winter-countdown__rabbit-leg winter-countdown__rabbit-leg--near">
+            <path d="M521 318q-4 13 5 24l15 7q7 8-5 11l-20-8q-11-13-5-30" fill="url(#rabbit-fur)" stroke="#bdcbe4" stroke-width="2" stroke-linejoin="round" />
+            <path d="m522 355 12 3m-9-6 9 2" stroke="#ef9abd" stroke-linecap="round" stroke-width="2" />
+          </g>
         </g>
         <g fill="#f5fbff" opacity=".88">
           <circle cx="176" cy="317" r="3" /><circle cx="256" cy="363" r="2" /><circle cx="727" cy="333" r="3" />

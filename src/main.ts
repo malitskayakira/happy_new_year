@@ -77,10 +77,9 @@ passwordForm?.addEventListener('submit', (event) => {
 });
 
 const winterCountdown = document.querySelector<HTMLElement>('.winter-countdown');
-const skatingCouple = document.querySelector<SVGGElement>('.winter-countdown__couple');
-const snowCover = document.querySelector<HTMLElement>('.winter-countdown__cover');
+const runningRabbit = document.querySelector<SVGGElement>('.winter-countdown__rabbit');
 
-if (document.body.dataset.page === 'success' && winterCountdown && skatingCouple && snowCover) {
+if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit) {
   let hasNavigated = false;
   const navigateToGreeting = () => {
     if (hasNavigated) return;
@@ -89,20 +88,11 @@ if (document.body.dataset.page === 'success' && winterCountdown && skatingCouple
     window.location.assign('greeting.html');
   };
 
-  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--vortex'), 850);
-  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--skating'), 1900);
-
-  skatingCouple.addEventListener('animationend', (event) => {
-    if ((event as AnimationEvent).animationName !== 'winter-countdown-skate-across') return;
-
-    winterCountdown.classList.add('winter-countdown--finale');
-  });
-
-  snowCover.addEventListener('animationend', (event) => {
-    if ((event as AnimationEvent).animationName === 'winter-countdown-snow-cover') navigateToGreeting();
-  });
-
-  window.setTimeout(navigateToGreeting, 12000);
+  winterCountdown.classList.add('winter-countdown--loading');
+  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--vortex'), 700);
+  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--rabbit-running'), 850);
+  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--finale'), 7300);
+  window.setTimeout(navigateToGreeting, 8000);
 }
 
 const wishes = [
