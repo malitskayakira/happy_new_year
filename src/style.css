@@ -622,51 +622,44 @@ body[data-page='success']::after {
 .entry-card--success h1 { font-size: clamp(34px, 6vw, 48px); }
 .entry-card--success h1 span { display: inline-block; margin-top: 12px; font-size: .73em; line-height: 1.35; }
 .entry-card__continue { margin-top: 2px; }
-.winter-countdown { position: relative; z-index: 1; display: flex; min-height: 100vh; min-height: 100svh; flex-direction: column; align-items: center; overflow: hidden; }
-.winter-countdown__content { position: relative; z-index: 4; display: flex; width: 100%; min-height: 100vh; min-height: 100svh; flex-direction: column; align-items: center; padding: clamp(30px, 5vh, 64px) 22px 24px; text-align: center; }
-.winter-countdown__eyebrow { margin: 0 0 15px; color: #f3dfb3; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; text-shadow: 0 1px 10px #10213e; }
-.winter-countdown__eyebrow span { padding: 0 7px; color: #fff1c8; text-shadow: 0 0 12px #fff1c8; }
-.winter-countdown__content h1 { color: #f7f8ff; font-family: var(--font-display); font-size: clamp(34px, 5vw, 58px); font-weight: 400; line-height: 1.08; text-shadow: 0 4px 24px rgb(3 12 29 / 62%), 0 0 20px rgb(191 222 255 / 28%); }
-.winter-countdown__content h1 span { color: #f3d9a1; font-style: italic; }
-.winter-countdown__text { margin: 13px 0 0; color: #e2eafa; font-size: clamp(12px, 1.5vw, 15px); line-height: 1.6; text-shadow: 0 2px 12px #10213e; }
-.winter-countdown__number { display: grid; width: clamp(86px, 12vw, 118px); aspect-ratio: 1; place-items: center; margin-top: 13px; border: 1px solid rgb(241 226 193 / 66%); border-radius: 50%; background: radial-gradient(circle, rgb(236 246 255 / 19%), rgb(149 190 234 / 7%) 64%, transparent 68%); box-shadow: 0 0 34px rgb(173 216 255 / 31%), inset 0 0 22px rgb(206 230 255 / 18%); color: #fff8df; font-family: var(--font-display); font-size: clamp(58px, 9vw, 84px); line-height: 1; text-shadow: 0 0 22px rgb(203 230 255 / 91%); animation: winter-countdown-pulse 1.4s ease-in-out infinite alternate; }
-.winter-countdown__seconds { margin: 5px 0 0; color: #e7eaf3; font-size: 10px; letter-spacing: .23em; text-transform: uppercase; }
-.winter-countdown__continue { margin-top: auto; }
+.winter-countdown { position: fixed; z-index: 2; inset: 0; min-width: 320px; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 74%, #182750 0, #0b1532 45%, #05091e 100%); }
+.winter-countdown__aurora { position: absolute; z-index: 0; top: -21%; left: -26%; width: 152%; height: 66%; border-radius: 50%; background: radial-gradient(ellipse at 25% 60%, rgb(83 121 255 / 34%), transparent 48%), radial-gradient(ellipse at 54% 36%, rgb(158 99 255 / 26%), transparent 45%), radial-gradient(ellipse at 78% 58%, rgb(61 198 227 / 20%), transparent 43%); filter: blur(40px); opacity: .72; transform: rotate(-8deg); animation: winter-countdown-aurora 9s ease-in-out infinite alternate; }
 .winter-countdown__scene { position: absolute; z-index: 1; bottom: -1px; left: 50%; display: block; width: 100%; height: min(64vh, 650px); transform: translateX(-50%); }
-.winter-countdown__couple { transform-box: fill-box; transform-origin: center; animation: winter-countdown-glide 2.8s ease-in-out infinite; }
+.winter-countdown__couple { opacity: 0; filter: drop-shadow(0 0 8px rgb(139 151 255 / 58%)); transform-box: fill-box; transform-origin: center; }
 .winter-countdown__skater { transform-box: fill-box; transform-origin: center bottom; animation: winter-countdown-skate 1.15s ease-in-out infinite alternate; }
 .winter-countdown__skater--right { animation-delay: -.55s; }
-.winter-countdown__vortex { position: absolute; z-index: 2; bottom: 17%; width: clamp(300px, 45vw, 720px); aspect-ratio: 1; border: 1px solid rgb(226 243 255 / 20%); border-right-color: transparent; border-bottom-color: rgb(226 243 255 / 48%); border-radius: 50%; box-shadow: 0 0 24px rgb(188 224 255 / 12%), inset 0 0 24px rgb(188 224 255 / 9%); animation: winter-countdown-vortex 18s linear infinite; }
-.winter-countdown__vortex::before, .winter-countdown__vortex::after { position: absolute; inset: 12%; border: 1px dashed rgb(235 247 255 / 32%); border-right-color: transparent; border-radius: 50%; content: ''; }
-.winter-countdown__vortex::after { inset: 25%; border-style: solid; border-top-color: transparent; border-bottom-color: rgb(213 237 255 / 42%); }
-.winter-countdown__vortex span { position: absolute; top: 10%; left: 50%; color: #fff7dd; font-size: 24px; filter: drop-shadow(0 0 12px #fff); }
-.winter-countdown__vortex--left { left: -19%; }
-.winter-countdown__vortex--right { right: -20%; bottom: 9%; width: clamp(245px, 37vw, 570px); animation-direction: reverse; animation-duration: 23s; }
-.winter-countdown__vortex--right span { top: auto; right: 12%; bottom: 14%; left: auto; color: #d7edff; }
-.winter-countdown__snow { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
+.winter-countdown--skating .winter-countdown__couple { opacity: 1; animation: winter-countdown-skate-across 5.2s cubic-bezier(.42, 0, .58, 1) forwards; }
+.winter-countdown__vortex { position: absolute; z-index: 2; top: 54%; left: 50%; width: clamp(290px, 56vw, 720px); aspect-ratio: 1; border: 2px solid rgb(187 200 255 / 45%); border-right-color: rgb(185 143 255 / 82%); border-bottom-color: transparent; border-radius: 50%; opacity: 0; box-shadow: 0 0 28px rgb(126 143 255 / 22%), inset 0 0 34px rgb(133 132 255 / 15%); transform: translate(-50%, -50%) scale(.08) rotate(-72deg); transition: opacity .9s ease, transform 1.15s cubic-bezier(.18, .8, .25, 1); }
+.winter-countdown__vortex::before, .winter-countdown__vortex::after { position: absolute; inset: 10%; border: 2px dashed rgb(203 218 255 / 48%); border-right-color: transparent; border-radius: 50%; content: ''; animation: winter-countdown-vortex-spin 5s linear infinite; }
+.winter-countdown__vortex::after { inset: 24%; border-color: rgb(160 140 255 / 68%); border-top-color: transparent; border-bottom-color: transparent; animation-direction: reverse; animation-duration: 3.2s; }
+.winter-countdown__vortex span { position: absolute; top: 11%; left: 48%; color: #f4f4ff; font-size: 24px; filter: drop-shadow(0 0 12px #a9a7ff); }
+.winter-countdown__vortex--inner { width: clamp(185px, 34vw, 420px); border-color: rgb(129 145 255 / 34%); border-left-color: transparent; }
+.winter-countdown__vortex--inner::before { inset: 17%; border-color: rgb(166 137 255 / 52%); border-bottom-color: transparent; animation-duration: 3.8s; }
+.winter-countdown__vortex--inner span { top: auto; right: 13%; bottom: 17%; left: auto; color: #d9e3ff; }
+.winter-countdown--vortex .winter-countdown__vortex { opacity: .78; transform: translate(-50%, -50%) scale(1) rotate(0); }
+.winter-countdown--skating .winter-countdown__vortex { opacity: .3; }
+.winter-countdown__snow { position: absolute; z-index: 4; inset: 0; overflow: hidden; pointer-events: none; }
 .winter-countdown__snow::before, .winter-countdown__snow::after { position: absolute; inset: -100% 0 0; content: ''; background-repeat: repeat; pointer-events: none; }
-.winter-countdown__snow::before { opacity: .7; background-image: radial-gradient(2px 2px at 35px 48px, #fff 50%, transparent 100%), radial-gradient(3px 3px at 122px 172px, #fff 50%, transparent 100%), radial-gradient(1.5px 1.5px at 225px 98px, #e0f0ff 50%, transparent 100%), linear-gradient(105deg, transparent 48%, rgb(235 247 255 / 36%) 49%, transparent 50%); background-size: 250px 230px, 320px 300px, 200px 180px, 280px 260px; animation: winter-countdown-blizzard 5s linear infinite; }
-.winter-countdown__snow::after { opacity: .42; background-image: radial-gradient(4px 4px at 74px 85px, #fff 50%, transparent 100%), radial-gradient(3px 3px at 190px 230px, #e3f2ff 50%, transparent 100%); background-size: 370px 340px, 420px 390px; animation: winter-countdown-blizzard 8s linear -3s infinite; }
+.winter-countdown__snow::before { opacity: .72; background-image: radial-gradient(2px 2px at 35px 48px, #fff 50%, transparent 100%), radial-gradient(3px 3px at 122px 172px, #fff 50%, transparent 100%), radial-gradient(1.5px 1.5px at 225px 98px, #dce8ff 50%, transparent 100%), linear-gradient(105deg, transparent 48%, rgb(205 221 255 / 44%) 49%, transparent 50%); background-size: 250px 230px, 320px 300px, 200px 180px, 280px 260px; animation: winter-countdown-blizzard 5s linear infinite; }
+.winter-countdown__snow::after { opacity: .42; background-image: radial-gradient(4px 4px at 74px 85px, #fff 50%, transparent 100%), radial-gradient(3px 3px at 190px 230px, #cbd9ff 50%, transparent 100%); background-size: 370px 340px, 420px 390px; animation: winter-countdown-blizzard 8s linear -3s infinite; }
+.winter-countdown--skating .winter-countdown__snow::before { opacity: .96; animation-duration: 2.8s; }
+.winter-countdown--skating .winter-countdown__snow::after { opacity: .7; animation-duration: 4.2s; }
+.winter-countdown__cover { position: absolute; z-index: 8; inset: 0; overflow: hidden; background: linear-gradient(165deg, #cbdcff 0%, #f5f8ff 42%, #fff 100%); transform: translateY(105%); }
+.winter-countdown__cover::before { position: absolute; inset: -30%; background-image: radial-gradient(5px 5px at 45px 70px, #fff 50%, transparent 100%), radial-gradient(3px 3px at 125px 145px, #e3eaff 50%, transparent 100%), radial-gradient(7px 7px at 220px 35px, #fff 50%, transparent 100%), linear-gradient(115deg, transparent 48%, rgb(255 255 255 / 72%) 49%, transparent 50%); background-size: 150px 135px, 190px 170px, 260px 230px, 320px 260px; content: ''; animation: winter-countdown-cover-flurry .65s linear infinite; }
+.winter-countdown--finale .winter-countdown__cover { animation: winter-countdown-snow-cover 1.45s cubic-bezier(.18, .8, .22, 1) forwards; }
 @keyframes winter-countdown-blizzard { to { background-position: 170px 490px, -110px 570px, 230px 430px, -180px 530px; } }
-@keyframes winter-countdown-vortex { to { transform: rotate(360deg); } }
-@keyframes winter-countdown-glide { 0%, 100% { transform: translateX(-8px) rotate(-1.5deg); } 50% { transform: translateX(8px) rotate(1.5deg); } }
+@keyframes winter-countdown-vortex-spin { to { transform: rotate(360deg); } }
+@keyframes winter-countdown-aurora { from { transform: rotate(-8deg) translateX(-2%); opacity: .54; } to { transform: rotate(-2deg) translateX(3%); opacity: .86; } }
+@keyframes winter-countdown-skate-across { 0% { transform: translateX(-650px) translateY(0); } 18% { transform: translateX(-420px) translateY(-8px); } 43% { transform: translateX(-135px) translateY(0); } 68% { transform: translateX(160px) translateY(-7px); } 88% { transform: translateX(420px) translateY(0); } 100% { transform: translateX(650px) translateY(-5px); } }
 @keyframes winter-countdown-skate { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-7px) rotate(2deg); } }
-@keyframes winter-countdown-pulse { from { transform: scale(.96); } to { transform: scale(1.04); } }
+@keyframes winter-countdown-snow-cover { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes winter-countdown-cover-flurry { to { background-position: 90px 130px, -100px 220px, 160px 180px, -180px 210px; } }
 
 @media (max-width: 760px) {
-  .winter-countdown__content { padding: 32px 16px 21px; }
-  .winter-countdown__eyebrow { max-width: 310px; font-size: 9px; letter-spacing: .14em; }
-  .winter-countdown__content h1 { font-size: clamp(31px, 8vw, 42px); }
-  .winter-countdown__text { max-width: 300px; }
+  .winter-countdown__aurora { top: -9%; left: -45%; width: 190%; height: 52%; filter: blur(28px); }
   .winter-countdown__scene { height: min(58vh, 520px); }
-  .winter-countdown__vortex { bottom: 13%; width: 78vw; }
-  .winter-countdown__vortex--left { left: -43%; }
-  .winter-countdown__vortex--right { right: -45%; bottom: 8%; width: 67vw; }
-  .winter-countdown__continue { min-height: 48px; margin-bottom: 4px; padding: 0 16px; font-size: 11px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .winter-countdown__couple, .winter-countdown__skater, .winter-countdown__vortex, .winter-countdown__snow::before, .winter-countdown__snow::after, .winter-countdown__number { animation: none; }
+  .winter-countdown__vortex { top: 52%; width: 82vw; }
+  .winter-countdown__vortex--inner { width: 53vw; }
 }
 
 @media (max-width: 760px) {

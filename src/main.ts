@@ -76,19 +76,33 @@ passwordForm?.addEventListener('submit', (event) => {
   checkPassword();
 });
 
-const countdownElement = document.querySelector<HTMLElement>('[data-countdown]');
+const winterCountdown = document.querySelector<HTMLElement>('.winter-countdown');
+const skatingCouple = document.querySelector<SVGGElement>('.winter-countdown__couple');
+const snowCover = document.querySelector<HTMLElement>('.winter-countdown__cover');
 
-if (document.body.dataset.page === 'success' && countdownElement) {
-  let countdown = 9;
-  const countdownTimer = window.setInterval(() => {
-    countdown -= 1;
-    countdownElement.textContent = String(countdown);
+if (document.body.dataset.page === 'success' && winterCountdown && skatingCouple && snowCover) {
+  let hasNavigated = false;
+  const navigateToGreeting = () => {
+    if (hasNavigated) return;
 
-    if (countdown === 0) {
-      window.clearInterval(countdownTimer);
-      window.setTimeout(() => window.location.assign('greeting.html'), 800);
-    }
-  }, 1000);
+    hasNavigated = true;
+    window.location.assign('greeting.html');
+  };
+
+  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--vortex'), 850);
+  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--skating'), 1900);
+
+  skatingCouple.addEventListener('animationend', (event) => {
+    if ((event as AnimationEvent).animationName !== 'winter-countdown-skate-across') return;
+
+    winterCountdown.classList.add('winter-countdown--finale');
+  });
+
+  snowCover.addEventListener('animationend', (event) => {
+    if ((event as AnimationEvent).animationName === 'winter-countdown-snow-cover') navigateToGreeting();
+  });
+
+  window.setTimeout(navigateToGreeting, 12000);
 }
 
 const wishes = [

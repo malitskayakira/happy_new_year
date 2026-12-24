@@ -4,37 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#101b37" />
-    <meta name="description" content="Your password was entered correctly — your New Year greeting is ready." />
+    <meta name="theme-color" content="#05091e" />
+    <meta name="description" content="A snowy skating scene opens your New Year greeting." />
     <title>Well Done — Happy New Year</title>
   </head>
   <body data-page="success">
-    <div class="password-sky" aria-hidden="true">
-      <img class="password-sky__clouds" src="%BASE_URL%password-sky.svg" alt="" />
-      <div class="password-starfall">
-        <span class="password-starfall__meteor password-starfall__meteor--one"></span>
-        <span class="password-starfall__meteor password-starfall__meteor--two"></span>
-        <span class="password-starfall__meteor password-starfall__meteor--three"></span>
-      </div>
-    </div>
-    <main class="winter-countdown" aria-labelledby="success-title">
-      <div class="winter-countdown__vortex winter-countdown__vortex--left" aria-hidden="true"><span>✧</span></div>
-      <div class="winter-countdown__vortex winter-countdown__vortex--right" aria-hidden="true"><span>✦</span></div>
+    <main class="winter-countdown" aria-label="A winter skating scene is opening your greeting">
+      <div class="winter-countdown__aurora" aria-hidden="true"></div>
+      <div class="winter-countdown__vortex winter-countdown__vortex--main" aria-hidden="true"><span>✦</span></div>
+      <div class="winter-countdown__vortex winter-countdown__vortex--inner" aria-hidden="true"><span>✧</span></div>
       <div class="winter-countdown__snow" aria-hidden="true"></div>
       <svg class="winter-countdown__scene" viewBox="0 0 960 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="countdown-mountain" x1="0" x2="0.2" y1="0" y2="1">
-            <stop offset="0" stop-color="#e8f4ff" />
-            <stop offset="1" stop-color="#8eaed0" />
+            <stop offset="0" stop-color="#dceaff" />
+            <stop offset="1" stop-color="#687fae" />
           </linearGradient>
           <linearGradient id="countdown-ice" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stop-color="#c9e8ff" stop-opacity=".08" />
-            <stop offset=".5" stop-color="#e9f7ff" stop-opacity=".62" />
-            <stop offset="1" stop-color="#8cc5f1" stop-opacity=".08" />
+            <stop offset="0" stop-color="#9ba9ff" stop-opacity=".08" />
+            <stop offset=".5" stop-color="#e9f2ff" stop-opacity=".62" />
+            <stop offset="1" stop-color="#9d8bff" stop-opacity=".08" />
           </linearGradient>
           <radialGradient id="countdown-halo">
-            <stop offset="0" stop-color="#b9dfff" stop-opacity=".56" />
-            <stop offset="1" stop-color="#8bc7ff" stop-opacity="0" />
+            <stop offset="0" stop-color="#a9a1ff" stop-opacity=".48" />
+            <stop offset="1" stop-color="#6c7dff" stop-opacity="0" />
           </radialGradient>
         </defs>
         <path d="M0 320 147 140l78 92 126-173 156 205 136-164 120 152 98-106 99 174v180H0Z" fill="url(#countdown-mountain)" opacity=".48" />
@@ -43,44 +36,37 @@
         <path d="M0 388q181-57 360-10t328-5q146-48 272 3v133H0Z" fill="#f3f8ff" opacity=".72" />
         <ellipse cx="485" cy="411" rx="264" ry="49" fill="url(#countdown-ice)" />
         <ellipse cx="485" cy="411" rx="215" ry="30" fill="none" stroke="#e9f7ff" stroke-opacity=".52" stroke-width="2" />
-        <ellipse cx="485" cy="411" rx="170" ry="19" fill="none" stroke="#a8d7fa" stroke-opacity=".42" stroke-width="1.5" />
+        <ellipse cx="485" cy="411" rx="170" ry="19" fill="none" stroke="#b6baff" stroke-opacity=".42" stroke-width="1.5" />
         <ellipse cx="485" cy="305" rx="170" ry="145" fill="url(#countdown-halo)" />
         <g class="winter-countdown__couple">
           <g class="winter-countdown__skater winter-countdown__skater--left">
-            <path d="M411 264q-19-28-1-42 17-11 30 1l12 15-6 28-24 8Z" fill="#523344" />
-            <circle cx="430" cy="226" r="13" fill="#f2cdbd" />
-            <path d="M418 221q7-20 24-9l7 10q-11-8-20 1l-9 5Z" fill="#553545" />
-            <path d="m417 241-19 8-11 47q24 16 53 5l10-43-13-16Z" fill="#b84e69" stroke="#f1a2b1" stroke-width="2" />
-            <path d="m415 247-25 16-23-8m81-6 20 8 18-12" fill="none" stroke="#f2cdbd" stroke-linecap="round" stroke-width="8" />
-            <path d="m414 295-8 43-26 20m52-20 22 31" fill="none" stroke="#334563" stroke-linecap="round" stroke-width="10" />
-            <path d="m378 358-18 4m93-1 16 5" fill="none" stroke="#f6fbff" stroke-linecap="round" stroke-width="4" />
-            <path d="m414 242 18 5 13-7" fill="none" stroke="#f2d89e" stroke-linecap="round" stroke-width="4" />
+            <path d="M411 264q-19-28-1-42 17-11 30 1l12 15-6 28-24 8Z" fill="#080b18" />
+            <circle cx="430" cy="226" r="13" fill="#090e20" />
+            <path d="M418 221q7-20 24-9l7 10q-11-8-20 1l-9 5Z" fill="#060812" />
+            <path d="m417 241-19 8-11 47q24 16 53 5l10-43-13-16Z" fill="#111329" stroke="#756db4" stroke-width="2" />
+            <path d="m415 247-25 16-23-8m81-6 20 8 18-12" fill="none" stroke="#090d1b" stroke-linecap="round" stroke-width="8" />
+            <path d="m414 295-8 43-26 20m52-20 22 31" fill="none" stroke="#0b1021" stroke-linecap="round" stroke-width="10" />
+            <path d="m378 358-18 4m93-1 16 5" fill="none" stroke="#dce5ff" stroke-linecap="round" stroke-width="4" />
+            <path d="m414 242 18 5 13-7" fill="none" stroke="#433b72" stroke-linecap="round" stroke-width="4" />
           </g>
           <g class="winter-countdown__skater winter-countdown__skater--right">
-            <circle cx="525" cy="223" r="13" fill="#e9bd9f" />
-            <path d="M513 219q5-18 23-11l7 13-9-5-8 6-12 1Z" fill="#342e3c" />
-            <path d="m514 240-17 9-9 47q26 16 54 3l9-45-17-15Z" fill="#547fa6" stroke="#a5d5f5" stroke-width="2" />
-            <path d="m511 247-16 7-16-9m73 6 20 15 18-2" fill="none" stroke="#e9bd9f" stroke-linecap="round" stroke-width="8" />
-            <path d="m510 295-20 39-23 13m57-15 17 31" fill="none" stroke="#394760" stroke-linecap="round" stroke-width="10" />
-            <path d="m463 348-15 8m98 8 17 4" fill="none" stroke="#f6fbff" stroke-linecap="round" stroke-width="4" />
-            <path d="m514 242 14 6 17-7" fill="none" stroke="#f2d89e" stroke-linecap="round" stroke-width="4" />
+            <circle cx="525" cy="223" r="13" fill="#091020" />
+            <path d="M513 219q5-18 23-11l7 13-9-5-8 6-12 1Z" fill="#050812" />
+            <path d="m514 240-17 9-9 47q26 16 54 3l9-45-17-15Z" fill="#0e1830" stroke="#657bb4" stroke-width="2" />
+            <path d="m511 247-16 7-16-9m73 6 20 15 18-2" fill="none" stroke="#080d1a" stroke-linecap="round" stroke-width="8" />
+            <path d="m510 295-20 39-23 13m57-15 17 31" fill="none" stroke="#0a1223" stroke-linecap="round" stroke-width="10" />
+            <path d="m463 348-15 8m98 8 17 4" fill="none" stroke="#dce5ff" stroke-linecap="round" stroke-width="4" />
+            <path d="m514 242 14 6 17-7" fill="none" stroke="#343d71" stroke-linecap="round" stroke-width="4" />
           </g>
-          <path d="m466 260 30-3" fill="none" stroke="#f2d89e" stroke-linecap="round" stroke-width="4" />
-          <path d="M480 244v-11m-5 5h10" stroke="#fff4cb" stroke-linecap="round" stroke-width="2" />
+          <path d="m466 260 30-3" fill="none" stroke="#241f48" stroke-linecap="round" stroke-width="4" />
+          <path d="M480 244v-11m-5 5h10" stroke="#dce0ff" stroke-linecap="round" stroke-width="2" />
         </g>
         <g fill="#f5fbff" opacity=".88">
           <circle cx="176" cy="317" r="3" /><circle cx="256" cy="363" r="2" /><circle cx="727" cy="333" r="3" />
           <circle cx="804" cy="288" r="2" /><circle cx="630" cy="368" r="2" /><circle cx="331" cy="314" r="2" />
         </g>
       </svg>
-      <section class="winter-countdown__content">
-        <p class="winter-countdown__eyebrow"><span aria-hidden="true">✦</span> A winter wonder is on its way <span aria-hidden="true">✦</span></p>
-        <h1 id="success-title">The magic opens<br /><span>in just a moment</span></h1>
-        <p class="winter-countdown__text">Two hearts, one snowy night, and a little New Year magic.</p>
-        <div class="winter-countdown__number" data-countdown aria-live="polite" aria-atomic="true">9</div>
-        <p class="winter-countdown__seconds">seconds</p>
-        <a class="password-form__button winter-countdown__continue" href="greeting.html">Enter the winter wonderland <span aria-hidden="true">↗</span></a>
-      </section>
+      <div class="winter-countdown__cover" aria-hidden="true"></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
