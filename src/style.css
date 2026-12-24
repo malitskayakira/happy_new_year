@@ -626,18 +626,17 @@ body[data-page='success']::after {
 .winter-countdown__nebula { position: absolute; z-index: 0; inset: -18%; background: radial-gradient(ellipse at 30% 26%, rgb(78 78 171 / 30%), transparent 34%), radial-gradient(ellipse at 70% 22%, rgb(104 54 143 / 23%), transparent 29%), radial-gradient(ellipse at 50% 45%, rgb(31 77 132 / 21%), transparent 39%), radial-gradient(ellipse at 82% 55%, rgb(48 38 105 / 21%), transparent 32%); filter: blur(34px); opacity: .82; animation: winter-countdown-nebula 10s ease-in-out infinite alternate; }
 .winter-countdown__stars { position: absolute; z-index: 1; inset: 0; background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 100%), radial-gradient(1px 1px at 78% 13%, #dfe5ff 50%, transparent 100%), radial-gradient(2px 2px at 62% 34%, #fff 50%, transparent 100%), radial-gradient(1px 1px at 27% 44%, #d6dcff 50%, transparent 100%), radial-gradient(1.5px 1.5px at 91% 39%, #fff 50%, transparent 100%), radial-gradient(1px 1px at 44% 11%, #cbd6ff 50%, transparent 100%); opacity: .68; }
 .winter-countdown__scene { position: absolute; z-index: 2; bottom: -1px; left: 50%; display: block; width: 100%; height: min(64vh, 650px); transform: translateX(-50%); }
-.winter-countdown__loader-track, .winter-countdown__loader-fill { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.winter-countdown__loader-track { stroke: rgb(137 146 202 / 42%); stroke-width: 6; }
-.winter-countdown__loader-fill { stroke: url(#rabbit-loader); stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 7px rgb(206 202 255 / 88%)); }
+.winter-countdown__loader { position: absolute; z-index: 3; bottom: clamp(24px, 4vh, 38px); left: 0; width: 100%; height: 52px; overflow: visible; pointer-events: none; }
+.winter-countdown__loader-track, .winter-countdown__loader-fill, .winter-countdown__loader-snake { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.winter-countdown__loader-track { stroke: rgb(48 57 112 / 88%); stroke-width: 9; filter: drop-shadow(0 0 4px rgb(18 24 61 / 82%)); }
+.winter-countdown__loader-fill { stroke: url(#rabbit-loader); stroke-width: 6; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 2px #12183d) drop-shadow(0 0 8px rgb(206 202 255 / 98%)); }
+.winter-countdown__loader-snake { stroke: #fff; stroke-width: 9; stroke-dasharray: 48 952; stroke-dashoffset: 1000; opacity: 0; filter: drop-shadow(0 0 3px #12183d) drop-shadow(0 0 7px #fff) drop-shadow(0 0 14px #b8aaff); }
 .winter-countdown--loading .winter-countdown__loader-fill { animation: winter-countdown-snake-progress 8s linear forwards; }
+.winter-countdown--loading .winter-countdown__loader-snake { animation: winter-countdown-loader-snake 8s linear forwards; }
 .winter-countdown__rabbit-shadow { fill: #10152a; opacity: .38; transform-box: fill-box; transform-origin: center; }
 .winter-countdown__rabbit { opacity: 0; filter: drop-shadow(0 0 13px rgb(195 205 255 / 55%)); transform-box: view-box; transform-origin: center; }
 .winter-countdown--rabbit-running .winter-countdown__rabbit { opacity: 1; animation: winter-countdown-rabbit-run 6.45s linear forwards; }
 .winter-countdown__rabbit-body { transform-box: fill-box; transform-origin: center; animation: winter-countdown-rabbit-bounce .38s ease-in-out infinite alternate; }
-.winter-countdown__rabbit-ears { transform-box: fill-box; transform-origin: 50% 100%; }
-.winter-countdown__rabbit-ear { transform-box: fill-box; transform-origin: 50% 100%; }
-.winter-countdown__rabbit-ear--far { animation: winter-countdown-ear-flop .42s ease-in-out infinite alternate; }
-.winter-countdown__rabbit-ear--near { animation: winter-countdown-ear-flop .42s ease-in-out -.21s infinite alternate; }
 .winter-countdown__rabbit-hind-leg, .winter-countdown__rabbit-leg { transform-box: fill-box; transform-origin: 50% 10%; }
 .winter-countdown__rabbit-hind-leg--far, .winter-countdown__rabbit-leg--far { animation: winter-countdown-leg-run .34s ease-in-out infinite alternate; }
 .winter-countdown__rabbit-hind-leg--near, .winter-countdown__rabbit-leg--near { animation: winter-countdown-leg-run .34s ease-in-out -.17s infinite alternate-reverse; }
@@ -657,23 +656,37 @@ body[data-page='success']::after {
 .winter-countdown--rabbit-running .winter-countdown__snow::after { opacity: .7; animation-duration: 4.2s; }
 .winter-countdown__cover { position: absolute; z-index: 8; inset: 0; overflow: hidden; background: linear-gradient(165deg, #cbdcff 0%, #f5f8ff 42%, #fff 100%); transform: translateY(105%); }
 .winter-countdown__cover::before { position: absolute; inset: -30%; background-image: radial-gradient(5px 5px at 45px 70px, #fff 50%, transparent 100%), radial-gradient(3px 3px at 125px 145px, #e3eaff 50%, transparent 100%), radial-gradient(7px 7px at 220px 35px, #fff 50%, transparent 100%), linear-gradient(115deg, transparent 48%, rgb(255 255 255 / 72%) 49%, transparent 50%); background-size: 150px 135px, 190px 170px, 260px 230px, 320px 260px; content: ''; animation: winter-countdown-cover-flurry .65s linear infinite; }
+.winter-countdown__message { position: absolute; z-index: 1; inset: 0; display: grid; align-content: center; justify-items: center; gap: clamp(18px, 4vh, 30px); padding: clamp(24px, 7vh, 64px) clamp(22px, 7vw, 88px); opacity: 0; text-align: center; transform: translateY(18px) scale(.98); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .75, .2, 1); }
+.winter-countdown__message-text { width: min(100%, 900px); margin: 0; color: #273252; font-family: var(--font-display); font-size: clamp(20px, 3.4vw, 36px); font-weight: 500; line-height: 1.38; text-wrap: balance; text-shadow: 0 2px 12px rgb(68 86 135 / 14%); }
+.winter-countdown__hearts { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.8vw, 24px); color: #d94d72; font-family: 'DM Sans', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1; filter: drop-shadow(0 4px 8px rgb(217 77 114 / 22%)); }
+.winter-countdown__hearts span { display: inline-block; opacity: 0; transform: scale(.2); }
+.winter-countdown__hearts span:nth-child(1) { transition: opacity .55s ease .5s, transform .7s cubic-bezier(.18, .9, .25, 1.4) .5s; }
+.winter-countdown__hearts span:nth-child(2) { transition: opacity .55s ease .72s, transform .7s cubic-bezier(.18, .9, .25, 1.4) .72s; }
+.winter-countdown__hearts span:nth-child(3) { transition: opacity .55s ease .94s, transform .7s cubic-bezier(.18, .9, .25, 1.4) .94s; }
 .winter-countdown--finale .winter-countdown__cover { animation: winter-countdown-snow-cover .7s cubic-bezier(.18, .8, .22, 1) forwards; }
+.winter-countdown--message-visible .winter-countdown__message { opacity: 1; transform: none; }
+.winter-countdown--message-visible .winter-countdown__hearts span { opacity: 1; transform: scale(1); }
 @keyframes winter-countdown-blizzard { to { background-position: 170px 490px, -110px 570px, 230px 430px, -180px 530px; } }
 @keyframes winter-countdown-vortex-spin { to { transform: rotate(360deg); } }
 @keyframes winter-countdown-nebula { from { transform: rotate(-6deg) scale(1); opacity: .64; } to { transform: rotate(5deg) scale(1.08); opacity: .94; } }
 @keyframes winter-countdown-snake-progress { to { stroke-dashoffset: 0; } }
+@keyframes winter-countdown-loader-snake { 0% { stroke-dashoffset: 0; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { stroke-dashoffset: -1000; opacity: 0; } }
 @keyframes winter-countdown-rabbit-run { 0% { transform: translateX(-92vw); } 12% { transform: translateX(-70vw); } 25% { transform: translateX(-46vw); } 38% { transform: translateX(-22vw); } 50% { transform: translateX(0); } 63% { transform: translateX(22vw); } 76% { transform: translateX(45vw); } 89% { transform: translateX(69vw); } 100% { transform: translateX(92vw); } }
 @keyframes winter-countdown-rabbit-bounce { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-8px) rotate(1deg); } }
-@keyframes winter-countdown-ear-flop { from { transform: rotate(-12deg); } to { transform: rotate(18deg); } }
 @keyframes winter-countdown-leg-run { from { transform: rotate(-34deg); } to { transform: rotate(38deg); } }
 @keyframes winter-countdown-snow-cover { from { transform: translateY(105%); } to { transform: translateY(0); } }
 @keyframes winter-countdown-cover-flurry { to { background-position: 90px 130px, -100px 220px, 160px 180px, -180px 210px; } }
+
+body[data-page='home'] .site-shell { animation: greeting-page-arrive 1.4s cubic-bezier(.2, .75, .2, 1) both; }
+@keyframes greeting-page-arrive { from { opacity: 0; transform: translateY(14px) scale(.99); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
 
 @media (max-width: 760px) {
   .winter-countdown__nebula { inset: -8%; filter: blur(27px); }
   .winter-countdown__scene { height: min(58vh, 520px); }
   .winter-countdown__vortex { top: 43%; width: 82vw; }
   .winter-countdown__vortex--inner { width: 53vw; }
+  .winter-countdown__message { gap: 20px; padding: 28px 24px; }
+  .winter-countdown__message-text { font-size: clamp(19px, 5.2vw, 27px); line-height: 1.42; }
 }
 
 @media (max-width: 760px) {
@@ -693,7 +706,11 @@ body[data-page='success']::after {
   .winter-countdown__vortex { transition: none; }
   .winter-countdown__rabbit { opacity: 1; animation: none; }
   .winter-countdown--rabbit-running .winter-countdown__rabbit { animation: none; transform: none; }
-  .winter-countdown__rabbit-body, .winter-countdown__rabbit-ear, .winter-countdown__rabbit-hind-leg, .winter-countdown__rabbit-leg { animation: none; }
+  .winter-countdown__rabbit-body, .winter-countdown__rabbit-hind-leg, .winter-countdown__rabbit-leg { animation: none; }
   .winter-countdown__loader-fill { stroke-dashoffset: 0; animation: none; }
   .winter-countdown--loading .winter-countdown__loader-fill { stroke-dashoffset: 0; animation: none; }
+  .winter-countdown__loader-snake { display: none; }
+  .winter-countdown__message, .winter-countdown__hearts span { transition: none; }
+  .winter-countdown__hearts span { opacity: 1; transform: none; }
+  body[data-page='home'] .site-shell { animation: none; }
 }

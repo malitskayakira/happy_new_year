@@ -78,8 +78,9 @@ passwordForm?.addEventListener('submit', (event) => {
 
 const winterCountdown = document.querySelector<HTMLElement>('.winter-countdown');
 const runningRabbit = document.querySelector<SVGGElement>('.winter-countdown__rabbit');
+const winterMessage = document.querySelector<HTMLElement>('.winter-countdown__message');
 
-if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit) {
+if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage) {
   let hasNavigated = false;
   const navigateToGreeting = () => {
     if (hasNavigated) return;
@@ -91,8 +92,12 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
   winterCountdown.classList.add('winter-countdown--loading');
   window.setTimeout(() => winterCountdown.classList.add('winter-countdown--vortex'), 700);
   window.setTimeout(() => winterCountdown.classList.add('winter-countdown--rabbit-running'), 850);
-  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--finale'), 7300);
-  window.setTimeout(navigateToGreeting, 8000);
+  window.setTimeout(() => winterCountdown.classList.add('winter-countdown--finale'), 8000);
+  window.setTimeout(() => {
+    winterCountdown.classList.add('winter-countdown--message-visible');
+    winterMessage.setAttribute('aria-hidden', 'false');
+  }, 9200);
+  window.setTimeout(navigateToGreeting, 15000);
 }
 
 const wishes = [

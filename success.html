@@ -53,24 +53,22 @@
         <ellipse cx="485" cy="411" rx="215" ry="30" fill="none" stroke="#e9f7ff" stroke-opacity=".52" stroke-width="2" />
         <ellipse cx="485" cy="411" rx="170" ry="19" fill="none" stroke="#b6baff" stroke-opacity=".42" stroke-width="1.5" />
         <ellipse cx="485" cy="305" rx="170" ry="145" fill="url(#countdown-halo)" />
-        <path class="winter-countdown__loader-track" d="M55 447c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0" pathLength="1000" />
-        <path class="winter-countdown__loader-fill" d="M55 447c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0" pathLength="1000" />
         <ellipse class="winter-countdown__rabbit-shadow" cx="485" cy="373" rx="75" ry="12" />
         <g class="winter-countdown__rabbit">
           <g class="winter-countdown__rabbit-hind-leg winter-countdown__rabbit-hind-leg--far">
             <path d="M447 322q-11 13-17 27l-16 8q-8 8 5 12l22-3q15-9 20-30" fill="url(#rabbit-fur)" stroke="#bbc9e2" stroke-width="2" stroke-linejoin="round" />
           </g>
-          <g class="winter-countdown__rabbit-ears">
-            <g class="winter-countdown__rabbit-ear winter-countdown__rabbit-ear--far">
-              <path d="M500 258q-17-37-13-77 2-23 14-21 13 3 14 25l2 76Z" fill="url(#rabbit-fur)" stroke="#d5deef" stroke-width="2" />
-              <path d="M501 245q-11-36-8-61 1-10 6-10 7 3 8 16l2 52Z" fill="url(#rabbit-ear)" />
-            </g>
-            <g class="winter-countdown__rabbit-ear winter-countdown__rabbit-ear--near">
-              <path d="M518 256q-1-42 20-75 12-18 21-10 10 9 1 28-14 32-29 61Z" fill="url(#rabbit-fur)" stroke="#d5deef" stroke-width="2" />
-              <path d="M524 245q3-36 17-55 6-8 10-4 5 7-2 19l-19 39Z" fill="url(#rabbit-ear)" />
-            </g>
-          </g>
           <g class="winter-countdown__rabbit-body">
+            <g class="winter-countdown__rabbit-ears">
+              <g class="winter-countdown__rabbit-ear winter-countdown__rabbit-ear--far" transform="rotate(-50 507 263)">
+                <path d="M500 258q-17-37-13-77 2-23 14-21 13 3 14 25l2 76Z" fill="url(#rabbit-fur)" stroke="#d5deef" stroke-width="2" />
+                <path d="M501 245q-11-36-8-61 1-10 6-10 7 3 8 16l2 52Z" fill="url(#rabbit-ear)" />
+              </g>
+              <g class="winter-countdown__rabbit-ear winter-countdown__rabbit-ear--near" transform="rotate(-65 520 264)">
+                <path d="M518 256q-1-42 20-75 12-18 21-10 10 9 1 28-14 32-29 61Z" fill="url(#rabbit-fur)" stroke="#d5deef" stroke-width="2" />
+                <path d="M524 245q3-36 17-55 6-8 10-4 5 7-2 19l-19 39Z" fill="url(#rabbit-ear)" />
+              </g>
+            </g>
             <path d="M423 311q-7-21 11-31 13-8 31-2 18 6 32 12 13-10 29-3 21 9 15 31-5 19-28 25-27 12-61 2-22-5-29-20-4-7 0-14Z" fill="url(#rabbit-fur)" stroke="#d8e1f1" stroke-width="2" />
             <path d="M454 295q21 8 43 2m-42 5q20 8 40 4m-47 7q24 8 45 4m-30 13q19 5 35 1" fill="none" stroke="#d9e2f2" stroke-linecap="round" stroke-width="2" opacity=".8" />
             <path d="M472 285q6-7 13-7m8 7q7-6 13-4m-61 9q-5-5-10-4m-3 10q-6-4-10-1m100-1q6-4 11-1" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" />
@@ -106,7 +104,17 @@
           <circle cx="804" cy="288" r="2" /><circle cx="630" cy="368" r="2" /><circle cx="331" cy="314" r="2" />
         </g>
       </svg>
-      <div class="winter-countdown__cover" aria-hidden="true"></div>
+      <svg class="winter-countdown__loader" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="winter-countdown__loader-track" d="M0 50c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0" pathLength="1000" />
+        <path class="winter-countdown__loader-fill" d="M0 50c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0" pathLength="1000" />
+        <path class="winter-countdown__loader-snake" d="M0 50c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0" pathLength="1000" />
+      </svg>
+      <div class="winter-countdown__cover">
+        <div class="winter-countdown__message" aria-hidden="true">
+          <p class="winter-countdown__message-text" data-winter-message-text>This gift is for you, from the bottom of my heart! Happy New Year, my love! I truly hope that, if only for a fleeting moment, it brings you some New Year's spirit and lets you feel all the magic of this wonderful holiday!!!!</p>
+          <div class="winter-countdown__hearts" aria-hidden="true"><span>❤</span><span>❤</span><span>❤</span></div>
+        </div>
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
