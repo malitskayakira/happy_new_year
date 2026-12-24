@@ -80,9 +80,12 @@ const winterCountdown = document.querySelector<HTMLElement>('.winter-countdown')
 const runningRabbit = document.querySelector<SVGGElement>('.winter-countdown__rabbit');
 const winterMessage = document.querySelector<HTMLElement>('.winter-countdown__message');
 const winterMessageText = document.querySelector<HTMLElement>('[data-winter-message-text]');
+const winterMessageSizer = document.querySelector<HTMLElement>('.winter-countdown__message-sizer');
+const winterContinueLink = document.querySelector<HTMLAnchorElement>('[data-winter-continue]');
 
-if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage && winterMessageText) {
+if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage && winterMessageText && winterMessageSizer && winterContinueLink) {
   let hasNavigated = false;
+  let isLeaving = false;
   const navigateToGreeting = () => {
     if (hasNavigated) return;
 
@@ -90,20 +93,31 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
     window.location.assign('greeting.html');
   };
 
-  const fullMessage = winterMessageText.textContent?.trim() ?? '';
+  const continueToGreeting = (event: MouseEvent) => {
+    event.preventDefault();
+    if (isLeaving) return;
+
+    isLeaving = true;
+    winterContinueLink.setAttribute('aria-disabled', 'true');
+    winterCountdown.classList.add('winter-countdown--snow-bury');
+    const transitionDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2700;
+    window.setTimeout(navigateToGreeting, transitionDelay);
+  };
+
+  winterContinueLink.addEventListener('click', continueToGreeting);
+
+  const fullMessage = winterMessageSizer.textContent?.trim() ?? '';
   const typeMessage = (characterIndex = 0) => {
     winterMessageText.textContent = fullMessage.slice(0, characterIndex + 1);
 
     if (characterIndex + 1 < fullMessage.length) {
-      window.setTimeout(() => typeMessage(characterIndex + 1), 44);
+      window.setTimeout(() => typeMessage(characterIndex + 1), 22);
       return;
     }
 
     winterCountdown.classList.add('winter-countdown--message-complete');
-    window.setTimeout(() => {
-      winterCountdown.classList.add('winter-countdown--snow-bury');
-      window.setTimeout(navigateToGreeting, 2700);
-    }, 2200);
+    winterContinueLink.removeAttribute('aria-hidden');
+    winterContinueLink.removeAttribute('tabindex');
   };
 
   winterMessageText.textContent = '';
