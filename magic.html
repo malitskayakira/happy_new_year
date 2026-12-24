@@ -286,21 +286,48 @@
                 <p class="gift__chocolate-status" data-chocolate-status aria-live="polite">Tap the chocolate — just three bites!</p>
               </div>
               <div class="gift__music-reward" data-music-reward hidden>
-                <p class="gift__music-title">Your musical prize!</p>
-                <div class="gift__music-player">
-                  <span class="gift__music-disc" aria-hidden="true">Q</span>
-                  <div class="gift__music-info">
-                    <span class="gift__music-artist">QUEEN</span>
-                    <span class="gift__music-track">Thank God It's Christmas</span>
-                    <button class="gift__music-play" type="button" data-music-play>
-                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 5.9a1.2 1.2 0 0 1 0 2L7.4 17a.9.9 0 0 1-1.4-.7V3.8Z" fill="currentColor" /></svg>
-                      <span>Play</span>
-                    </button>
+                <p class="gift__music-title">Your Nutcracker mini-album!</p>
+                <p class="gift__music-instructions">Drag a record onto the turntable — follow the arrows! Or tap a record to place it.</p>
+                <div class="gift__vinyl-scene">
+                  <div class="gift__record-shelf" data-record-shelf role="group" aria-label="Three Nutcracker records">
+                    <article class="gift__record-card">
+                      <button class="gift__record gift__record--pas" type="button" data-music-track data-track-id="2oUX4i8ByoaDrHHz9z5Bga" data-track-title="No. 14a · Pas de deux: Andante maestoso" aria-label="Move No. 14a, Pas de deux, to the turntable" aria-pressed="false">
+                        <span class="gift__record-label" aria-hidden="true"><strong>14a</strong><small>PAS DE DEUX</small></span>
+                      </button>
+                      <span class="gift__record-caption">No. 14a · Pas de deux</span>
+                    </article>
+                    <article class="gift__record-card">
+                      <button class="gift__record gift__record--trepak" type="button" data-music-track data-track-id="6kHWawEbq5Vcyp8nSHhGjs" data-track-title="No. 12d · Trepak (Russian Dance)" aria-label="Move No. 12d, Trepak, to the turntable" aria-pressed="false">
+                        <span class="gift__record-label" aria-hidden="true"><strong>12d</strong><small>TREPAK</small></span>
+                      </button>
+                      <span class="gift__record-caption">No. 12d · Trepak</span>
+                    </article>
+                    <article class="gift__record-card">
+                      <button class="gift__record gift__record--waltz" type="button" data-music-track data-track-id="72F2VIpaE6XGzCX2mjTzHR" data-track-title="No. 13 · Waltz of the Flowers" aria-label="Move No. 13, Waltz of the Flowers, to the turntable" aria-pressed="false">
+                        <span class="gift__record-label" aria-hidden="true"><strong>13</strong><small>WALTZ</small></span>
+                      </button>
+                      <span class="gift__record-caption">No. 13 · Waltz of the Flowers</span>
+                    </article>
                   </div>
-                  <span class="gift__music-glint" aria-hidden="true">✦</span>
+                  <div class="gift__record-arrows" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span></div>
+                  <div class="gift__turntable" data-turntable-drop>
+                    <div class="gift__turntable-platter">
+                      <div class="gift__turntable-slot" data-turntable-slot></div>
+                      <span class="gift__turntable-placeholder" data-turntable-placeholder>PLACE A RECORD HERE</span>
+                    </div>
+                    <span class="gift__turntable-arm" aria-hidden="true"></span>
+                    <span class="gift__turntable-brand" aria-hidden="true">WINTER SOUNDS · 33⅓ RPM</span>
+                  </div>
                 </div>
-                <div class="gift__music-video" data-music-video hidden></div>
-                <p class="gift__music-status" data-music-status aria-live="polite">Tap “Play” to start the song.</p>
+                <div class="gift__music-player">
+                  <div class="gift__music-info">
+                    <span class="gift__music-artist">SIR SIMON RATTLE · BERLINER PHILHARMONIKER</span>
+                    <span class="gift__music-track" data-music-track-title>Choose a record to begin</span>
+                  </div>
+                  <div class="gift__spotify-player" data-spotify-player hidden></div>
+                  <a class="gift__spotify-link" data-spotify-link target="_blank" rel="noopener noreferrer" hidden>Open this recording on Spotify ↗</a>
+                </div>
+                <p class="gift__music-status" data-music-status aria-live="polite">Place a record on the turntable to load its audio player.</p>
               </div>
             </div>
             <h2 class="gift__finale" data-gift-finale aria-live="polite" hidden>Ta-da, instant energy! You're so lucky!</h2>

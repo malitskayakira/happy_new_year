@@ -168,15 +168,236 @@ const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocola
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
 const musicReward = document.querySelector<HTMLElement>('[data-music-reward]');
-const musicPlayButton = document.querySelector<HTMLButtonElement>('[data-music-play]');
-const musicVideo = document.querySelector<HTMLElement>('[data-music-video]');
+const musicTrackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-music-track]'));
+const musicTrackTitle = document.querySelector<HTMLElement>('[data-music-track-title]');
 const musicStatus = document.querySelector<HTMLElement>('[data-music-status]');
+const musicSpotifyPlayer = document.querySelector<HTMLElement>('[data-spotify-player]');
+const musicSpotifyLink = document.querySelector<HTMLAnchorElement>('[data-spotify-link]');
+const recordShelf = document.querySelector<HTMLElement>('[data-record-shelf]');
+const turntable = document.querySelector<HTMLElement>('[data-turntable-drop]');
+const turntableSlot = document.querySelector<HTMLElement>('[data-turntable-slot]');
 const kittenPurrSound = document.querySelector<HTMLAudioElement>('[data-kitten-purr-sound]');
 let giftShakeTimer: number | undefined;
 let giftContentTimer: number | undefined;
 let giftFinaleTimer: number | undefined;
 let giftStage = 0;
 let chocolateBites = 0;
+
+interface SpotifyPlaybackEvent {
+  data: {
+    isBuffering: boolean;
+    isPaused: boolean;
+    playingURI: string;
+  };
+}
+
+interface SpotifyEmbedController {
+  addListener(event: 'playback_update', callback: (event: SpotifyPlaybackEvent) => void): void;
+  loadUri(uri: string): void;
+  pause(): void;
+}
+
+interface SpotifyIframeApi {
+  createController(
+    element: HTMLElement,
+    options: { uri: string; width: string; height: string },
+    callback: (controller: SpotifyEmbedController) => void,
+  ): void;
+}
+
+interface SpotifyApiWindow extends Window {
+  onSpotifyIframeApiReady?: (api: SpotifyIframeApi) => void;
+}
+
+interface RecordDrag {
+  button: HTMLButtonElement;
+  card: HTMLElement;
+  pointerId: number;
+  startX: number;
+  startY: number;
+  moved: boolean;
+}
+
+let spotifyApiPromise: Promise<SpotifyIframeApi> | undefined;
+let spotifyControllerPromise: Promise<SpotifyEmbedController> | undefined;
+let spotifyEmbedController: SpotifyEmbedController | undefined;
+let activeMusicTrackId: string | undefined;
+let recordDrag: RecordDrag | undefined;
+let ignoredRecordClick: HTMLButtonElement | undefined;
+
+const getSpotifyIframeApi = () => {
+  if (spotifyApiPromise) return spotifyApiPromise;
+
+  spotifyApiPromise = new Promise((resolve, reject) => {
+    const spotifyWindow = window as SpotifyApiWindow;
+    spotifyWindow.onSpotifyIframeApiReady = resolve;
+    const script = document.createElement('script');
+    script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    script.async = true;
+    script.addEventListener('error', () => {
+      spotifyApiPromise = undefined;
+      reject(new Error('Spotify audio player could not be loaded.'));
+    }, { once: true });
+    document.head.append(script);
+  });
+
+  return spotifyApiPromise;
+};
+
+const setRecordPlaying = (isPlaying: boolean) => {
+  turntable?.classList.toggle('gift__turntable--playing', isPlaying);
+  turntableSlot?.querySelector<HTMLButtonElement>('.gift__record')?.classList.toggle('gift__record--spinning', isPlaying);
+};
+
+const getSpotifyController = async (trackId: string) => {
+  if (!musicSpotifyPlayer) throw new Error('Spotify audio player is unavailable.');
+  const api = await getSpotifyIframeApi();
+  if (!spotifyControllerPromise) {
+    spotifyControllerPromise = new Promise((resolve) => {
+      api.createController(musicSpotifyPlayer, {
+        uri: `spotify:track:${trackId}`,
+        width: '100%',
+        height: '152',
+      }, resolve);
+    });
+  }
+  return spotifyControllerPromise;
+};
+
+const loadSpotifyTrack = async (trackId: string) => {
+  const uri = `spotify:track:${trackId}`;
+  try {
+    const controller = await getSpotifyController(trackId);
+    if (activeMusicTrackId !== trackId) return;
+
+    if (controller !== spotifyEmbedController) {
+      spotifyEmbedController = controller;
+      controller.addListener('playback_update', (event) => {
+        const isCurrentTrack = event.data.playingURI === `spotify:track:${activeMusicTrackId}`;
+        setRecordPlaying(isCurrentTrack && !event.data.isPaused && !event.data.isBuffering);
+      });
+    } else {
+      controller.pause();
+      controller.loadUri(uri);
+    }
+    if (musicStatus) musicStatus.textContent = 'Press Play in the audio player to listen. The record spins during playback.';
+  } catch {
+    if (activeMusicTrackId === trackId && musicStatus) {
+      musicStatus.textContent = 'Spotify could not load here. Use the link below to open this recording.';
+    }
+  }
+};
+
+const loadMusicRecord = (button: HTMLButtonElement) => {
+  const trackId = button.dataset.trackId;
+  const title = button.dataset.trackTitle;
+  const card = button.closest<HTMLElement>('.gift__record-card');
+  if (!trackId || !title || !card || !recordShelf || !turntableSlot || !turntable || !musicSpotifyPlayer) return;
+
+  const oldCard = turntableSlot.querySelector<HTMLElement>('.gift__record-card');
+  if (oldCard && oldCard !== card) {
+    oldCard.classList.remove('gift__record-card--on-player');
+    oldCard.querySelector<HTMLButtonElement>('.gift__record')?.setAttribute('aria-pressed', 'false');
+    oldCard.querySelector<HTMLButtonElement>('.gift__record')?.classList.remove('gift__record--spinning');
+    recordShelf.append(oldCard);
+  }
+
+  setRecordPlaying(false);
+  card.classList.add('gift__record-card--on-player');
+  button.setAttribute('aria-pressed', 'true');
+  turntableSlot.append(card);
+  turntable.classList.add('gift__turntable--loaded');
+  activeMusicTrackId = trackId;
+  if (musicTrackTitle) musicTrackTitle.textContent = title;
+  if (musicStatus) musicStatus.textContent = 'Loading the audio player…';
+  musicSpotifyPlayer.hidden = false;
+  if (musicSpotifyLink) {
+    musicSpotifyLink.href = `https://open.spotify.com/track/${trackId}`;
+    musicSpotifyLink.hidden = false;
+  }
+  void loadSpotifyTrack(trackId);
+};
+
+const clearRecordDragStyles = (card: HTMLElement) => {
+  card.classList.remove('gift__record-card--dragging');
+  card.style.removeProperty('position');
+  card.style.removeProperty('left');
+  card.style.removeProperty('top');
+  card.style.removeProperty('width');
+  card.style.removeProperty('z-index');
+  card.style.removeProperty('pointer-events');
+  card.style.removeProperty('transform');
+};
+
+musicTrackButtons.forEach((button) => {
+  button.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || !recordShelf?.contains(button)) return;
+    const card = button.closest<HTMLElement>('.gift__record-card');
+    if (!card) return;
+    recordDrag = {
+      button,
+      card,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      moved: false,
+    };
+    button.setPointerCapture(event.pointerId);
+  });
+
+  button.addEventListener('click', (event) => {
+    if (ignoredRecordClick === button) {
+      ignoredRecordClick = undefined;
+      event.preventDefault();
+      return;
+    }
+    if (!button.closest('[data-turntable-slot]')) loadMusicRecord(button);
+  });
+});
+
+document.addEventListener('pointermove', (event) => {
+  if (!recordDrag || event.pointerId !== recordDrag.pointerId) return;
+  const deltaX = event.clientX - recordDrag.startX;
+  const deltaY = event.clientY - recordDrag.startY;
+  if (!recordDrag.moved && Math.hypot(deltaX, deltaY) > 5) {
+    recordDrag.moved = true;
+    const bounds = recordDrag.card.getBoundingClientRect();
+    recordDrag.card.classList.add('gift__record-card--dragging');
+    recordDrag.card.style.position = 'fixed';
+    recordDrag.card.style.left = `${bounds.left}px`;
+    recordDrag.card.style.top = `${bounds.top}px`;
+    recordDrag.card.style.width = `${bounds.width}px`;
+    recordDrag.card.style.zIndex = '10';
+    recordDrag.card.style.pointerEvents = 'none';
+  }
+  if (recordDrag.moved) recordDrag.card.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) scale(1.06)`;
+});
+
+document.addEventListener('pointerup', (event) => {
+  if (!recordDrag || event.pointerId !== recordDrag.pointerId) return;
+  const drag = recordDrag;
+  recordDrag = undefined;
+  if (!drag.moved) return;
+
+  const droppedOnTurntable = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-turntable-drop]');
+  clearRecordDragStyles(drag.card);
+  ignoredRecordClick = drag.button;
+  window.setTimeout(() => {
+    if (ignoredRecordClick === drag.button) ignoredRecordClick = undefined;
+  }, 50);
+  if (droppedOnTurntable) {
+    loadMusicRecord(drag.button);
+  } else if (musicStatus) {
+    musicStatus.textContent = 'Drop the record onto the turntable to play it.';
+  }
+});
+
+document.addEventListener('pointercancel', (event) => {
+  if (!recordDrag || event.pointerId !== recordDrag.pointerId) return;
+  clearRecordDragStyles(recordDrag.card);
+  recordDrag = undefined;
+  if (musicStatus) musicStatus.textContent = 'The move was canceled. Try placing the record again.';
+});
 
 const playGiftOpenSound = () => {
   if (!giftOpenSound) return;
@@ -256,12 +477,23 @@ const resetGiftSurprise = () => {
   }
   if (chocolateStatus) chocolateStatus.textContent = 'Tap the chocolate — just three bites!';
   if (musicReward) musicReward.hidden = true;
-  if (musicVideo) {
-    musicVideo.replaceChildren();
-    musicVideo.hidden = true;
+  spotifyEmbedController?.pause();
+  setRecordPlaying(false);
+  const loadedRecord = turntableSlot?.querySelector<HTMLElement>('.gift__record-card');
+  if (loadedRecord) {
+    loadedRecord.classList.remove('gift__record-card--on-player');
+    loadedRecord.querySelector<HTMLButtonElement>('.gift__record')?.setAttribute('aria-pressed', 'false');
+    recordShelf?.append(loadedRecord);
   }
-  if (musicPlayButton) musicPlayButton.hidden = false;
-  if (musicStatus) musicStatus.textContent = 'Tap “Play” to start the song.';
+  turntable?.classList.remove('gift__turntable--loaded', 'gift__turntable--playing');
+  if (musicSpotifyPlayer) musicSpotifyPlayer.hidden = true;
+  if (musicSpotifyLink) musicSpotifyLink.hidden = true;
+  activeMusicTrackId = undefined;
+  musicTrackButtons.forEach((button) => {
+    button.setAttribute('aria-pressed', 'false');
+  });
+  if (musicTrackTitle) musicTrackTitle.textContent = 'Choose a record to begin';
+  if (musicStatus) musicStatus.textContent = 'Place a record on the turntable to load its audio player.';
 };
 
 const showGiftContent = (stage: number) => {
@@ -381,8 +613,8 @@ lotteryAttempts.forEach((attempt, index) => {
     if (isMusicPrize && musicReward) {
       musicReward.hidden = false;
       chocolateReward.hidden = true;
-      musicStatus && (musicStatus.textContent = 'Tap “Play” to start the song.');
-      giftHint && (giftHint.textContent = 'You won a musical gift from Queen!');
+      musicStatus && (musicStatus.textContent = 'Place a record on the turntable to load its audio player.');
+      giftHint && (giftHint.textContent = 'You won a Nutcracker mini-album performed by Sir Simon Rattle and the Berliner Philharmoniker!');
     } else {
       chocolateReward.hidden = false;
       if (musicReward) musicReward.hidden = true;
@@ -390,26 +622,6 @@ lotteryAttempts.forEach((attempt, index) => {
       giftHint && (giftHint.textContent = 'Hooray, a whole mountain of chocolate!');
     }
   });
-});
-
-musicPlayButton?.addEventListener('click', () => {
-  if (!musicVideo || musicPlayButton.hidden || musicVideo.firstElementChild) return;
-
-  const player = document.createElement('iframe');
-  player.src = 'https://www.youtube-nocookie.com/embed/qw2TD91Nytg?autoplay=1&controls=1&playsinline=1&rel=0';
-  player.title = 'Queen — Thank God It’s Christmas (Official Lyric Video)';
-  player.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
-  player.allowFullscreen = true;
-  player.referrerPolicy = 'strict-origin-when-cross-origin';
-  player.addEventListener('load', () => {
-    if (musicStatus && musicReward && !musicReward.hidden) {
-      musicStatus.textContent = 'If the song does not start automatically, press ▶ in the player.';
-    }
-  });
-  musicVideo.append(player);
-  musicVideo.hidden = false;
-  musicPlayButton.hidden = true;
-  if (musicStatus) musicStatus.textContent = 'Loading Queen’s official lyric video…';
 });
 
 chocolateButton?.addEventListener('click', () => {
