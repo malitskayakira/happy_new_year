@@ -542,6 +542,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .gift__chocolate-button { width: min(100%, 520px); }
   .gift__reveal p { font-size: 15px; }
   .surprise { gap: 8px; margin-top: 29px; }
+  .surprise__gift { margin-top: 28px; }
   .surprise__button { min-height: 150px; padding-top: 22px; }
   .surprise__gift { height: 96px; }
   .surprise__gift-body { height: 62px; }
