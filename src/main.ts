@@ -269,6 +269,10 @@ const giftLottery = document.querySelector<HTMLElement>('[data-lottery]');
 const giftFinale = document.querySelector<HTMLElement>('[data-gift-finale]');
 const lotteryAttempts = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lottery-attempt]'));
 const chocolateReward = document.querySelector<HTMLElement>('[data-chocolate-reward]');
+const gumDrawPanel = document.querySelector<HTMLElement>('[data-gum-draw-panel]');
+const gumDrawButton = document.querySelector<HTMLButtonElement>('[data-gum-draw]');
+const gumReward = document.querySelector<HTMLElement>('[data-gum-reward]');
+const gumResults = Array.from(document.querySelectorAll<HTMLElement>('[data-gum-result]'));
 const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocolate]');
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
@@ -289,6 +293,7 @@ const kittenPurrSound = document.querySelector<HTMLAudioElement>('[data-kitten-p
 let giftShakeTimer: number | undefined;
 let giftContentTimer: number | undefined;
 let giftFinaleTimer: number | undefined;
+let gumDrawTimer: number | undefined;
 let giftStage = 0;
 let chocolateBites = 0;
 let activeMusicTrackSrc: string | undefined;
@@ -502,9 +507,11 @@ const startKittenPurrSound = () => {
 const resetGiftSurprise = () => {
   window.clearTimeout(giftContentTimer);
   window.clearTimeout(giftFinaleTimer);
+  window.clearTimeout(gumDrawTimer);
   stopKittenPurrSound();
   giftContentTimer = undefined;
   giftFinaleTimer = undefined;
+  gumDrawTimer = undefined;
   giftStage = 0;
   musicAudio?.pause();
   musicAudio?.removeAttribute('src');
@@ -534,10 +541,21 @@ const resetGiftSurprise = () => {
   chocolateBites = 0;
   lotteryAttempts.forEach((attempt, index) => {
     attempt.disabled = false;
-    attempt.textContent = `Open slot ${index + 1}`;
+    attempt.classList.remove('gift__lottery-attempt--drawing');
+    const label = attempt.querySelector<HTMLElement>('[data-lottery-attempt-label]');
+    if (label) label.textContent = `Open slot ${index + 1}`;
+    attempt.setAttribute('aria-label', index === 2 ? 'Open slot 3 for a random Love Is gum' : `Open slot ${index + 1}`);
     attempt.setAttribute('aria-pressed', 'false');
   });
+  if (gumDrawPanel) gumDrawPanel.hidden = true;
+  if (gumDrawButton) {
+    gumDrawButton.disabled = false;
+    gumDrawButton.classList.remove('gift__gum-draw-bag--drawing');
+    gumDrawButton.setAttribute('aria-label', 'Tap the glowing bag to draw one random Love Is gum');
+  }
   if (chocolateReward) chocolateReward.hidden = true;
+  if (gumReward) gumReward.hidden = true;
+  gumResults.forEach((result) => { result.hidden = true; });
   if (chocolateButton) {
     chocolateButton.hidden = false;
     for (let bite = 1; bite <= 3; bite += 1) {
@@ -667,7 +685,7 @@ giftLetterButton?.addEventListener('click', () => {
   giftLetterButton.hidden = true;
   giftLetterButton.setAttribute('aria-expanded', 'true');
   giftLottery.hidden = false;
-  giftHint && (giftHint.textContent = 'Choose any slot to reveal your prize!');
+  giftHint && (giftHint.textContent = 'Choose one of the three buttons to reveal your prize!');
 });
 
 lotteryAttempts.forEach((attempt, index) => {
@@ -676,21 +694,56 @@ lotteryAttempts.forEach((attempt, index) => {
 
     attempt.disabled = true;
     attempt.setAttribute('aria-pressed', 'true');
+    const label = attempt.querySelector<HTMLElement>('[data-lottery-attempt-label]');
     const isMusicPrize = index === 1;
-    attempt.textContent = isMusicPrize ? 'Slot 2 — music prize!' : `Slot ${index + 1} — winner!`;
+    const isGumPrize = index === 2;
+    if (label) label.textContent = isGumPrize ? 'Bag revealed!' : isMusicPrize ? 'Music!' : 'You won!';
+    attempt.setAttribute('aria-label', isGumPrize ? 'Love Is gum bag revealed; tap it to draw a random gum' : isMusicPrize ? 'Music prize selected' : 'Chocolate prize selected');
     lotteryAttempts.forEach((otherAttempt) => { otherAttempt.disabled = true; });
+    if (isGumPrize && gumReward && gumDrawPanel && gumDrawButton) {
+      gumResults.forEach((result) => { result.hidden = true; });
+      gumReward.hidden = true;
+      gumDrawPanel.hidden = false;
+      gumDrawButton.disabled = false;
+      chocolateReward.hidden = true;
+      if (musicReward) musicReward.hidden = true;
+      giftHint && (giftHint.textContent = 'A glowing bag of gums appeared! Tap it to draw one at random.');
+      return;
+    }
     if (isMusicPrize && musicReward) {
       musicReward.hidden = false;
       chocolateReward.hidden = true;
+      if (gumReward) gumReward.hidden = true;
       musicStatus && (musicStatus.textContent = 'Place a record on the turntable to load its audio player.');
       giftHint && (giftHint.textContent = 'You won a Nutcracker mini-album performed by Sir Simon Rattle and the Berliner Philharmoniker!');
     } else {
       chocolateReward.hidden = false;
       if (musicReward) musicReward.hidden = true;
+      if (gumReward) gumReward.hidden = true;
       chocolateStatus.textContent = 'You won! Tap the chocolate — let’s eat it in three bites.';
       giftHint && (giftHint.textContent = 'Hooray, a whole mountain of chocolate!');
     }
   });
+});
+
+gumDrawButton?.addEventListener('click', () => {
+  if (gumDrawButton.disabled || !gumReward || gumResults.length === 0) return;
+
+  const selectedGum = gumResults[Math.floor(Math.random() * gumResults.length)];
+  if (!selectedGum) return;
+
+  gumDrawButton.disabled = true;
+  gumDrawButton.classList.add('gift__gum-draw-bag--drawing');
+  gumDrawButton.setAttribute('aria-label', 'Shaking the Love Is gum bag');
+  giftHint && (giftHint.textContent = 'The little gums are tumbling around…');
+  gumDrawTimer = window.setTimeout(() => {
+    gumDrawTimer = undefined;
+    gumDrawButton.classList.remove('gift__gum-draw-bag--drawing');
+    gumResults.forEach((result) => { result.hidden = result !== selectedGum; });
+    gumReward.hidden = false;
+    gumDrawButton.setAttribute('aria-label', `You drew the ${selectedGum.dataset.gumName} Love Is gum`);
+    giftHint && (giftHint.textContent = `You drew the ${selectedGum.dataset.gumName} Love Is gum and its matching insert!`);
+  }, 700);
 });
 
 chocolateButton?.addEventListener('click', () => {
@@ -723,18 +776,4 @@ chocolateButton?.addEventListener('click', () => {
   const bitesLeft = 3 - chocolateBites;
   chocolateStatus.textContent = `Yum! ${bitesLeft} ${bitesLeft === 1 ? 'bite' : 'bites'} left.`;
   chocolateButton.setAttribute('aria-label', `Eat the chocolate: ${bitesLeft} ${bitesLeft === 1 ? 'bite' : 'bites'} left`);
-});
-
-const surpriseButton = document.querySelector<HTMLButtonElement>('[data-surprise-button]');
-const surpriseMessage = document.querySelector<HTMLElement>('[data-surprise-message]');
-const surpriseLabel = document.querySelector<HTMLElement>('[data-surprise-label]');
-
-surpriseButton?.addEventListener('click', () => {
-  if (!surpriseMessage) return;
-
-  const isExpanded = surpriseButton.getAttribute('aria-expanded') === 'true';
-  surpriseButton.setAttribute('aria-expanded', String(!isExpanded));
-  surpriseMessage.hidden = isExpanded;
-  surpriseButton.closest<HTMLElement>('.surprise')?.classList.toggle('surprise--open', !isExpanded);
-  if (surpriseLabel) surpriseLabel.textContent = isExpanded ? 'Tap to open your wish' : 'Your wish is open — tap to close';
 });
