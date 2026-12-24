@@ -272,7 +272,6 @@ const chocolateReward = document.querySelector<HTMLElement>('[data-chocolate-rew
 const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocolate]');
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
-const giftOpenSound = document.querySelector<HTMLAudioElement>('[data-gift-open-sound]');
 const musicReward = document.querySelector<HTMLElement>('[data-music-reward]');
 const musicTrackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-music-track]'));
 const musicTrackTitle = document.querySelector<HTMLElement>('[data-music-track-title]');
@@ -505,21 +504,6 @@ document.addEventListener('pointercancel', (event) => {
   if (musicStatus) musicStatus.textContent = 'The move was canceled. Try placing the record again.';
 });
 
-const playGiftOpenSound = () => {
-  if (!giftOpenSound) return;
-
-  cancelGiftOpenSound();
-  giftOpenSound.currentTime = 0;
-  void giftOpenSound.play().catch(() => {});
-};
-
-const cancelGiftOpenSound = () => {
-  if (!giftOpenSound) return;
-
-  giftOpenSound.pause();
-  giftOpenSound.currentTime = 0;
-};
-
 const stopKittenPurrSound = () => {
   if (!kittenPurrSound) return;
 
@@ -554,7 +538,7 @@ const resetGiftSurprise = () => {
   giftContentTimer = undefined;
   giftFinaleTimer = undefined;
   giftStage = 0;
-  gift?.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-letter');
+  gift?.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-stockings', 'gift--show-letter');
   if (giftNextPrompt) giftNextPrompt.hidden = true;
 
   if (giftLetterButton) {
@@ -609,7 +593,7 @@ const showGiftContent = (stage: number) => {
   giftContentTimer = undefined;
   if (stage !== 1) stopKittenPurrSound();
   giftStage = stage;
-  gift.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-letter');
+  gift.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-stockings', 'gift--show-letter');
   if (giftNextPrompt) giftNextPrompt.hidden = true;
   giftReveal.hidden = false;
 
@@ -620,8 +604,12 @@ const showGiftContent = (stage: number) => {
     giftHint.textContent = 'The fluffy kittens are here! Tap “Tap Tap” for the next surprise.';
   } else if (stage === 2) {
     gift.classList.add('gift--show-coffee');
-    giftButton.setAttribute('aria-label', 'Skip the coffee and show the letter');
-    giftHint.textContent = 'A fragrant coffee just for you! Tap “Tap Tap” to reveal the letter.';
+    giftButton.setAttribute('aria-label', 'Skip the coffee and show the Christmas stockings');
+    giftHint.textContent = 'A fragrant coffee just for you! Tap “Tap Tap” for another surprise.';
+  } else if (stage === 3) {
+    gift.classList.add('gift--show-stockings');
+    giftButton.setAttribute('aria-label', 'Skip the stockings and show the letter');
+    giftHint.textContent = 'A pair of Christmas stockings flew out of the box! Tap “Tap Tap” for your letter.';
   } else {
     gift.classList.add('gift--show-letter');
     giftButton.setAttribute('aria-label', 'Close the gift and start over');
@@ -633,13 +621,15 @@ const showGiftContent = (stage: number) => {
   giftContentTimer = window.setTimeout(() => {
     if (giftStage !== stage || giftButton.getAttribute('aria-expanded') !== 'true') return;
     if (stage === 1) stopKittenPurrSound();
-    gift.classList.remove(stage === 1 ? 'gift--show-kittens' : 'gift--show-coffee');
+    gift.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-stockings');
     giftContentTimer = undefined;
     if (giftNextPrompt) giftNextPrompt.hidden = false;
-    giftButton.setAttribute('aria-label', stage === 1 ? 'Show the coffee' : 'Show the letter');
+    giftButton.setAttribute('aria-label', stage === 1 ? 'Show the coffee' : stage === 2 ? 'Show the Christmas stockings' : 'Show the letter');
     giftHint.textContent = stage === 1
       ? 'The kittens have disappeared. Tap “Tap Tap” on the box to reveal the coffee.'
-      : 'The coffee has disappeared. Tap “Tap Tap” on the box to reveal the letter.';
+      : stage === 2
+        ? 'The coffee has disappeared. Tap “Tap Tap” on the box to reveal a pair of Christmas stockings.'
+        : 'The stockings have landed. Tap “Tap Tap” on the box to reveal your letter.';
   }, 4_000);
 };
 
@@ -650,7 +640,6 @@ giftButton?.addEventListener('click', () => {
     gift.classList.remove('gift--shaking');
     window.clearTimeout(giftShakeTimer);
     giftShakeTimer = undefined;
-    cancelGiftOpenSound();
     stopKittenPurrSound();
     giftButton.setAttribute('aria-label', 'Open the gift');
     giftHint.textContent = 'Tap the box to start again.';
@@ -658,7 +647,7 @@ giftButton?.addEventListener('click', () => {
   }
 
   if (giftButton.getAttribute('aria-expanded') === 'true') {
-    if (giftStage === 3) {
+    if (giftStage === 4) {
       giftButton.setAttribute('aria-expanded', 'false');
       giftButton.setAttribute('aria-label', 'Open the gift');
       gift.classList.remove('gift--open');
@@ -683,12 +672,10 @@ giftButton?.addEventListener('click', () => {
   resetGiftSurprise();
   prepareKittenPurrSound();
   if (reduceMotion) {
-    playGiftOpenSound();
     openGift();
     return;
   }
 
-  playGiftOpenSound();
   gift.classList.add('gift--shaking');
   giftButton.setAttribute('aria-label', 'Cancel opening the gift');
   giftHint.textContent = 'The gift is getting excited… Tap again to cancel.';
@@ -699,7 +686,7 @@ giftButton?.addEventListener('click', () => {
 });
 
 giftLetterButton?.addEventListener('click', () => {
-  if (!giftLottery || giftStage !== 3 || giftButton?.getAttribute('aria-expanded') !== 'true') return;
+  if (!giftLottery || giftStage !== 4 || giftButton?.getAttribute('aria-expanded') !== 'true') return;
 
   giftLetterButton.hidden = true;
   giftLetterButton.setAttribute('aria-expanded', 'true');
