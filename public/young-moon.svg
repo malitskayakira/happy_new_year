@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" style="color-scheme: only light">
   <defs>
     <linearGradient id="crescent-fill" x1="32" y1="89" x2="139" y2="91" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFBE2" />
+      <stop offset="0" stop-color="#FFFBE2" />
       <stop offset=".48" stop-color="#FFE99B" />
       <stop offset="1" stop-color="#E9B957" />
     </linearGradient>
     <radialGradient id="crescent-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 83 -83 0 89 89)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFE58A" stop-opacity=".42" />
+      <stop offset="0" stop-color="#FFE58A" stop-opacity=".42" />
       <stop offset="1" stop-color="#FFE58A" stop-opacity="0" />
     </radialGradient>
     <filter id="crescent-shadow" x="8" y="7" width="164" height="166" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
