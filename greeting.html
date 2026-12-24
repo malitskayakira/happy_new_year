@@ -30,9 +30,20 @@
 
       <main>
         <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__nebula" aria-hidden="true"></div>
           <div class="hero__winter-art">
             <object class="hero__winter-art-image" data="%BASE_URL%first-slide-winter.svg" type="image/svg+xml" aria-label="Winter chess scene with six chess pieces and thought bubbles appearing every five seconds, briefly overlapping."></object>
           </div>
+          <svg class="hero__raspberry-garland" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+            <path class="hero__raspberry-garland-wire" d="M-30 48C210 178 390 178 620 100c220-65 460-82 850-8" />
+            <path class="hero__raspberry-garland-drops" d="M75 103v14M210 143v14M345 147v14M480 147v14M615 101v14M750 74v14M885 60v14M1020 59v14M1155 61v14M1290 68v14M1425 80v14" />
+            <g class="hero__raspberry-garland-lights">
+              <circle cx="75" cy="117" r="7" /><circle cx="210" cy="157" r="7" /><circle cx="345" cy="161" r="7" />
+              <circle cx="480" cy="161" r="7" /><circle cx="615" cy="115" r="7" /><circle cx="750" cy="88" r="7" />
+              <circle cx="885" cy="74" r="7" /><circle cx="1020" cy="73" r="7" /><circle cx="1155" cy="75" r="7" />
+              <circle cx="1290" cy="82" r="7" /><circle cx="1425" cy="94" r="7" />
+            </g>
+          </svg>
           <span class="hero__moon" aria-hidden="true"><img src="%BASE_URL%young-moon.svg" alt="" /></span>
           <div class="hero__copy">
             <p class="eyebrow"><span class="eyebrow__line"></span> The perfect time for a little magic</p>
@@ -60,6 +71,7 @@
         <span>Winter <span data-current-year></span></span>
       </footer>
     </div>
+    <div class="page-snow-transition" data-page-transition aria-hidden="true"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,5 +1,55 @@
 import './style.css';
 
+const pageTransition = typeof window === 'undefined' ? null : document.querySelector<HTMLElement>('[data-page-transition]');
+const slidePageNames = new Set(['greeting.html', 'wishes.html', 'magic.html']);
+const currentPageName = typeof window === 'undefined' ? '' : window.location.pathname.split('/').pop() ?? '';
+
+if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(currentPageName)) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let isTransitioning = false;
+  let isEntering = false;
+
+  try {
+    isEntering = window.sessionStorage.getItem('snow-slide-transition') === 'entering';
+    window.sessionStorage.removeItem('snow-slide-transition');
+  } catch {
+    isEntering = false;
+  }
+
+  if (isEntering && !reducedMotion) {
+    pageTransition.classList.add('page-snow-transition--entering');
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!link || link.target && link.target !== '_self' || link.hasAttribute('download')) return;
+
+    const destination = new URL(link.href, window.location.href);
+    const destinationName = destination.pathname.split('/').pop() ?? '';
+    if (destination.origin !== window.location.origin || !slidePageNames.has(destinationName) || destination.pathname === window.location.pathname) return;
+
+    event.preventDefault();
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    try {
+      window.sessionStorage.setItem('snow-slide-transition', 'entering');
+    } catch {
+      // Continue with the exit transition when session storage is unavailable.
+    }
+
+    if (reducedMotion) {
+      window.location.assign(destination.href);
+      return;
+    }
+
+    pageTransition.classList.add('page-snow-transition--leaving');
+    window.setTimeout(() => window.location.assign(destination.href), 850);
+  });
+}
+
 if (document.body.dataset.page === 'home') {
   window.history.scrollRestoration = 'manual';
   window.addEventListener('pageshow', () => {
