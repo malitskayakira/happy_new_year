@@ -370,7 +370,7 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .gift__music-info { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 .gift__music-artist { color: #ffd6b0; font: 700 10px/1.35 'DM Sans', sans-serif; letter-spacing: .1em; }
 .gift__music-track { color: #fff9f0; font: 600 12px/1.35 'DM Sans', sans-serif; }
-.gift__spotify-player { min-height: 152px; overflow: hidden; border-radius: 9px; background: #fff; }
+.gift__spotify-player { min-height: 80px; overflow: hidden; border-radius: 9px; background: #fff; }
 .gift__spotify-player[hidden], .gift__spotify-link[hidden] { display: none; }
 .gift__spotify-player iframe { display: block; width: 100%; border: 0; border-radius: 9px; }
 .gift__spotify-link { justify-self: start; color: #ffe4c7; font: 600 11px/1.4 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }

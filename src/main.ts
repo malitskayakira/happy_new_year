@@ -257,7 +257,7 @@ const getSpotifyController = async (trackId: string) => {
       api.createController(musicSpotifyPlayer, {
         uri: `spotify:track:${trackId}`,
         width: '100%',
-        height: '152',
+        height: '80',
       }, resolve);
     });
   }
