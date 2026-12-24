@@ -276,8 +276,12 @@ const musicReward = document.querySelector<HTMLElement>('[data-music-reward]');
 const musicTrackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-music-track]'));
 const musicTrackTitle = document.querySelector<HTMLElement>('[data-music-track-title]');
 const musicStatus = document.querySelector<HTMLElement>('[data-music-status]');
-const musicSpotifyPlayer = document.querySelector<HTMLElement>('[data-spotify-player]');
-const musicSpotifyLink = document.querySelector<HTMLAnchorElement>('[data-spotify-link]');
+const musicAudio = document.querySelector<HTMLAudioElement>('[data-music-audio]');
+const musicPlayButton = document.querySelector<HTMLButtonElement>('[data-music-play]');
+const musicPlayIcon = document.querySelector<SVGElement>('[data-music-play-icon]');
+const musicPauseIcon = document.querySelector<SVGElement>('[data-music-pause-icon]');
+const musicProgress = document.querySelector<HTMLInputElement>('[data-music-progress]');
+const musicTime = document.querySelector<HTMLElement>('[data-music-time]');
 const recordShelf = document.querySelector<HTMLElement>('[data-record-shelf]');
 const turntable = document.querySelector<HTMLElement>('[data-turntable-drop]');
 const turntableSlot = document.querySelector<HTMLElement>('[data-turntable-slot]');
@@ -287,32 +291,7 @@ let giftContentTimer: number | undefined;
 let giftFinaleTimer: number | undefined;
 let giftStage = 0;
 let chocolateBites = 0;
-
-interface SpotifyPlaybackEvent {
-  data: {
-    isBuffering: boolean;
-    isPaused: boolean;
-    playingURI: string;
-  };
-}
-
-interface SpotifyEmbedController {
-  addListener(event: 'playback_update', callback: (event: SpotifyPlaybackEvent) => void): void;
-  loadUri(uri: string): void;
-  pause(): void;
-}
-
-interface SpotifyIframeApi {
-  createController(
-    element: HTMLElement,
-    options: { uri: string; width: string; height: string },
-    callback: (controller: SpotifyEmbedController) => void,
-  ): void;
-}
-
-interface SpotifyApiWindow extends Window {
-  onSpotifyIframeApiReady?: (api: SpotifyIframeApi) => void;
-}
+let activeMusicTrackSrc: string | undefined;
 
 interface RecordDrag {
   button: HTMLButtonElement;
@@ -323,105 +302,94 @@ interface RecordDrag {
   moved: boolean;
 }
 
-let spotifyApiPromise: Promise<SpotifyIframeApi> | undefined;
-let spotifyControllerPromise: Promise<SpotifyEmbedController> | undefined;
-let spotifyEmbedController: SpotifyEmbedController | undefined;
-let activeMusicTrackId: string | undefined;
 let recordDrag: RecordDrag | undefined;
 let ignoredRecordClick: HTMLButtonElement | undefined;
-
-const getSpotifyIframeApi = () => {
-  if (spotifyApiPromise) return spotifyApiPromise;
-
-  spotifyApiPromise = new Promise((resolve, reject) => {
-    const spotifyWindow = window as SpotifyApiWindow;
-    spotifyWindow.onSpotifyIframeApiReady = resolve;
-    const script = document.createElement('script');
-    script.src = 'https://open.spotify.com/embed/iframe-api/v1';
-    script.async = true;
-    script.addEventListener('error', () => {
-      spotifyApiPromise = undefined;
-      reject(new Error('Spotify audio player could not be loaded.'));
-    }, { once: true });
-    document.head.append(script);
-  });
-
-  return spotifyApiPromise;
-};
 
 const setRecordPlaying = (isPlaying: boolean) => {
   turntable?.classList.toggle('gift__turntable--playing', isPlaying);
   turntableSlot?.querySelector<HTMLButtonElement>('.gift__record')?.classList.toggle('gift__record--spinning', isPlaying);
+  musicPlayIcon?.toggleAttribute('hidden', isPlaying);
+  musicPauseIcon?.toggleAttribute('hidden', !isPlaying);
+  musicPlayButton?.setAttribute('aria-label', isPlaying ? 'Pause composition' : 'Play selected composition');
 };
 
-const getSpotifyController = async (trackId: string) => {
-  if (!musicSpotifyPlayer) throw new Error('Spotify audio player is unavailable.');
-  const api = await getSpotifyIframeApi();
-  if (!spotifyControllerPromise) {
-    spotifyControllerPromise = new Promise((resolve) => {
-      api.createController(musicSpotifyPlayer, {
-        uri: `spotify:track:${trackId}`,
-        width: '100%',
-        height: '80',
-      }, resolve);
-    });
-  }
-  return spotifyControllerPromise;
+const formatMusicTime = (seconds: number) => {
+  const totalSeconds = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`;
 };
 
-const loadSpotifyTrack = async (trackId: string) => {
-  const uri = `spotify:track:${trackId}`;
-  try {
-    const controller = await getSpotifyController(trackId);
-    if (activeMusicTrackId !== trackId) return;
-
-    if (controller !== spotifyEmbedController) {
-      spotifyEmbedController = controller;
-      controller.addListener('playback_update', (event) => {
-        const isCurrentTrack = event.data.playingURI === `spotify:track:${activeMusicTrackId}`;
-        setRecordPlaying(isCurrentTrack && !event.data.isPaused && !event.data.isBuffering);
-      });
-    } else {
-      controller.pause();
-      controller.loadUri(uri);
-    }
-    if (musicStatus) musicStatus.textContent = 'Press Play in the audio player to listen. The record spins during playback.';
-  } catch {
-    if (activeMusicTrackId === trackId && musicStatus) {
-      musicStatus.textContent = 'Spotify could not load here. Use the link below to open this recording.';
-    }
-  }
+const updateMusicProgress = () => {
+  if (!musicAudio || !musicProgress) return;
+  const duration = musicAudio.duration;
+  const hasDuration = Number.isFinite(duration) && duration > 0;
+  musicProgress.max = hasDuration ? String(duration) : '0';
+  musicProgress.value = String(Number.isFinite(musicAudio.currentTime) ? musicAudio.currentTime : 0);
+  musicProgress.disabled = !activeMusicTrackSrc || !hasDuration;
+  if (musicTime) musicTime.textContent = `${formatMusicTime(musicAudio.currentTime)} / ${formatMusicTime(duration)}`;
 };
 
 const loadMusicRecord = (button: HTMLButtonElement) => {
-  const trackId = button.dataset.trackId;
   const title = button.dataset.trackTitle;
+  const audioSrc = button.dataset.trackSrc;
   const card = button.closest<HTMLElement>('.gift__record-card');
-  if (!trackId || !title || !card || !recordShelf || !turntableSlot || !turntable || !musicSpotifyPlayer) return;
+  if (!title || !audioSrc || !card || !recordShelf || !turntableSlot || !turntable || !musicAudio || !musicPlayButton) return;
 
   const oldCard = turntableSlot.querySelector<HTMLElement>('.gift__record-card');
   if (oldCard && oldCard !== card) {
     oldCard.classList.remove('gift__record-card--on-player');
     oldCard.querySelector<HTMLButtonElement>('.gift__record')?.setAttribute('aria-pressed', 'false');
-    oldCard.querySelector<HTMLButtonElement>('.gift__record')?.classList.remove('gift__record--spinning');
     recordShelf.append(oldCard);
   }
 
-  setRecordPlaying(false);
   card.classList.add('gift__record-card--on-player');
   button.setAttribute('aria-pressed', 'true');
   turntableSlot.append(card);
   turntable.classList.add('gift__turntable--loaded');
-  activeMusicTrackId = trackId;
-  if (musicTrackTitle) musicTrackTitle.textContent = title;
-  if (musicStatus) musicStatus.textContent = 'Loading the audio player…';
-  musicSpotifyPlayer.hidden = false;
-  if (musicSpotifyLink) {
-    musicSpotifyLink.href = `https://open.spotify.com/track/${trackId}`;
-    musicSpotifyLink.hidden = false;
+  if (activeMusicTrackSrc !== audioSrc) {
+    musicAudio.pause();
+    activeMusicTrackSrc = audioSrc;
+    musicAudio.src = audioSrc;
+    musicAudio.load();
+    setRecordPlaying(false);
   }
-  void loadSpotifyTrack(trackId);
+  musicPlayButton.disabled = false;
+  if (musicTrackTitle) musicTrackTitle.textContent = title;
+  if (musicStatus) musicStatus.textContent = 'Record placed on the turntable. Press play to listen.';
+  updateMusicProgress();
 };
+
+musicPlayButton?.addEventListener('click', () => {
+  if (!musicAudio || !activeMusicTrackSrc) return;
+  if (musicAudio.paused) {
+    void musicAudio.play().catch(() => {
+      setRecordPlaying(false);
+      if (musicStatus) musicStatus.textContent = 'Audio playback could not start. Please try again.';
+    });
+  } else {
+    musicAudio.pause();
+    if (musicStatus) musicStatus.textContent = 'Playback paused.';
+  }
+});
+
+musicAudio?.addEventListener('play', () => {
+  setRecordPlaying(true);
+  if (musicStatus) musicStatus.textContent = 'Now playing.';
+});
+musicAudio?.addEventListener('pause', () => setRecordPlaying(false));
+musicAudio?.addEventListener('ended', () => {
+  setRecordPlaying(false);
+  if (musicStatus) musicStatus.textContent = 'Playback finished.';
+});
+musicAudio?.addEventListener('loadedmetadata', updateMusicProgress);
+musicAudio?.addEventListener('timeupdate', updateMusicProgress);
+musicAudio?.addEventListener('error', () => {
+  setRecordPlaying(false);
+  if (musicStatus) musicStatus.textContent = 'This recording could not be loaded.';
+});
+musicProgress?.addEventListener('input', () => {
+  if (musicAudio && Number.isFinite(musicAudio.duration)) musicAudio.currentTime = Number(musicProgress.value);
+});
+window.addEventListener('pagehide', () => musicAudio?.pause());
 
 const clearRecordDragStyles = (card: HTMLElement) => {
   card.classList.remove('gift__record-card--dragging');
@@ -493,7 +461,7 @@ document.addEventListener('pointerup', (event) => {
   if (droppedOnTurntable) {
     loadMusicRecord(drag.button);
   } else if (musicStatus) {
-    musicStatus.textContent = 'Drop the record onto the turntable to play it.';
+    musicStatus.textContent = 'Drop the record onto the turntable to select it.';
   }
 });
 
@@ -538,6 +506,18 @@ const resetGiftSurprise = () => {
   giftContentTimer = undefined;
   giftFinaleTimer = undefined;
   giftStage = 0;
+  musicAudio?.pause();
+  musicAudio?.removeAttribute('src');
+  musicAudio?.load();
+  activeMusicTrackSrc = undefined;
+  setRecordPlaying(false);
+  if (musicPlayButton) musicPlayButton.disabled = true;
+  if (musicProgress) {
+    musicProgress.value = '0';
+    musicProgress.max = '0';
+    musicProgress.disabled = true;
+  }
+  if (musicTime) musicTime.textContent = '0:00 / 0:00';
   gift?.classList.remove('gift--show-kittens', 'gift--show-coffee', 'gift--show-stockings', 'gift--show-letter');
   if (giftNextPrompt) giftNextPrompt.hidden = true;
 
@@ -567,23 +547,19 @@ const resetGiftSurprise = () => {
   }
   if (chocolateStatus) chocolateStatus.textContent = 'Tap the chocolate — just three bites!';
   if (musicReward) musicReward.hidden = true;
-  spotifyEmbedController?.pause();
-  setRecordPlaying(false);
   const loadedRecord = turntableSlot?.querySelector<HTMLElement>('.gift__record-card');
   if (loadedRecord) {
     loadedRecord.classList.remove('gift__record-card--on-player');
-    loadedRecord.querySelector<HTMLButtonElement>('.gift__record')?.setAttribute('aria-pressed', 'false');
+    const loadedRecordButton = loadedRecord.querySelector<HTMLButtonElement>('.gift__record');
+    loadedRecordButton?.setAttribute('aria-pressed', 'false');
     recordShelf?.append(loadedRecord);
   }
-  turntable?.classList.remove('gift__turntable--loaded', 'gift__turntable--playing');
-  if (musicSpotifyPlayer) musicSpotifyPlayer.hidden = true;
-  if (musicSpotifyLink) musicSpotifyLink.hidden = true;
-  activeMusicTrackId = undefined;
+  turntable?.classList.remove('gift__turntable--loaded');
   musicTrackButtons.forEach((button) => {
     button.setAttribute('aria-pressed', 'false');
   });
   if (musicTrackTitle) musicTrackTitle.textContent = 'Choose a record to begin';
-  if (musicStatus) musicStatus.textContent = 'Place a record on the turntable to load its audio player.';
+  if (musicStatus) musicStatus.textContent = 'Place a record on the turntable, then press play.';
 };
 
 const showGiftContent = (stage: number) => {
@@ -630,7 +606,7 @@ const showGiftContent = (stage: number) => {
       : stage === 2
         ? 'The coffee has disappeared. Tap “Tap Tap” on the box to reveal a pair of Christmas stockings.'
         : 'The stockings have landed. Tap “Tap Tap” on the box to reveal your letter.';
-  }, 4_000);
+  }, stage === 1 ? 13_000 : 4_000);
 };
 
 giftButton?.addEventListener('click', () => {

@@ -55,56 +55,82 @@
             <div class="gift__kittens" aria-hidden="true">
               <span class="gift__heart gift__heart--one">♥</span>
               <span class="gift__heart gift__heart--two">♥</span>
-              <svg class="gift__kitten" viewBox="0 0 180 150" role="img" aria-label="Two kittens">
+              <svg class="gift__kitten" viewBox="0 0 300 240" role="img" aria-label="Two tabby kittens cuddling in Santa hats">
                 <defs>
-                  <linearGradient id="kitten-left-fur" x1="0" y1="0" x2="1" y2="1">
-                    <stop stop-color="#f1d8b8" />
-                    <stop offset=".55" stop-color="#d7b58d" />
-                    <stop offset="1" stop-color="#ad8663" />
+                  <linearGradient id="kitten-gray-fur" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#ded9da" />
+                    <stop offset=".62" stop-color="#c0b9bc" />
+                    <stop offset="1" stop-color="#a9a2a5" />
                   </linearGradient>
-                  <linearGradient id="kitten-right-fur" x1="0" y1="0" x2="1" y2="1">
-                    <stop stop-color="#fff8e9" />
-                    <stop offset=".58" stop-color="#f0e5cf" />
-                    <stop offset="1" stop-color="#cbbda7" />
+                  <linearGradient id="kitten-orange-fur" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#ffdda9" />
+                    <stop offset=".6" stop-color="#ffc17f" />
+                    <stop offset="1" stop-color="#ed9b63" />
                   </linearGradient>
-                  <radialGradient id="kitten-cheek-glow">
-                    <stop stop-color="#fff5e8" stop-opacity=".8" />
-                    <stop offset="1" stop-color="#fff5e8" stop-opacity="0" />
+                  <linearGradient id="kitten-cream-fur" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#fff9e9" />
+                    <stop offset="1" stop-color="#f0e2d0" />
+                  </linearGradient>
+                  <radialGradient id="kitten-cheek-blush">
+                    <stop stop-color="#ef8290" stop-opacity=".82" />
+                    <stop offset="1" stop-color="#ef8290" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="kitten-pink-ground">
+                    <stop stop-color="#f3a5b0" stop-opacity=".34" />
+                    <stop offset="1" stop-color="#f3a5b0" stop-opacity="0" />
                   </radialGradient>
                 </defs>
-                <g class="kitten kitten--left" stroke="#594638" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 66 27 22 58 45Q73 37 88 47L112 23 115 71Q127 91 114 116 101 139 66 138 33 136 21 112 11 89 22 66Z" fill="url(#kitten-left-fur)" />
-                  <path d="M24 64q-7 4-3 11m2 37q4 13 15 18m70-18q4 9 12 10m-47 15 1 7m-40-16-5 5m13 7-2 5m61-17 5 4" fill="none" stroke="#f7e5cd" stroke-width="2.4" opacity=".8" />
-                  <ellipse cx="42" cy="99" rx="13" ry="8" fill="url(#kitten-cheek-glow)" stroke="none" />
-                  <ellipse cx="102" cy="99" rx="13" ry="8" fill="url(#kitten-cheek-glow)" stroke="none" />
-                  <path d="m31 48 2-17 13 14m53 3 10-15 1 23" fill="#d99083" stroke="none" />
-                  <path d="M44 79q5-6 10 0m29 0q5-6 10 0" fill="none" />
-                  <path d="M57 94q8 8 16 0 8 8 16 0" fill="none" />
-                  <path d="m72 85 5 4 5-4" fill="#a75955" stroke="none" />
-                  <path d="m39 91-21-3m21 10-22 4m75-11 21-4m-21 11 21 5" fill="none" stroke-width="2" />
-                  <g class="gift__santa-hat">
-                    <path d="M39 53Q51 24 78 28q12 1 16 14Q67 37 45 58Z" fill="#b73d43" stroke="#763c38" stroke-width="2" />
-                    <path d="M43 51Q65 37 91 43" fill="none" stroke="#fff5e8" stroke-width="7" stroke-linecap="round" />
-                    <circle cx="42" cy="52" r="6" fill="#fff5e8" stroke="#d7cdbb" stroke-width="1.5" />
-                  </g>
-                  <path d="M24 72q-5 6-1 11m-2 12q-4 6 0 10m15 34q5 4 10 2m52-1q6 3 9-3m9-37q4-5 1-10" fill="none" stroke="#fff1dc" stroke-width="2.2" stroke-linecap="round" opacity=".9" />
+                <ellipse cx="150" cy="214" rx="137" ry="25" fill="url(#kitten-pink-ground)" />
+                <ellipse cx="150" cy="213" rx="91" ry="13" fill="#bd6874" opacity=".16" />
+
+                <g class="kitten kitten--right" stroke="#59443c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M239 174q28 4 35-20 6-17-5-23-12-7-20 9l-12 20" fill="url(#kitten-orange-fur)" />
+                  <path d="M145 133q28-20 62-7 35 13 41 49 6 36-15 47-18 10-34-3-15 15-34 7-21-8-21-32Z" fill="url(#kitten-orange-fur)" />
+                  <path d="M176 151q22-10 40 6 17 15 14 43-16 13-38 2-17-9-16-30Z" fill="url(#kitten-cream-fur)" stroke="none" />
+                  <path d="M149 79q-20-26-8-52 23 10 39 36m40 1q14-28 39-30 9 26-9 49" fill="url(#kitten-orange-fur)" />
+                  <path d="M151 69q-13-19-7-31 16 8 27 26m47 2q12-21 27-25 5 17-8 33" fill="#f2b5ae" stroke="none" />
+                  <path d="M137 98q0-44 46-53 45-8 66 27 18 30 1 57-16 24-53 21-40-3-55-23-8-11-5-29Z" fill="url(#kitten-orange-fur)" />
+                  <path d="M155 105q-11 14-8 31 14 16 34 14 18-3 24-17-5-18-22-25-15-6-28-3Z" fill="url(#kitten-cream-fur)" stroke="none" />
+                  <path d="M161 72q-8 6-12 15m74-17q-9 8-12 17m-73 1q-11 7-14 17m104-27q12 4 18 13" fill="none" stroke="#d98c5c" stroke-width="9" opacity=".8" />
+                  <path d="M157 111q8 8 16 0m26 0q8 8 16 0" fill="none" stroke-width="4.5" />
+                  <path d="m181 119 5-4 5 4q-5 7-10 0Z" fill="#bd6870" stroke="none" />
+                  <path d="M186 124q-5 8-11 4m11-4q5 8 11 4" fill="none" stroke-width="3" />
+                  <ellipse cx="151" cy="124" rx="19" ry="13" fill="url(#kitten-cheek-blush)" stroke="none" />
+                  <ellipse cx="217" cy="124" rx="19" ry="13" fill="url(#kitten-cheek-blush)" stroke="none" />
+                  <path d="M238 148q10-2 14 6m-15 4q9-1 13 7m-46 55q8 7 15 4" fill="none" stroke="#bd6538" stroke-width="7" />
+                  <path d="M151 55Q162 22 190 22q25 1 41 22-33-7-70 24Z" fill="#c8404a" stroke="#843944" stroke-width="3" />
+                  <path d="M154 59q34-18 71-9" fill="none" stroke="#fff8ed" stroke-width="10" />
+                  <circle cx="151" cy="59" r="9" fill="#fff8ed" stroke="#e1d4c3" stroke-width="2" />
                 </g>
-                <g class="kitten kitten--right" stroke="#665b4c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m91 76 5-45 30 23q18-8 34 3l15-29 5 53q12 19 1 42-13 25-47 24-34-1-45-24-11-23 2-47Z" fill="url(#kitten-right-fur)" />
-                  <path d="m93 74q-7 3-5 10m-1 35q4 11 13 15m71-15q5 9 12 8m-48 18v7m-37-15-5 5m12 6-2 5m62-17 5 4" fill="none" stroke="#fffaf0" stroke-width="2.4" opacity=".9" />
-                  <ellipse cx="115" cy="106" rx="12" ry="8" fill="url(#kitten-cheek-glow)" stroke="none" />
-                  <ellipse cx="169" cy="106" rx="12" ry="8" fill="url(#kitten-cheek-glow)" stroke="none" />
-                  <path d="m102 56 2-17 13 15m55 2 7-17 2 24" fill="#d99083" stroke="none" />
-                  <path d="m118 86 5-5m25 5 5-5" fill="none" />
-                  <path d="m126 100 8 6 8-6" fill="none" />
-                  <path d="m131 93 4 4 4-4" fill="#a75955" stroke="none" />
-                  <path d="m116 100-20-4m20 11-21 3m63-11 19-4m-19 11 20 4" fill="none" stroke-width="2" />
-                  <g class="gift__santa-hat">
-                    <path d="M105 60Q117 32 142 35q14 1 24 13-27-6-55 16Z" fill="#b73d43" stroke="#763c38" stroke-width="2" />
-                    <path d="M109 58Q135 42 163 49" fill="none" stroke="#fff5e8" stroke-width="7" stroke-linecap="round" />
-                    <circle cx="108" cy="59" r="6" fill="#fff5e8" stroke="#d7cdbb" stroke-width="1.5" />
+
+                <g class="kitten kitten--left" stroke="#55433d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M54 174q-27 7-34-16-5-16 5-23 12-8 21 8l13 20" fill="url(#kitten-gray-fur)" />
+                  <path d="M40 143q22-21 56-13 37 8 46 43 9 34-11 48-16 12-34 1-13 16-33 10-22-6-25-30Z" fill="url(#kitten-gray-fur)" />
+                  <path d="M67 154q23-14 43 2 17 13 17 38-14 17-37 11-21-5-25-26Z" fill="url(#kitten-cream-fur)" stroke="none" />
+                  <path d="M34 79Q15 52 28 28q25 8 41 34m43 2q15-29 40-32 10 27-9 52" fill="url(#kitten-gray-fur)" />
+                  <path d="M36 67Q23 48 29 37q17 7 27 26m48 1q12-21 27-27 5 18-8 34" fill="#edb6b5" stroke="none" />
+                  <path d="M22 104q0-45 46-57 43-12 68 20 22 28 8 58-12 27-49 31-41 5-62-13-12-10-11-39Z" fill="url(#kitten-gray-fur)" />
+                  <path d="M39 116q12-19 34-20 23 0 35 19 5 16-7 27-17 14-39 6-20-7-23-22Z" fill="url(#kitten-cream-fur)" stroke="none" />
+                  <path d="M37 76q-10 8-16 8m28-27q-10 8-12 18m76-16q9 7 14 16M28 119q10 3 19 0m-16 15q10 4 19 2m99-48q-10 8-19 9m18 7q-10 8-19 9m15 8q-8 8-16 9" fill="none" stroke="#81787b" stroke-width="9" opacity=".88" />
+                  <path d="M48 103q9-10 18 0m33 0q9-10 18 0" fill="none" stroke-width="4.5" />
+                  <path d="m77 119 5-4 5 4q-5 7-10 0Z" fill="#bd6870" stroke="none" />
+                  <path d="M75 127q7 2 14 0-1 10-7 11-7-2-7-11Z" fill="#55433d" stroke="none" />
+                  <path d="M78 134q4-3 8 0-2 5-4 5-3-1-4-5Z" fill="#e97884" stroke="none" />
+                  <ellipse cx="47" cy="126" rx="20" ry="13" fill="url(#kitten-cheek-blush)" stroke="none" />
+                  <ellipse cx="117" cy="126" rx="20" ry="13" fill="url(#kitten-cheek-blush)" stroke="none" />
+                  <path d="M34 153q9-3 15 4m-13 4q9-2 15 5m31 53q8 7 15 3m21-5q8 6 14 1" fill="none" stroke="#d5ccca" stroke-width="6" />
+                  <path d="M48 61Q60 28 89 29q25 1 41 22-34-7-70 25Z" fill="#c8404a" stroke="#843944" stroke-width="3" />
+                  <path d="M51 65q34-18 71-9" fill="none" stroke="#fff8ed" stroke-width="10" />
+                  <circle cx="48" cy="65" r="9" fill="#fff8ed" stroke="#e1d4c3" stroke-width="2" />
+                  <g fill="#ffe17a" stroke="#55433d" stroke-width="2.5">
+                    <circle cx="68" cy="53" r="7" />
+                    <circle cx="77" cy="59" r="7" />
+                    <circle cx="74" cy="69" r="7" />
+                    <circle cx="62" cy="69" r="7" />
+                    <circle cx="59" cy="59" r="7" />
+                    <circle cx="68" cy="62" r="4" fill="#ed9b52" />
                   </g>
-                  <path d="m95 80q-5 5-2 10m-2 15q-4 6 0 10m14 34q5 4 10 2m50-1q6 3 9-3m10-38q4-5 1-10" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round" opacity=".95" />
+                  <path d="M130 150q21-13 40-5 13 5 9 16-4 10-18 10-16-1-26-9" fill="url(#kitten-cream-fur)" />
                 </g>
               </svg>
             </div>
@@ -308,19 +334,19 @@
                 <div class="gift__vinyl-scene">
                   <div class="gift__record-shelf" data-record-shelf role="group" aria-label="Three Nutcracker records">
                     <article class="gift__record-card">
-                      <button class="gift__record gift__record--pas" type="button" data-music-track data-track-id="2oUX4i8ByoaDrHHz9z5Bga" data-track-title="No. 14a · Pas de deux: Andante maestoso" aria-label="Move No. 14a, Pas de deux, to the turntable" aria-pressed="false">
+                      <button class="gift__record gift__record--pas" type="button" data-music-track data-track-title="No. 14a · Pas de deux: Andante maestoso" data-track-src="/audio/nutcracker-record-1.mp3" aria-label="Move No. 14a, Pas de deux, to the turntable" aria-pressed="false">
                         <span class="gift__record-label" aria-hidden="true"><strong>14a</strong><small>PAS DE DEUX</small></span>
                       </button>
                       <span class="gift__record-caption">No. 14a · Pas de deux</span>
                     </article>
                     <article class="gift__record-card">
-                      <button class="gift__record gift__record--trepak" type="button" data-music-track data-track-id="6kHWawEbq5Vcyp8nSHhGjs" data-track-title="No. 12d · Trepak (Russian Dance)" aria-label="Move No. 12d, Trepak, to the turntable" aria-pressed="false">
+                      <button class="gift__record gift__record--trepak" type="button" data-music-track data-track-title="No. 12d · Trepak (Russian Dance)" data-track-src="/audio/nutcracker-record-2.mp3" aria-label="Move No. 12d, Trepak, to the turntable" aria-pressed="false">
                         <span class="gift__record-label" aria-hidden="true"><strong>12d</strong><small>TREPAK</small></span>
                       </button>
                       <span class="gift__record-caption">No. 12d · Trepak</span>
                     </article>
                     <article class="gift__record-card">
-                      <button class="gift__record gift__record--waltz" type="button" data-music-track data-track-id="72F2VIpaE6XGzCX2mjTzHR" data-track-title="No. 13 · Waltz of the Flowers" aria-label="Move No. 13, Waltz of the Flowers, to the turntable" aria-pressed="false">
+                      <button class="gift__record gift__record--waltz" type="button" data-music-track data-track-title="No. 13 · Waltz of the Flowers" data-track-src="/audio/nutcracker-record-3.mp3" aria-label="Move No. 13, Waltz of the Flowers, to the turntable" aria-pressed="false">
                         <span class="gift__record-label" aria-hidden="true"><strong>13</strong><small>WALTZ</small></span>
                       </button>
                       <span class="gift__record-caption">No. 13 · Waltz of the Flowers</span>
@@ -341,10 +367,17 @@
                     <span class="gift__music-artist">SIR SIMON RATTLE · BERLINER PHILHARMONIKER</span>
                     <span class="gift__music-track" data-music-track-title>Choose a record to begin</span>
                   </div>
-                  <div class="gift__spotify-player" data-spotify-player hidden></div>
-                  <a class="gift__spotify-link" data-spotify-link target="_blank" rel="noopener noreferrer" hidden>Open this recording on Spotify ↗</a>
+                  <button class="gift__play-button" type="button" data-music-play disabled aria-label="Play selected composition">
+                    <svg data-music-play-icon viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                    <svg data-music-pause-icon viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor" /></svg>
+                  </button>
+                  <div class="gift__music-progress">
+                    <input data-music-progress type="range" min="0" max="0" step="any" value="0" aria-label="Track playback position" disabled>
+                    <span data-music-time>0:00 / 0:00</span>
+                  </div>
                 </div>
-                <p class="gift__music-status" data-music-status aria-live="polite">Place a record on the turntable to load its audio player.</p>
+                <audio data-music-audio preload="none"></audio>
+                <p class="gift__music-status" data-music-status aria-live="polite">Place a record on the turntable, then press play.</p>
               </div>
             </div>
             <h2 class="gift__finale" data-gift-finale aria-live="polite" hidden>Ta-da, instant energy! You're so lucky!</h2>
