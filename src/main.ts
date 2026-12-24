@@ -76,6 +76,21 @@ passwordForm?.addEventListener('submit', (event) => {
   checkPassword();
 });
 
+const countdownElement = document.querySelector<HTMLElement>('[data-countdown]');
+
+if (document.body.dataset.page === 'success' && countdownElement) {
+  let countdown = 9;
+  const countdownTimer = window.setInterval(() => {
+    countdown -= 1;
+    countdownElement.textContent = String(countdown);
+
+    if (countdown === 0) {
+      window.clearInterval(countdownTimer);
+      window.setTimeout(() => window.location.assign('greeting.html'), 800);
+    }
+  }, 1000);
+}
+
 const wishes = [
   'May the new year bring you people you can be yourself with.',
   'May you have the courage to dream and time for everything that truly matters.',
@@ -156,7 +171,6 @@ bookButton?.addEventListener('click', () => {
 const gift = document.querySelector<HTMLElement>('[data-gift]');
 const giftButton = document.querySelector<HTMLButtonElement>('[data-gift-button]');
 const giftHint = document.querySelector<HTMLElement>('[data-gift-hint]');
-const giftOpenSound = document.querySelector<HTMLAudioElement>('[data-gift-open-sound]');
 const giftNextPrompt = document.querySelector<HTMLElement>('[data-gift-next-prompt]');
 const giftReveal = document.querySelector<HTMLElement>('[data-gift-reveal]');
 const giftLetterButton = document.querySelector<HTMLButtonElement>('[data-gift-letter]');
@@ -167,6 +181,7 @@ const chocolateReward = document.querySelector<HTMLElement>('[data-chocolate-rew
 const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocolate]');
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
+const giftOpenSound = document.querySelector<HTMLAudioElement>('[data-gift-open-sound]');
 const musicReward = document.querySelector<HTMLElement>('[data-music-reward]');
 const musicTrackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-music-track]'));
 const musicTrackTitle = document.querySelector<HTMLElement>('[data-music-track-title]');
