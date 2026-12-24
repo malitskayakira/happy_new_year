@@ -79,8 +79,9 @@ passwordForm?.addEventListener('submit', (event) => {
 const winterCountdown = document.querySelector<HTMLElement>('.winter-countdown');
 const runningRabbit = document.querySelector<SVGGElement>('.winter-countdown__rabbit');
 const winterMessage = document.querySelector<HTMLElement>('.winter-countdown__message');
+const winterMessageText = document.querySelector<HTMLElement>('[data-winter-message-text]');
 
-if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage) {
+if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage && winterMessageText) {
   let hasNavigated = false;
   const navigateToGreeting = () => {
     if (hasNavigated) return;
@@ -89,6 +90,23 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
     window.location.assign('greeting.html');
   };
 
+  const fullMessage = winterMessageText.textContent?.trim() ?? '';
+  const typeMessage = (characterIndex = 0) => {
+    winterMessageText.textContent = fullMessage.slice(0, characterIndex + 1);
+
+    if (characterIndex + 1 < fullMessage.length) {
+      window.setTimeout(() => typeMessage(characterIndex + 1), 44);
+      return;
+    }
+
+    winterCountdown.classList.add('winter-countdown--message-complete');
+    window.setTimeout(() => {
+      winterCountdown.classList.add('winter-countdown--snow-bury');
+      window.setTimeout(navigateToGreeting, 2700);
+    }, 2200);
+  };
+
+  winterMessageText.textContent = '';
   winterCountdown.classList.add('winter-countdown--loading');
   window.setTimeout(() => winterCountdown.classList.add('winter-countdown--vortex'), 700);
   window.setTimeout(() => winterCountdown.classList.add('winter-countdown--rabbit-running'), 850);
@@ -96,8 +114,8 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
   window.setTimeout(() => {
     winterCountdown.classList.add('winter-countdown--message-visible');
     winterMessage.setAttribute('aria-hidden', 'false');
+    window.setTimeout(() => typeMessage(), 650);
   }, 9200);
-  window.setTimeout(navigateToGreeting, 15000);
 }
 
 const wishes = [
