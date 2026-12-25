@@ -115,11 +115,17 @@ body::after {
 .dedication-book__bow-glint { fill: #fff4e8; stroke: none; filter: drop-shadow(0 0 3px #fff); }
 .dedication-book__cover::before { position: absolute; inset: 12px; border: 1px solid rgb(255 224 154 / 64%); border-radius: 8px; content: ''; pointer-events: none; }
 .dedication-book__cover::after { position: absolute; inset: 20px; border: 1px solid rgb(255 224 154 / 22%); border-radius: 5px; content: ''; pointer-events: none; }
+.dedication-book__cover-garland { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dedication-book__garland-wire, .dedication-book__garland-drop { fill: none; stroke: #d7b76e; stroke-linecap: round; stroke-width: 1.5; filter: drop-shadow(0 0 3px rgb(255 223 153 / 58%)); }
+.dedication-book__garland-drop { stroke-width: 1; }
+.dedication-book__garland-lights { fill: #fff0b0; filter: drop-shadow(0 0 4px #ffe69b); animation: dedication-book-garland-glow 1.8s ease-in-out infinite alternate; }
+.dedication-book__cover-garland use { color: #e4f4ff; stroke-width: 2.8; filter: drop-shadow(0 0 3px rgb(191 225 255 / 52%)); }
+@keyframes dedication-book-garland-glow { from { opacity: .7; } to { opacity: 1; } }
+.dedication-book__cover-ornament, .dedication-book__title, .dedication-book__cover-subtitle, .dedication-book__cover-flourish { position: relative; z-index: 2; }
 .dedication-book__spine { position: absolute; top: 4px; bottom: 4px; left: 20px; width: 24px; border-right: 1px solid rgb(255 222 149 / 56%); border-left: 1px solid rgb(255 222 149 / 30%); background: linear-gradient(90deg, rgb(21 10 5 / 28%), rgb(244 197 99 / 12%), rgb(21 10 5 / 28%)); }
 .dedication-book__cover-ornament { margin: 0 0 9px; color: #f6d889; font-size: 30px; text-shadow: 0 0 14px rgb(255 218 139 / 55%); }
 .dedication-book__title { color: #ffebba; font-family: var(--font-display); font-size: clamp(27px, 5vw, 39px); font-style: italic; line-height: 1.1; text-shadow: 0 2px 2px rgb(27 12 5 / 55%), 0 0 18px rgb(255 218 139 / 30%); }
 .dedication-book__cover-subtitle { margin-top: 12px; color: #e6c77e; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
-.dedication-book__snowflakes { position: absolute; right: 0; bottom: 56px; left: 0; color: #fff1c8; font-size: 18px; letter-spacing: .48em; text-shadow: 0 0 9px rgb(255 246 214 / 84%), 0 0 18px rgb(143 204 243 / 50%); }
 .dedication-book__cover-flourish { margin-top: 7px; color: #e7c371; font-size: 24px; }
 .dedication-book__spread { position: absolute; inset: 0 0 10px; display: grid; grid-template-columns: 1fr 1fr; overflow: visible; border-radius: 8px 14px 14px 8px; padding: 13px 17px 16px; background: linear-gradient(90deg, #e5cf9f 0%, #f5e8c7 48%, #cfb47d 50%, #f5e8c7 52%, #e5cf9f 100%); box-shadow: inset 0 0 0 3px rgb(147 101 39 / 22%), 7px 6px 0 #a47b3f, 10px 9px 0 #674725; color: #52391f; }
 .dedication-book__spread[hidden] { display: none; }
@@ -140,6 +146,57 @@ body::after {
 .dedication-book__prompt { position: absolute; z-index: 2; top: 0; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 0; color: #f1d48b; font-size: 13px; text-align: center; text-shadow: 0 0 12px rgb(255 227 160 / 72%); transform: translateX(-50%); pointer-events: none; }
 .dedication-book__prompt-arrow { color: #ffe7a4; font-size: 31px; line-height: 1; filter: drop-shadow(0 0 8px rgb(255 221 135 / 68%)); animation: dedication-book-arrow 1.35s ease-in-out infinite; }
 .dedication-book__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.teddy-scene { position: absolute; z-index: 4; top: -480px; right: -28px; display: grid; width: clamp(440px, 58vw, 560px); justify-items: center; border: 0; padding: 0; background: transparent; color: #f9e9d8; cursor: pointer; filter: drop-shadow(0 9px 10px rgb(12 5 9 / 28%)); -webkit-tap-highlight-color: transparent; }
+.teddy-scene::before { position: absolute; z-index: -1; top: 20%; right: 5%; bottom: 13%; left: 5%; border-radius: 50%; background: radial-gradient(ellipse, rgb(255 210 219 / 38%), rgb(255 210 219 / 12%) 48%, transparent 75%); content: ''; opacity: 0; transform: scale(.72); transition: opacity .8s ease, transform 1.2s ease; }
+.teddy-scene__art { display: block; width: 100%; overflow: visible; }
+.teddy-scene__hint { position: relative; display: block; margin-top: -12px; border: 1px solid rgb(255 224 220 / 30%); border-radius: 999px; padding: 5px 11px; background: rgb(51 20 34 / 72%); color: #ffebde; font-size: 11px; letter-spacing: .03em; text-shadow: 0 1px 5px rgb(0 0 0 / 35%); transition: opacity .35s ease, transform .35s ease; }
+.teddy-scene:focus-visible { outline: 2px solid #ffe4a3; outline-offset: 4px; border-radius: 12px; }
+.teddy-scene__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.teddy__outline { stroke: #51434a; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+.teddy__fur { fill: url('#teddy-gray-fur'); }
+.teddy__ear-inner { fill: #d39ba5; stroke: #71616a; stroke-width: 2; }
+.teddy__belly { fill: #d8d6dd; stroke: #97949f; stroke-width: 2; }
+.teddy__paw-pad { fill: url('#teddy-paw-pad'); stroke: #a49aa2; stroke-width: 1.5; }
+.teddy__paw-toe { fill: #fff1d7; }
+.teddy__muzzle { fill: #fff7f1; }
+.teddy__eye, .teddy__nose { fill: #49363a; }
+.teddy__brow, .teddy__mouth, .teddy__happy-eye, .teddy__happy-mouth { fill: none; stroke: #49363a; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.2; }
+.teddy__tear { fill: #9edcf1; stroke: #fff; stroke-width: 1; }
+.teddy__cheek-puff { fill: #f5c2c5; stroke: #ffe9e2; stroke-width: 1.5; opacity: .68; filter: drop-shadow(0 2px 2px rgb(75 42 46 / 18%)); }
+.teddy__blush { fill: #f28c9a; stroke: #f6a0ad; stroke-width: 1.5; opacity: .9; filter: drop-shadow(0 0 3px rgb(242 140 154 / 58%)); }
+.teddy__happy-face { display: none; }
+.teddy__happy-mouth { fill: #594047; stroke-width: 2.5; }
+.teddy__tongue { fill: #ef8699; }
+.teddy__girl-fur { fill: url('#teddy-cream-fur'); }
+.teddy__girl-ear-inner { fill: #ecaab0; stroke: #71616a; stroke-width: 2; }
+.teddy__girl-belly { fill: #fff3e7; stroke: #d9bfb1; stroke-width: 2; }
+.teddy__hug-arm { stroke-width: 4.5; }
+.teddy__bow { fill: #df6688; stroke: #994a69; stroke-width: 2; stroke-linejoin: round; }
+.teddy__bow-knot { fill: #ffd2cb; stroke: #994a69; stroke-width: 1.5; }
+.teddy__girl-tongue { display: none; }
+.teddy-scene__shadow { fill: rgb(16 8 16 / 32%); transition: fill .8s ease; }
+.teddy__boy { transform-box: fill-box; transform-origin: center bottom; animation: teddy-boy-idle 3.8s ease-in-out infinite; }
+.teddy__boy-body { transform-box: fill-box; transform-origin: center; }
+.teddy__girl { opacity: 0; transform: translate(-150px, 32px) scale(.7) rotate(-14deg); transform-box: view-box; transform-origin: center; transition: opacity .5s ease, transform 1.35s cubic-bezier(.18, .8, .25, 1); }
+.teddy__girl-body { transform-box: fill-box; transform-origin: center; }
+.teddy__hearts { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.55); transition: opacity .7s ease .9s, transform .8s cubic-bezier(.18, .9, .25, 1.3) .9s; }
+.teddy__heart { fill: #ff91ae; stroke: #9d425e; stroke-width: 2.4; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.teddy__heart--one { animation: teddy-heart-beat 1.5s ease-in-out infinite alternate; }
+.teddy__heart--two { animation: teddy-heart-beat 1.8s ease-in-out -.4s infinite alternate; }
+.teddy__heart--three { animation: teddy-heart-beat 1.6s ease-in-out -.8s infinite alternate; }
+.teddy__sparkles { fill: none; stroke: #ffe2a6; stroke-linecap: round; stroke-width: 3; opacity: 0; transition: opacity .6s ease 1.1s; }
+.teddy-scene--hugged::before { opacity: 1; transform: scale(1); }
+.teddy-scene--hugged .teddy__boy { animation: teddy-boy-happy 1.1s ease-in-out 2; }
+.teddy-scene--hugged .teddy__girl { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
+.teddy-scene--hugged .teddy__sad-face { display: none; }
+.teddy-scene--hugged .teddy__happy-face { display: block; }
+.teddy-scene--hugged .teddy__hearts { opacity: 1; transform: scale(1); }
+.teddy-scene--hugged .teddy__sparkles { opacity: 1; }
+.teddy-scene--hugged .teddy-scene__shadow { fill: rgb(236 149 177 / 46%); }
+.teddy-scene--hugged .teddy-scene__hint { opacity: 0; transform: translateY(7px); }
+@keyframes teddy-boy-idle { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+@keyframes teddy-boy-happy { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-9px) rotate(3deg); } 75% { transform: translateY(-2px) rotate(-2deg); } }
+@keyframes teddy-heart-beat { from { transform: scale(.88) rotate(-7deg); } to { transform: scale(1.12) rotate(7deg); } }
 .winter-landscape { position: fixed; z-index: 0; right: 0; bottom: 0; left: 0; height: clamp(210px, 32vh, 340px); opacity: .78; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%); }
 .winter-landscape img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
 body[data-page='home'] .winter-landscape { display: none; }
@@ -535,6 +592,8 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .dedication-book__scene { height: 480px; }
   .dedication-book__button { width: min(300px, calc(100% - 4px)); height: 380px; }
   .dedication-book--open .dedication-book__button { width: min(650px, calc(100% - 4px)); height: 300px; }
+  .teddy-scene { top: -390px; right: -14px; width: clamp(332px, 92vw, 436px); }
+  .teddy-scene__hint { margin-top: -15px; padding: 4px 8px; font-size: 10px; }
   .dedication-book__cover-subtitle { font-size: 12px; }
   .fireworks__burst--gold { top: 25%; left: 10%; }
   .fireworks__burst--rose { top: 28%; right: 9%; }

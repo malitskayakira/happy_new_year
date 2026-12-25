@@ -259,6 +259,20 @@ bookButton?.addEventListener('click', () => {
   }
 });
 
+const teddyScene = document.querySelector<HTMLButtonElement>('[data-teddy-scene]');
+const teddyHint = document.querySelector<HTMLElement>('[data-teddy-hint]');
+const teddyStatus = document.querySelector<HTMLElement>('[data-teddy-status]');
+
+teddyScene?.addEventListener('click', () => {
+  if (teddyScene.getAttribute('aria-pressed') === 'true') return;
+
+  teddyScene.classList.add('teddy-scene--hugged');
+  teddyScene.setAttribute('aria-pressed', 'true');
+  teddyScene.setAttribute('aria-label', 'The gray teddy bear is happily cuddling with his friend');
+  if (teddyHint) teddyHint.textContent = 'A hug makes everything brighter';
+  if (teddyStatus) teddyStatus.textContent = 'His little friend ran over and hugged him. Now they are both glowing with happiness.';
+});
+
 const gift = document.querySelector<HTMLElement>('[data-gift]');
 const giftButton = document.querySelector<HTMLButtonElement>('[data-gift-button]');
 const giftHint = document.querySelector<HTMLElement>('[data-gift-hint]');

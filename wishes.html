@@ -92,6 +92,44 @@
             <button class="dedication-book__button" type="button" data-book-button aria-expanded="false" aria-controls="dedication-book-spread" aria-label="Open the book dedicated to you">
               <span class="dedication-book__cover" aria-hidden="true">
                 <span class="dedication-book__spine"></span>
+                <svg class="dedication-book__cover-garland" viewBox="0 0 346 430" aria-hidden="true">
+                  <defs>
+                    <g id="dedication-book-snowflake-shape" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M0 0V-43m0 11-9-9m9 9 9-9m-9 18-7-7m7 7 7-7" />
+                      <path d="M0 0V-43m0 11-9-9m9 9 9-9m-9 18-7-7m7 7 7-7" transform="rotate(60)" />
+                      <path d="M0 0V-43m0 11-9-9m9 9 9-9m-9 18-7-7m7 7 7-7" transform="rotate(120)" />
+                      <path d="M0 0V-43m0 11-9-9m9 9 9-9m-9 18-7-7m7 7 7-7" transform="rotate(180)" />
+                      <path d="M0 0V-43m0 11-9-9m9 9 9-9m-9 18-7-7m7 7 7-7" transform="rotate(240)" />
+                      <path d="M0 0V-43m0 11-9-9m9 9 9-9m-9 18-7-7m7 7 7-7" transform="rotate(300)" />
+                      <circle r="3" fill="currentColor" stroke="none" />
+                    </g>
+                  </defs>
+                  <path class="dedication-book__garland-wire" d="M45 103Q173 155 301 103" />
+                  <path class="dedication-book__garland-drop" d="M75 114v7m49 11v7m49 3v7m49-7v7m49-18v7" />
+                  <g class="dedication-book__garland-lights">
+                    <circle cx="59" cy="109" r="3" />
+                    <circle cx="100" cy="125" r="3" />
+                    <circle cx="149" cy="140" r="3" />
+                    <circle cx="197" cy="140" r="3" />
+                    <circle cx="246" cy="125" r="3" />
+                    <circle cx="287" cy="109" r="3" />
+                  </g>
+                  <g transform="translate(75 128) scale(.19)">
+                    <use href="#dedication-book-snowflake-shape" />
+                  </g>
+                  <g transform="translate(124 139) scale(.19)">
+                    <use href="#dedication-book-snowflake-shape" />
+                  </g>
+                  <g transform="translate(173 143) scale(.19)">
+                    <use href="#dedication-book-snowflake-shape" />
+                  </g>
+                  <g transform="translate(222 139) scale(.19)">
+                    <use href="#dedication-book-snowflake-shape" />
+                  </g>
+                  <g transform="translate(271 128) scale(.19)">
+                    <use href="#dedication-book-snowflake-shape" />
+                  </g>
+                </svg>
                 <svg class="dedication-book__bows" viewBox="0 0 320 150" aria-hidden="true">
                   <defs>
                     <linearGradient id="dedication-bow-satin" x1="0" y1="0" x2="1" y2="1">
@@ -128,7 +166,6 @@
                 <span class="dedication-book__cover-ornament">✧</span>
                 <span class="dedication-book__title">Dedicated<br />to you</span>
                 <span class="dedication-book__cover-subtitle">with warmth and tenderness</span>
-                <span class="dedication-book__snowflakes" aria-hidden="true">❄ ✧ ❄</span>
                 <span class="dedication-book__cover-flourish" aria-hidden="true">❧</span>
               </span>
               <span class="dedication-book__spread" id="dedication-book-spread" data-book-spread hidden>
@@ -189,6 +226,106 @@
               </span>
             </button>
             <p class="dedication-book__status" data-book-status aria-live="polite" aria-atomic="true"></p>
+            <button class="teddy-scene" type="button" data-teddy-scene aria-pressed="false" aria-label="Pet the sad gray teddy bear so his friend can hug him">
+              <svg class="teddy-scene__art" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="teddy-gray-fur" x1=".2" y1="0" x2=".8" y2="1">
+                    <stop offset="0" stop-color="#e4e3e8" />
+                    <stop offset=".58" stop-color="#b9b8c2" />
+                    <stop offset="1" stop-color="#858590" />
+                  </linearGradient>
+                  <linearGradient id="teddy-cream-fur" x1=".2" y1="0" x2=".8" y2="1">
+                    <stop offset="0" stop-color="#fff8ed" />
+                    <stop offset=".62" stop-color="#f3dfd1" />
+                    <stop offset="1" stop-color="#d7b6a8" />
+                  </linearGradient>
+                  <linearGradient id="teddy-paw-pad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffe4b9" />
+                    <stop offset="1" stop-color="#efb6a9" />
+                  </linearGradient>
+                </defs>
+                <ellipse class="teddy-scene__shadow" cx="222" cy="267" rx="103" ry="13" />
+                <g class="teddy__girl">
+                  <g class="teddy__girl-body">
+                    <ellipse class="teddy__girl-fur teddy__outline" cx="132" cy="214" rx="43" ry="44" />
+                    <ellipse class="teddy__girl-fur teddy__outline" cx="104" cy="249" rx="26" ry="18" transform="rotate(-12 104 249)" />
+                    <ellipse class="teddy__girl-fur teddy__outline" cx="158" cy="249" rx="26" ry="18" transform="rotate(10 158 249)" />
+                    <path class="teddy__girl-belly" d="M112 210c8-17 33-19 42 0 8 17-2 31-20 32-19 1-31-15-22-32Z" />
+                    <path class="teddy__girl-fur teddy__outline" transform="translate(-12 6)" d="M108 184c-17-2-26 8-24 19 2 10 13 14 27 9" />
+                  </g>
+                  <g class="teddy__girl-head" transform="translate(-14 24)">
+                    <circle class="teddy__girl-fur teddy__outline" cx="96" cy="58" r="24" />
+                    <circle class="teddy__girl-fur teddy__outline" cx="196" cy="58" r="24" />
+                    <path class="teddy__girl-fur teddy__outline" d="M94 103c0-36 25-59 52-59s53 23 53 59c0 35-24 59-53 59s-52-24-52-59Z" />
+                    <circle class="teddy__girl-ear-inner" cx="96" cy="58" r="11" />
+                    <circle class="teddy__girl-ear-inner" cx="196" cy="58" r="11" />
+                    <ellipse class="teddy__cheek-puff" cx="111" cy="131" rx="17" ry="11" />
+                    <ellipse class="teddy__cheek-puff" cx="180" cy="131" rx="17" ry="11" />
+                    <ellipse class="teddy__muzzle" cx="146" cy="127" rx="20" ry="14" />
+                    <path class="teddy__happy-eye" d="M119 111q6 8 12 0m22 0q6 8 12 0" />
+                    <path class="teddy__nose" d="M142 123q4-4 8 0l-4 5Z" />
+                    <path class="teddy__happy-mouth" d="M137 132q9 12 18 0" />
+                    <path class="teddy__tongue teddy__girl-tongue" d="M146 141q3-4 6 0v4q-3 4-6 0Z" />
+                    <ellipse class="teddy__blush" cx="111" cy="131" rx="13" ry="8" />
+                    <ellipse class="teddy__blush" cx="180" cy="131" rx="13" ry="8" />
+                    <path class="teddy__bow" d="M183 48c-12-13-24-10-20 1 2 6 10 8 18 5-4 9 2 15 9 10 9-7 4-15-7-16Z" />
+                    <circle class="teddy__bow-knot" cx="181" cy="53" r="4" />
+                  </g>
+                </g>
+                <g class="teddy__boy">
+                  <g class="teddy__boy-body">
+                    <ellipse class="teddy__fur teddy__outline" cx="219" cy="222" rx="58" ry="45" />
+                    <ellipse class="teddy__fur teddy__outline" cx="180" cy="255" rx="34" ry="23" transform="rotate(-8 180 255)" />
+                    <ellipse class="teddy__fur teddy__outline" cx="259" cy="255" rx="34" ry="23" transform="rotate(8 259 255)" />
+                    <path class="teddy__belly" d="M190 204c8-20 50-25 65 0 13 22-4 44-31 45-31 2-48-20-34-45Z" />
+                    <path class="teddy__fur teddy__outline" d="M180 190c-19-9-33 1-35 15-2 12 10 21 24 18l18-7m76-25c21-9 36 2 37 16 1 12-10 20-25 17l-18-8" />
+                    <ellipse class="teddy__paw-pad" cx="181" cy="258" rx="18" ry="10" />
+                    <ellipse class="teddy__paw-pad" cx="258" cy="258" rx="18" ry="10" />
+                    <circle class="teddy__paw-toe" cx="173" cy="253" r="3" />
+                    <circle class="teddy__paw-toe" cx="181" cy="250" r="3" />
+                    <circle class="teddy__paw-toe" cx="189" cy="253" r="3" />
+                    <circle class="teddy__paw-toe" cx="250" cy="253" r="3" />
+                    <circle class="teddy__paw-toe" cx="258" cy="250" r="3" />
+                    <circle class="teddy__paw-toe" cx="266" cy="253" r="3" />
+                  </g>
+                  <g class="teddy__boy-head" transform="translate(-31 30)">
+                    <circle class="teddy__fur teddy__outline" cx="193" cy="52" r="27" />
+                    <circle class="teddy__fur teddy__outline" cx="307" cy="52" r="27" />
+                    <path class="teddy__fur teddy__outline" d="M186 92c0-43 29-69 64-69s64 26 64 69c0 42-29 69-64 69s-64-27-64-69Z" />
+                    <circle class="teddy__ear-inner" cx="193" cy="52" r="12" />
+                    <circle class="teddy__ear-inner" cx="307" cy="52" r="12" />
+                    <ellipse class="teddy__cheek-puff" cx="216" cy="119" rx="17" ry="11" />
+                    <ellipse class="teddy__cheek-puff" cx="283" cy="119" rx="17" ry="11" />
+                    <ellipse class="teddy__muzzle" cx="250" cy="117" rx="24" ry="17" />
+                    <g class="teddy__sad-face">
+                      <path class="teddy__brow" d="m222 91 10 4m45-4-10 4" />
+                      <ellipse class="teddy__eye" cx="231" cy="103" rx="3.4" ry="5" />
+                      <ellipse class="teddy__eye" cx="268" cy="103" rx="3.4" ry="5" />
+                      <path class="teddy__nose" d="M245 113q5-5 10 0l-5 5Z" />
+                      <path class="teddy__mouth" d="M250 118q-7 11-14 3m14-3q7 11 14 3" />
+                      <path class="teddy__tear" d="M218 108q-7 9 0 12 7-3 0-12Z" />
+                    </g>
+                    <g class="teddy__happy-face">
+                      <path class="teddy__happy-eye" d="M222 105q7 8 14 0m21 0q7 8 14 0" />
+                      <path class="teddy__happy-mouth" d="M238 119q12 18 24 0" />
+                      <path class="teddy__tongue" d="M247 132q3-5 6 0v5q-3 4-6 0Z" />
+                    </g>
+                    <ellipse class="teddy__blush" cx="216" cy="119" rx="12" ry="7" />
+                    <ellipse class="teddy__blush" cx="283" cy="119" rx="12" ry="7" />
+                  </g>
+                </g>
+                <g class="teddy__hearts">
+                  <path class="teddy__heart teddy__heart--one" d="M106 54c-15-18-37 1-4 27 33-26 11-45 4-27Z" />
+                  <path class="teddy__heart teddy__heart--two" d="M314 78c-11-14-29 1-3 21 26-20 9-35 3-21Z" />
+                  <path class="teddy__heart teddy__heart--three" d="M326 128c-10-12-25 1-3 18 22-17 8-30 3-18Z" />
+                </g>
+                <g class="teddy__sparkles">
+                  <path d="M321 185v16m-8-8h16m-72-150v13m-7-7h14m-83 62v11m-6-5h12" />
+                </g>
+              </svg>
+              <span class="teddy-scene__hint" data-teddy-hint>Tap to cheer him up</span>
+            </button>
+            <span class="teddy-scene__status" data-teddy-status aria-live="polite" aria-atomic="true"></span>
           </div>
         </section>
 
