@@ -31,8 +31,9 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
       const hearts = document.createElement('div');
       hearts.className = 'page-transition__hearts';
 
-      const columns = 6;
-      const rows = 12;
+      const isMobileViewport = window.matchMedia('(max-width: 760px)').matches;
+      const columns = isMobileViewport ? 4 : 6;
+      const rows = isMobileViewport ? 6 : 12;
 
       for (let index = 0; index < columns * rows; index += 1) {
         const heart = document.createElement('span');

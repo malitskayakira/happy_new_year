@@ -538,7 +538,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 }
 
 @media (max-width: 760px) {
-  .page-transition__heart { font-size: min(max(64px, 18vw, 18vh), 20vw, 22vh); }
+  .page-transition__heart { font-size: min(max(192px, 54vw, 54vh), 60vw, 66vh); }
   .site-shell { width: min(100% - 44px, 600px); }
   .site-header { min-height: 82px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 11px; }
   .wordmark { font-size: 12px; }
