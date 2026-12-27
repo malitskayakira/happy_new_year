@@ -30,9 +30,19 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
             <stop offset=".5" stop-color="#d6bb8c" stop-opacity=".38" />
             <stop offset="1" stop-color="#fff" stop-opacity=".76" />
           </linearGradient>
+          <radialGradient id="champagne-impact-glow">
+            <stop stop-color="#fffdf0" stop-opacity=".98" />
+            <stop offset=".24" stop-color="#ffe083" stop-opacity=".78" />
+            <stop offset=".62" stop-color="#f3a448" stop-opacity=".28" />
+            <stop offset="1" stop-color="#ef6874" stop-opacity="0" />
+          </radialGradient>
           <clipPath id="champagne-left-clip"><path d="M82 124Q215 151 350 124C344 250 320 366 278 421Q252 456 216 460Q180 456 154 421C112 366 88 250 82 124Z" /></clipPath>
           <clipPath id="champagne-right-clip"><path d="M718 124Q585 151 450 124C456 250 480 366 522 421Q548 456 584 460Q620 456 646 421C688 366 712 250 718 124Z" /></clipPath>
         </defs>
+        <g class="champagne-scene__impact" aria-hidden="true">
+          <circle class="champagne-scene__impact-glow" cx="400" cy="127" r="112" />
+          <circle class="champagne-scene__impact-ring" cx="400" cy="127" r="30" />
+        </g>
         <g class="champagne-scene__background-sparkles" aria-hidden="true">
           <path class="champagne-scene__star champagne-scene__star--gold" d="M91 81Q97 97 113 103Q97 109 91 125Q85 109 69 103Q85 97 91 81Z" />
           <path class="champagne-scene__star champagne-scene__star--red" d="M694 70Q699 83 712 88Q699 93 694 106Q689 93 676 88Q689 83 694 70Z" />
@@ -108,7 +118,9 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
         </g>
         <g class="champagne-scene__sparkles">
           <path d="M400 102V127M388 114H412M392 106L408 122M408 106L392 122" />
+          <path d="M354 111V129M345 120H363M446 111V129M437 120H455M377 159V173M370 166H384M423 159V173M416 166H430" />
           <circle cx="384" cy="144" r="3" /><circle cx="416" cy="144" r="3" />
+          <circle cx="354" cy="143" r="3.5" /><circle cx="446" cy="143" r="3.5" />
         </g>
       </svg>`;
     pageTransition.append(scene);
@@ -117,10 +129,10 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
   const playChampagneChime = () => {
     try {
       const context = new window.AudioContext();
-      const startAt = context.currentTime + 1.05;
+      const startAt = context.currentTime + 1.03;
       void context.resume().catch(() => undefined);
 
-      [[1720, 0.075, 0.36], [2470, 0.045, 0.27], [3180, 0.022, 0.19]].forEach(([frequency, volume, decay]) => {
+      [[1320, 0.12, 0.46], [1980, 0.075, 0.36], [2675, 0.05, 0.29], [3450, 0.032, 0.22], [4200, 0.02, 0.12]].forEach(([frequency, volume, decay]) => {
         const oscillator = context.createOscillator();
         const gain = context.createGain();
         oscillator.type = 'sine';
@@ -131,10 +143,10 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
         oscillator.connect(gain);
         gain.connect(context.destination);
         oscillator.start(startAt);
-        oscillator.stop(startAt + 0.85);
+        oscillator.stop(startAt + decay + 0.04);
       });
 
-      window.setTimeout(() => void context.close(), 1500);
+      window.setTimeout(() => void context.close(), 1650);
     } catch {
       // The visual toast animation still works when browser audio is unavailable.
     }
