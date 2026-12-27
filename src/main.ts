@@ -13,7 +13,7 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
     const scene = document.createElement('div');
     scene.className = 'page-transition__scene';
     scene.innerHTML = `
-      <svg class="champagne-scene" viewBox="0 0 800 700" role="img" aria-label="Два бокала шампанского чокаются">
+      <svg class="champagne-scene" viewBox="0 0 800 700" role="img" aria-label="Два бокала шампанского чокаются на фоне мерцающих звёзд">
         <defs>
           <linearGradient id="champagne-glass" x1="0" x2="1" y1="0" y2="1">
             <stop offset="0" stop-color="#fff" stop-opacity=".58" />
@@ -33,7 +33,25 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
           <clipPath id="champagne-left-clip"><path d="M82 124Q215 151 350 124C344 250 320 366 278 421Q252 456 216 460Q180 456 154 421C112 366 88 250 82 124Z" /></clipPath>
           <clipPath id="champagne-right-clip"><path d="M718 124Q585 151 450 124C456 250 480 366 522 421Q548 456 584 460Q620 456 646 421C688 366 712 250 718 124Z" /></clipPath>
         </defs>
-        <text class="champagne-scene__ding" x="400" y="72" text-anchor="middle">ДЗЫНЬ!</text>
+        <g class="champagne-scene__background-sparkles" aria-hidden="true">
+          <path class="champagne-scene__star champagne-scene__star--gold" d="M91 81Q97 97 113 103Q97 109 91 125Q85 109 69 103Q85 97 91 81Z" />
+          <path class="champagne-scene__star champagne-scene__star--red" d="M694 70Q699 83 712 88Q699 93 694 106Q689 93 676 88Q689 83 694 70Z" />
+          <path class="champagne-scene__star champagne-scene__star--gold" d="M382 195Q387 208 400 213Q387 218 382 231Q377 218 364 213Q377 208 382 195Z" />
+          <path class="champagne-scene__star champagne-scene__star--red" d="M125 292Q129 302 139 306Q129 310 125 320Q121 310 111 306Q121 302 125 292Z" />
+          <path class="champagne-scene__star champagne-scene__star--gold" d="M675 270Q680 283 693 288Q680 293 675 306Q670 293 657 288Q670 283 675 270Z" />
+          <path class="champagne-scene__star champagne-scene__star--red" d="M398 349Q402 359 412 363Q402 367 398 377Q394 367 384 363Q394 359 398 349Z" />
+          <path class="champagne-scene__star champagne-scene__star--gold" d="M82 449Q87 462 100 467Q87 472 82 485Q77 472 64 467Q77 462 82 449Z" />
+          <path class="champagne-scene__star champagne-scene__star--red" d="M718 432Q722 442 732 446Q722 450 718 460Q714 450 704 446Q714 442 718 432Z" />
+          <path class="champagne-scene__star champagne-scene__star--gold" d="M389 536Q393 546 403 550Q393 554 389 564Q385 554 375 550Q385 546 389 536Z" />
+          <circle class="champagne-scene__star champagne-scene__star--gold" cx="161" cy="179" r="3" />
+          <circle class="champagne-scene__star champagne-scene__star--red" cx="626" cy="177" r="3.5" />
+          <circle class="champagne-scene__star champagne-scene__star--gold" cx="47" cy="365" r="3.5" />
+          <circle class="champagne-scene__star champagne-scene__star--red" cx="754" cy="352" r="3" />
+          <circle class="champagne-scene__star champagne-scene__star--gold" cx="299" cy="82" r="2.5" />
+          <circle class="champagne-scene__star champagne-scene__star--red" cx="508" cy="91" r="2.5" />
+          <circle class="champagne-scene__star champagne-scene__star--gold" cx="167" cy="563" r="3" />
+          <circle class="champagne-scene__star champagne-scene__star--red" cx="641" cy="556" r="3" />
+        </g>
         <g class="champagne-scene__glass champagne-scene__glass--left">
           <path class="champagne-scene__bowl" d="M82 124Q215 151 350 124C344 250 320 366 278 421Q252 456 216 460Q180 456 154 421C112 366 88 250 82 124Z" />
           <path class="champagne-scene__liquid" clip-path="url(#champagne-left-clip)" d="M78 246Q220 272 355 239L342 470H90Z" />
@@ -102,22 +120,21 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
       const startAt = context.currentTime + 1.05;
       void context.resume().catch(() => undefined);
 
-      [[1318.51, 0.16], [1975.53, 0.08], [2637.02, 0.045]].forEach(([frequency, volume]) => {
+      [[1720, 0.075, 0.36], [2470, 0.045, 0.27], [3180, 0.022, 0.19]].forEach(([frequency, volume, decay]) => {
         const oscillator = context.createOscillator();
         const gain = context.createGain();
         oscillator.type = 'sine';
         oscillator.frequency.setValueAtTime(frequency, startAt);
-        oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, startAt + 0.72);
         gain.gain.setValueAtTime(0.0001, startAt);
-        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.82);
+        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + decay);
         oscillator.connect(gain);
         gain.connect(context.destination);
         oscillator.start(startAt);
         oscillator.stop(startAt + 0.85);
       });
 
-      window.setTimeout(() => void context.close(), 2500);
+      window.setTimeout(() => void context.close(), 1500);
     } catch {
       // The visual toast animation still works when browser audio is unavailable.
     }

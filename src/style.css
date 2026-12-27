@@ -164,25 +164,32 @@ body[data-page='home'] .winter-landscape { display: none; }
 .page-transition__scene { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .champagne-scene { display: block; width: min(88vw, 760px); max-height: 88vh; overflow: visible; }
 .champagne-scene__bowl { fill: url(#champagne-glass); stroke: #8c6742; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
-.champagne-scene__liquid { fill: url(#champagne-liquid); }
-.champagne-scene__liquid-glint { fill: none; stroke: rgb(255 247 214 / 82%); stroke-linecap: round; stroke-width: 5; }
+.champagne-scene__liquid { fill: url(#champagne-liquid); filter: drop-shadow(0 2px 3px rgb(135 79 15 / 24%)); transform-box: fill-box; transform-origin: center; }
+.champagne-scene__liquid-glint { fill: none; stroke: rgb(255 250 222 / 94%); stroke-linecap: round; stroke-width: 5; filter: drop-shadow(0 0 4px rgb(255 239 174 / 82%)); transform-box: fill-box; transform-origin: center; }
 .champagne-scene__outline, .champagne-scene__rim { fill: none; stroke: #805d3c; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
 .champagne-scene__rim { stroke: #a17b51; stroke-width: 6; }
-.champagne-scene__shine { fill: none; stroke: rgb(255 255 255 / 82%); stroke-linecap: round; stroke-width: 5; }
+.champagne-scene__shine { fill: none; stroke: rgb(255 255 255 / 82%); stroke-linecap: round; stroke-width: 5; filter: drop-shadow(0 0 3px rgb(255 255 255 / 54%)); }
 .champagne-scene__stem, .champagne-scene__base { fill: url(#champagne-stem); stroke: #a17b51; stroke-linejoin: round; stroke-width: 2; }
 .champagne-scene__leaf { fill: #627b45; stroke: #415b37; stroke-linejoin: round; stroke-width: 3; }
 .champagne-scene__bow { fill: none; stroke: #a5773b; stroke-linecap: round; stroke-linejoin: round; stroke-width: 8; }
 .champagne-scene__berry { fill: #c32b3c; stroke: #8b1c2a; stroke-width: 3; }
 .champagne-scene__bubbles { fill: rgb(255 255 255 / 90%); stroke: rgb(255 247 214 / 92%); stroke-width: 1.5; }
 .champagne-scene__bubble { --bubble-delay: 0s; opacity: .8; animation: champagne-bubble 2.4s ease-in-out var(--bubble-delay) infinite; transform-box: fill-box; transform-origin: center; }
-.champagne-scene__ding { fill: #b17a24; stroke: #fff8e9; stroke-width: 2px; paint-order: stroke; font-family: 'Playfair Display', Georgia, serif; font-size: 38px; font-style: italic; font-weight: 600; opacity: 0; filter: drop-shadow(0 3px 4px rgb(148 97 25 / 25%)); }
+.champagne-scene__background-sparkles { opacity: .86; }
+.champagne-scene__star { --star-delay: 0s; opacity: .45; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 5px currentColor); animation: champagne-background-twinkle 1.8s ease-in-out var(--star-delay) infinite alternate; }
+.champagne-scene__star--gold { fill: #ffd36a; color: #ffd36a; }
+.champagne-scene__star--red { fill: #ef6874; color: #ef6874; }
+.champagne-scene__star:nth-child(3n) { --star-delay: -.6s; }
+.champagne-scene__star:nth-child(3n + 1) { --star-delay: -1.2s; }
+.champagne-scene__glass { filter: drop-shadow(0 12px 12px rgb(77 42 17 / 19%)); }
 .champagne-scene__splash { fill: #e5ae43; stroke: #fff2c3; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .champagne-scene__sparkles { fill: #f0bf56; stroke: #d29a31; stroke-linecap: round; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .page-transition--champagne-leaving .page-transition__scene { animation: champagne-scene-fade 4.1s linear both; }
 .page-transition--champagne-leaving .champagne-scene__glass { transform-box: fill-box; transform-origin: center; }
 .page-transition--champagne-leaving .champagne-scene__glass--left { animation: champagne-toast-left 1.42s cubic-bezier(.2, .8, .2, 1) .12s both; }
 .page-transition--champagne-leaving .champagne-scene__glass--right { animation: champagne-toast-right 1.42s cubic-bezier(.2, .8, .2, 1) .12s both; }
-.page-transition--champagne-leaving .champagne-scene__ding { animation: champagne-ding .7s cubic-bezier(.18, .8, .25, 1.35) 1.04s both; }
+.page-transition--champagne-leaving .champagne-scene__liquid { animation: champagne-liquid-slosh 1.1s ease-in-out 1.04s infinite; }
+.page-transition--champagne-leaving .champagne-scene__liquid-glint { animation: champagne-liquid-glint 1.1s ease-in-out 1.04s infinite; }
 .page-transition--champagne-leaving .champagne-scene__splash { animation: champagne-splash .9s cubic-bezier(.2, .75, .2, 1) 1.08s both; }
 .page-transition--champagne-leaving .champagne-scene__sparkles { animation: champagne-sparkle .7s ease-out 1.08s both; }
 .page-transition--champagne-entering .page-transition__panel--left { animation: page-transition-open-left .9s cubic-bezier(.2, .75, .2, 1) forwards; }
@@ -192,7 +199,9 @@ body[data-page='home'] .winter-landscape { display: none; }
 @keyframes champagne-toast-left { 0% { opacity: 0; transform: translate(-24px, 12px) rotate(-5deg); } 16% { opacity: 1; } 64% { transform: translate(60px, -1px) rotate(3deg); } 76% { transform: translate(54px, 2px) rotate(-1deg); } 100% { opacity: 1; transform: translate(56px, 0) rotate(0); } }
 @keyframes champagne-toast-right { 0% { opacity: 0; transform: translate(24px, 12px) rotate(5deg); } 16% { opacity: 1; } 64% { transform: translate(-60px, -1px) rotate(-3deg); } 76% { transform: translate(-54px, 2px) rotate(1deg); } 100% { opacity: 1; transform: translate(-56px, 0) rotate(0); } }
 @keyframes champagne-bubble { 0%, 100% { opacity: .22; transform: translateY(8px) scale(.8); } 45% { opacity: 1; transform: translateY(-13px) scale(1.08); } }
-@keyframes champagne-ding { 0% { opacity: 0; transform: translateY(12px) scale(.5) rotate(-8deg); } 65% { opacity: 1; transform: translateY(-3px) scale(1.12) rotate(2deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+@keyframes champagne-liquid-slosh { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-2px) rotate(-1deg); } 68% { transform: translateY(1px) rotate(1deg); } }
+@keyframes champagne-liquid-glint { 0%, 100% { opacity: .7; transform: translateY(0) rotate(0); } 35% { opacity: 1; transform: translateY(-2px) rotate(-1deg); } 70% { opacity: .82; transform: translateY(1px) rotate(1deg); } }
+@keyframes champagne-background-twinkle { from { opacity: .28; transform: scale(.72) rotate(-8deg); } to { opacity: 1; transform: scale(1.12) rotate(8deg); } }
 @keyframes champagne-splash { 0% { opacity: 0; transform: translateY(8px) scale(.3); } 25% { opacity: 1; transform: translateY(-7px) scale(1); } 100% { opacity: 0; transform: translateY(-27px) scale(.84); } }
 @keyframes champagne-sparkle { 0%, 100% { opacity: 0; transform: scale(.35) rotate(-15deg); } 28%, 72% { opacity: 1; transform: scale(1) rotate(0); } }
 @keyframes page-transition-open-left { to { transform: translateX(-105%); } }
