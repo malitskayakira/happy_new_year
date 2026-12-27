@@ -203,7 +203,7 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
     }
 
     pageTransition.classList.add('page-snow-transition--leaving');
-    window.setTimeout(() => window.location.assign(destination.href), 850);
+    window.setTimeout(() => window.location.assign(destination.href), 1050);
   });
 }
 
