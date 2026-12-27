@@ -6,18 +6,58 @@ const currentPageName = typeof window === 'undefined' ? '' : window.location.pat
 
 if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(currentPageName)) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heartPanels = Array.from(pageTransition.querySelectorAll<HTMLElement>('[data-transition-panel]'));
   let isTransitioning = false;
-  let isEntering = false;
+  let transitionType = '';
 
   try {
-    isEntering = window.sessionStorage.getItem('snow-slide-transition') === 'entering';
+    transitionType = window.sessionStorage.getItem('snow-slide-transition') ?? '';
     window.sessionStorage.removeItem('snow-slide-transition');
   } catch {
-    isEntering = false;
+    transitionType = '';
   }
 
-  if (isEntering && !reducedMotion) {
-    pageTransition.classList.add('page-snow-transition--entering');
+  const populateTransitionHearts = () => {
+    heartPanels.forEach((panel, panelIndex) => {
+      const hearts = document.createElement('div');
+      hearts.className = 'page-transition__hearts';
+
+      const columns = 6;
+      const rows = 12;
+
+      for (let index = 0; index < columns * rows; index += 1) {
+        const heart = document.createElement('span');
+        const row = Math.floor(index / columns);
+        const column = index % columns;
+        const rotation = (row * 7 + column * 11 + panelIndex * 13) % 17 - 8;
+        const horizontalJitter = ((row * 7 + column * 11 + panelIndex * 5) % 9 - 4) * 0.1;
+        const verticalJitter = ((row * 5 + column * 3 + panelIndex * 2) % 7 - 3) * 0.05;
+        const sizeScale = 0.9 + ((row * 3 + column * 2 + panelIndex) % 5) * 0.0875;
+        const rowOffset = row % 2 === 0 ? 0 : 0.5;
+        const targetY = ((rows - row - 0.5) / rows) * 100;
+
+        heart.className = 'page-transition__heart';
+        heart.textContent = '♥';
+        heart.style.setProperty('--heart-x', `${((column + 0.5 + rowOffset) / columns) * 100 + horizontalJitter}%`);
+        heart.style.setProperty('--heart-y', `calc(${targetY}% + ${verticalJitter}vh)`);
+        heart.style.setProperty('--heart-size', String(sizeScale));
+        heart.style.setProperty('--heart-delay', `${row * 0.55 + column * 0.04 + ((row + column) % 3) * 0.035}s`);
+        heart.style.setProperty('--heart-rotation', `${rotation}deg`);
+        hearts.append(heart);
+      }
+
+      panel.append(hearts);
+    });
+  };
+
+  if (transitionType && !reducedMotion) {
+    if (transitionType === 'hearts' && currentPageName === 'wishes.html' && heartPanels.length === 2) {
+      populateTransitionHearts();
+      pageTransition.classList.add('page-transition--hearts-entering');
+      window.setTimeout(() => pageTransition.classList.remove('page-transition--hearts-entering'), 1450);
+    } else if (transitionType === 'entering') {
+      pageTransition.classList.add('page-snow-transition--entering');
+    }
   }
 
   document.addEventListener('click', (event) => {
@@ -29,19 +69,27 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
     const destination = new URL(link.href, window.location.href);
     const destinationName = destination.pathname.split('/').pop() ?? '';
     if (destination.origin !== window.location.origin || !slidePageNames.has(destinationName) || destination.pathname === window.location.pathname) return;
+    const useHeartTransition = currentPageName === 'greeting.html' && destinationName === 'wishes.html' && heartPanels.length === 2;
 
     event.preventDefault();
     if (isTransitioning) return;
     isTransitioning = true;
 
     try {
-      window.sessionStorage.setItem('snow-slide-transition', 'entering');
+      window.sessionStorage.setItem('snow-slide-transition', useHeartTransition ? 'hearts' : 'entering');
     } catch {
       // Continue with the exit transition when session storage is unavailable.
     }
 
     if (reducedMotion) {
       window.location.assign(destination.href);
+      return;
+    }
+
+    if (useHeartTransition) {
+      populateTransitionHearts();
+      pageTransition.classList.add('page-transition--hearts-leaving');
+      window.setTimeout(() => window.location.assign(destination.href), 8000);
       return;
     }
 

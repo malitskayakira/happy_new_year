@@ -256,9 +256,9 @@
                   <g class="teddy__girl-head" transform="translate(-14 24)">
                     <circle class="teddy__girl-fur teddy__outline" cx="96" cy="58" r="24" />
                     <circle class="teddy__girl-fur teddy__outline" cx="196" cy="58" r="24" />
+                    <path class="teddy__girl-ear-inner" d="M85 58a11 11 0 0 1 22 0" />
+                    <path class="teddy__girl-ear-inner" d="M185 58a11 11 0 0 1 22 0" />
                     <path class="teddy__girl-fur teddy__outline" d="M94 103c0-36 25-59 52-59s53 23 53 59c0 35-24 59-53 59s-52-24-52-59Z" />
-                    <circle class="teddy__girl-ear-inner" cx="96" cy="58" r="11" />
-                    <circle class="teddy__girl-ear-inner" cx="196" cy="58" r="11" />
                     <ellipse class="teddy__cheek-puff" cx="111" cy="131" rx="17" ry="11" />
                     <ellipse class="teddy__cheek-puff" cx="180" cy="131" rx="17" ry="11" />
                     <ellipse class="teddy__muzzle" cx="146" cy="127" rx="20" ry="14" />
@@ -291,27 +291,28 @@
                   <g class="teddy__boy-head" transform="translate(-31 30)">
                     <circle class="teddy__fur teddy__outline" cx="193" cy="52" r="27" />
                     <circle class="teddy__fur teddy__outline" cx="307" cy="52" r="27" />
+                    <path class="teddy__ear-inner" d="M181 52a12 12 0 0 1 24 0" />
+                    <path class="teddy__ear-inner" d="M295 52a12 12 0 0 1 24 0" />
                     <path class="teddy__fur teddy__outline" d="M186 92c0-43 29-69 64-69s64 26 64 69c0 42-29 69-64 69s-64-27-64-69Z" />
-                    <circle class="teddy__ear-inner" cx="193" cy="52" r="12" />
-                    <circle class="teddy__ear-inner" cx="307" cy="52" r="12" />
                     <ellipse class="teddy__cheek-puff" cx="216" cy="119" rx="17" ry="11" />
                     <ellipse class="teddy__cheek-puff" cx="283" cy="119" rx="17" ry="11" />
                     <ellipse class="teddy__muzzle" cx="250" cy="117" rx="24" ry="17" />
+                    <ellipse class="teddy__blush" cx="216" cy="119" rx="12" ry="7" />
+                    <ellipse class="teddy__blush" cx="283" cy="119" rx="12" ry="7" />
                     <g class="teddy__sad-face">
-                      <path class="teddy__brow" d="m222 91 10 4m45-4-10 4" />
+                      <path class="teddy__brow" d="m222 95 10-4m45 0 10 4" />
                       <ellipse class="teddy__eye" cx="231" cy="103" rx="3.4" ry="5" />
                       <ellipse class="teddy__eye" cx="268" cy="103" rx="3.4" ry="5" />
                       <path class="teddy__nose" d="M245 113q5-5 10 0l-5 5Z" />
-                      <path class="teddy__mouth" d="M250 118q-7 11-14 3m14-3q7 11 14 3" />
-                      <path class="teddy__tear" d="M218 108q-7 9 0 12 7-3 0-12Z" />
+                      <path class="teddy__mouth" d="M236 124q14-14 28 0" />
+                      <path class="teddy__tear" d="M218 107c-5 8-8 13-8 18a8 8 0 0 0 16 0c0-5-3-10-8-18Z" />
+                      <path class="teddy__tear" d="M282 107c-5 8-8 13-8 18a8 8 0 0 0 16 0c0-5-3-10-8-18Z" />
                     </g>
                     <g class="teddy__happy-face">
                       <path class="teddy__happy-eye" d="M222 105q7 8 14 0m21 0q7 8 14 0" />
                       <path class="teddy__happy-mouth" d="M238 119q12 18 24 0" />
                       <path class="teddy__tongue" d="M247 132q3-5 6 0v5q-3 4-6 0Z" />
                     </g>
-                    <ellipse class="teddy__blush" cx="216" cy="119" rx="12" ry="7" />
-                    <ellipse class="teddy__blush" cx="283" cy="119" rx="12" ry="7" />
                   </g>
                 </g>
                 <g class="teddy__hearts">
@@ -320,7 +321,9 @@
                   <path class="teddy__heart teddy__heart--three" d="M326 128c-10-12-25 1-3 18 22-17 8-30 3-18Z" />
                 </g>
                 <g class="teddy__sparkles">
-                  <path d="M321 185v16m-8-8h16m-72-150v13m-7-7h14m-83 62v11m-6-5h12" />
+                  <path d="M321 181c1.7 7 3 10.3 12 12-9 1.7-10.3 5-12 12-1.7-7-5-10.3-12-12 7-1.7 10.3-5 12-12Z" />
+                  <path d="M257 41c1.2 4.7 2.3 6.8 8 8-5.7 1.2-6.8 3.3-8 8-1.2-4.7-2.3-6.8-8-8 5.7-1.2 6.8-3.3 8-8Z" />
+                  <path d="M181 107c1.5 5.8 2.7 8.5 10 10-7.3 1.5-8.5 4.2-10 10-1.5-5.8-2.7-8.5-10-10 7.3-1.5 8.5-4.2 10-10Z" />
                 </g>
               </svg>
               <span class="teddy-scene__hint" data-teddy-hint>Tap to cheer him up</span>
@@ -353,7 +356,10 @@
         <span>Winter <span data-current-year></span></span>
       </footer>
     </div>
-    <div class="page-snow-transition" data-page-transition aria-hidden="true"></div>
+    <div class="page-snow-transition" data-page-transition aria-hidden="true">
+      <div class="page-transition__panel page-transition__panel--left" data-transition-panel></div>
+      <div class="page-transition__panel page-transition__panel--right" data-transition-panel></div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
