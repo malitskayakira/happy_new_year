@@ -423,6 +423,7 @@ const giftNextPrompt = document.querySelector<HTMLElement>('[data-gift-next-prom
 const giftReveal = document.querySelector<HTMLElement>('[data-gift-reveal]');
 const giftLetterButton = document.querySelector<HTMLButtonElement>('[data-gift-letter]');
 const giftLottery = document.querySelector<HTMLElement>('[data-lottery]');
+const giftTicketArrows = document.querySelector<HTMLElement>('[data-ticket-arrows]');
 const giftFinale = document.querySelector<HTMLElement>('[data-gift-finale]');
 const lotteryAttempts = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lottery-attempt]'));
 const chocolateReward = document.querySelector<HTMLElement>('[data-chocolate-reward]');
@@ -694,6 +695,7 @@ const resetGiftSurprise = () => {
     giftLottery.hidden = true;
     giftLottery.classList.remove('gift__lottery--vanishing');
   }
+  if (giftTicketArrows) giftTicketArrows.hidden = true;
   if (giftFinale) giftFinale.hidden = true;
   chocolateBites = 0;
   lotteryAttempts.forEach((attempt, index) => {
@@ -781,7 +783,7 @@ const showGiftContent = (stage: number) => {
       : stage === 2
         ? 'The coffee has disappeared. Tap “Tap Tap” on the box to reveal a pair of Christmas stockings.'
         : 'The stockings have landed. Tap “Tap Tap” on the box to reveal your letter.';
-  }, stage === 1 ? 13_000 : 4_000);
+  }, stage === 1 ? 13_000 : stage === 2 ? 8_000 : 4_000);
 };
 
 giftButton?.addEventListener('click', () => {
@@ -842,6 +844,7 @@ giftLetterButton?.addEventListener('click', () => {
   giftLetterButton.hidden = true;
   giftLetterButton.setAttribute('aria-expanded', 'true');
   giftLottery.hidden = false;
+  if (giftTicketArrows) giftTicketArrows.hidden = false;
   giftHint && (giftHint.textContent = 'Choose one of the three buttons to reveal your prize!');
 });
 
