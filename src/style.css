@@ -324,7 +324,7 @@ body[data-page='wishes'] .next-page-link:not(.next-page-link--back):hover span:l
 .page-heading--center .eyebrow { justify-content: center; }
 .page-heading--center .page-heading__text { margin-right: auto; margin-left: auto; }
 .magic-page .page-heading h1 { font-size: clamp(46px, 5.7vw, 72px); }
-.gift { width: min(100%, 610px); margin-top: 19px; text-align: center; }
+.inner-page .gift { position: relative; z-index: 2; width: min(100%, 610px); margin-top: 19px; text-align: center; }
 .gift__scene { position: relative; width: min(100%, 500px); height: 480px; margin: 0 auto; }
 .gift__sparkles { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
 .gift__sparkles::before { position: absolute; inset: 17% 8% 1%; border-radius: 50%; background: radial-gradient(ellipse, rgb(215 188 129 / 18%), rgb(215 188 129 / 5%) 42%, transparent 72%); animation: gift-glow 3.8s ease-in-out infinite alternate; content: ''; }
@@ -475,14 +475,14 @@ body[data-page='wishes'] .next-page-link:not(.next-page-link--back):hover span:l
 .gift__record:focus-visible { outline: 3px solid #7c1d32; outline-offset: 3px; }
 .gift__record[aria-pressed='true'] { box-shadow: inset 0 0 10px rgb(0 0 0 / 65%), 0 0 0 2px #f0d7a2, 0 5px 12px rgb(38 19 24 / 52%); }
 .gift__record:active { cursor: grabbing; }
-.gift__record--pas { background: repeating-radial-gradient(circle, #241217 0 2px, #53202c 3px 4px, #1b1115 5px 7px); }
-.gift__record--trepak { background: repeating-radial-gradient(circle, #111b19 0 2px, #1f5540 3px 4px, #101717 5px 7px); }
-.gift__record--waltz { background: repeating-radial-gradient(circle, #151525 0 2px, #494080 3px 4px, #111321 5px 7px); }
+.gift__record--pas { background: repeating-radial-gradient(circle, #4a3212 0 2px, #d8a32b 3px 4px, #241a0b 5px 7px); }
+.gift__record--trepak { background: repeating-radial-gradient(circle, #091c3a 0 2px, #3979c4 3px 4px, #081326 5px 7px); }
+.gift__record--waltz { background: repeating-radial-gradient(circle, #515967 0 2px, #f3f5f8 3px 4px, #303946 5px 7px); }
 .gift__record-label { position: relative; display: grid; width: 43%; aspect-ratio: 1; align-content: center; justify-items: center; border: 1px solid #f0d7a2; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #f9e9c4, #c59d62); box-shadow: 0 0 7px rgb(0 0 0 / 42%); color: #4a2d22; line-height: 1; }
 .gift__record-label strong { font: 700 11px/1 var(--font-display); }
 .gift__record-label small { margin-top: 2px; font: 700 4px/1 'DM Sans', sans-serif; letter-spacing: .04em; }
-.gift__record--trepak .gift__record-label { border-color: #cde1bd; background: radial-gradient(circle at 35% 25%, #d7edc1, #6eaa7a); color: #183522; }
-.gift__record--waltz .gift__record-label { border-color: #e8d7ff; background: radial-gradient(circle at 35% 25%, #f3e7ff, #a58bd3); color: #352449; }
+.gift__record--trepak .gift__record-label { border-color: #d7ebff; background: radial-gradient(circle at 35% 25%, #e8f5ff, #5793d2); color: #132d4c; }
+.gift__record--waltz .gift__record-label { border-color: #fff; background: radial-gradient(circle at 35% 25%, #fff, #c8d0d9); color: #35404b; }
 .gift__record-caption { max-width: 100%; color: #513a2b; font: 600 9px/1.2 'DM Sans', sans-serif; text-align: center; }
 .gift__record-arrows { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; color: #8d293d; font: 700 27px/1 'DM Sans', sans-serif; text-shadow: 0 2px rgb(255 255 255 / 68%); }
 .gift__record-arrows span { animation: record-arrow-bounce 1s ease-in-out infinite alternate; }
@@ -496,11 +496,12 @@ body[data-page='wishes'] .next-page-link:not(.next-page-link--back):hover span:l
 .gift__record-card--on-player .gift__record { width: 158px; cursor: default; }
 .gift__record-card--on-player .gift__record:hover { filter: none; transform: none; }
 .gift__record-card--on-player .gift__record-caption { display: none; }
-.gift__record--spinning { animation: vinyl-spin 1.8s linear infinite; }
+.gift__record--spinning { animation: vinyl-spin 1.8s linear infinite; filter: drop-shadow(0 0 9px rgb(255 235 174 / 92%)) drop-shadow(0 0 24px rgb(99 166 255 / 70%)); }
 .gift__turntable-arm { position: absolute; top: 28px; right: 46px; width: 7px; height: 105px; border: 2px solid #dfc59a; border-radius: 8px; background: linear-gradient(90deg, #66594f, #f3dfb8 50%, #736255); transform: rotate(-32deg); transform-origin: 50% 7px; }
 .gift__turntable-arm::before { position: absolute; top: -8px; left: -5px; width: 13px; height: 13px; border: 2px solid #d5bd98; border-radius: 50%; background: #77695b; content: ''; }
 .gift__turntable-arm::after { position: absolute; bottom: -3px; left: -3px; width: 8px; height: 13px; border-radius: 2px; background: #b7a182; content: ''; }
 .gift__turntable--playing .gift__turntable-arm { transform: rotate(-12deg); }
+.gift__turntable--playing .gift__turntable-platter { border-color: #fff0b2; box-shadow: inset 0 0 0 2px #171518, 0 0 14px rgb(255 223 146 / 90%), 0 0 32px rgb(71 143 255 / 72%); }
 .gift__turntable-brand { position: absolute; right: 20px; bottom: 17px; color: #e4d2b2; font: 700 8px/1 'DM Sans', sans-serif; letter-spacing: .1em; }
 .gift__music-player { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 42px; align-items: center; gap: 8px 10px; margin-top: 12px; border: 1px solid #f2b4a9; border-radius: 12px; padding: 10px; background: linear-gradient(135deg, #a81f37, #6e102a 62%, #3b1021); box-shadow: inset 0 1px rgb(255 235 220 / 36%), 0 8px 18px rgb(99 14 37 / 32%), 0 0 23px rgb(221 60 76 / 38%); color: #fff3e8; }
 .gift__music-info { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
@@ -539,6 +540,17 @@ body[data-page='magic'] .magic-fireworks__burst--white { top: 58%; left: 77%; co
 body[data-page='magic'] .magic-fireworks__burst--fourth { top: 64%; left: 29%; --burst-duration: 6.7s; --burst-delay: -4.4s; }
 body[data-page='magic']::before { opacity: .27; background-image: radial-gradient(2px 2px at 30px 40px, #fff 50%, transparent 100%), radial-gradient(1.5px 1.5px at 175px 80px, #fff 50%, transparent 100%); background-size: 360px 330px; animation-duration: 44s; }
 body[data-page='magic']::after { opacity: .16; background-image: radial-gradient(1.5px 1.5px at 42px 95px, #fff 50%, transparent 100%), radial-gradient(2px 2px at 145px 25px, #e2e8de 50%, transparent 100%); background-size: 430px 390px; animation-duration: 60s; }
+body[data-page='magic'].gift__music-playing::after { display: block; z-index: 0; inset: 0; background: rgb(2 5 14 / 68%); animation: none; }
+body[data-page='magic'].gift__music-playing .site-header,
+body[data-page='magic'].gift__music-playing .constellation,
+body[data-page='magic'].gift__music-playing .site-footer,
+body[data-page='magic'].gift__music-playing .inner-page > :not(.gift),
+body[data-page='magic'].gift__music-playing .gift__scene,
+body[data-page='magic'].gift__music-playing .gift__hint,
+body[data-page='magic'].gift__music-playing .gift__ticket-arrows { filter: brightness(.3); transition: filter .35s ease; }
+body[data-page='magic'].gift__music-playing .gift__lottery { border-color: rgb(178 151 116 / 42%); background: #211b20; box-shadow: inset 0 0 0 4px rgb(255 255 255 / 5%), 0 12px 24px rgb(0 0 0 / 48%); }
+body[data-page='magic'].gift__music-playing .gift__lottery > :not(.gift__music-reward):not(.gift__lottery-stars) { filter: brightness(.3); transition: filter .35s ease; }
+body[data-page='magic'].gift__music-playing .gift__turntable { border-color: #ffe4a3; box-shadow: inset 0 2px 6px rgb(255 240 214 / 23%), 0 0 18px rgb(255 223 146 / 62%), 0 0 36px rgb(71 143 255 / 42%); }
 body[data-page='magic'] .snowfall::before { opacity: .17; background-image: radial-gradient(1.8px 1.8px at 65px 35px, #fff 50%, transparent 100%), radial-gradient(2px 2px at 125px 145px, #fff 50%, transparent 100%); background-size: 430px 390px; animation-duration: 48s; }
 body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial-gradient(1.5px 1.5px at 65px 35px, #fff 50%, transparent 100%), radial-gradient(1.8px 1.8px at 125px 145px, #fff 50%, transparent 100%); background-size: 520px 470px; animation-duration: 64s; }
 .gift__box { filter: drop-shadow(0 0 12px rgb(255 199 105 / 70%)) drop-shadow(0 0 25px rgb(222 63 66 / 58%)) drop-shadow(0 6px 6px rgb(0 0 0 / 28%)) drop-shadow(0 16px 18px rgb(0 0 0 / 35%)); }

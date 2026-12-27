@@ -469,6 +469,7 @@ let recordDrag: RecordDrag | undefined;
 let ignoredRecordClick: HTMLButtonElement | undefined;
 
 const setRecordPlaying = (isPlaying: boolean) => {
+  document.body.classList.toggle('gift__music-playing', isPlaying);
   turntable?.classList.toggle('gift__turntable--playing', isPlaying);
   turntableSlot?.querySelector<HTMLButtonElement>('.gift__record')?.classList.toggle('gift__record--spinning', isPlaying);
   musicPlayIcon?.toggleAttribute('hidden', isPlaying);
@@ -517,7 +518,7 @@ const loadMusicRecord = (button: HTMLButtonElement) => {
   }
   musicPlayButton.disabled = false;
   if (musicTrackTitle) musicTrackTitle.textContent = title;
-  if (musicStatus) musicStatus.textContent = 'Record placed on the turntable. Press play to listen.';
+  if (musicStatus) musicStatus.textContent = 'Press the triangle to start playback.';
   updateMusicProgress();
 };
 
@@ -874,7 +875,7 @@ lotteryAttempts.forEach((attempt, index) => {
       musicReward.hidden = false;
       chocolateReward.hidden = true;
       if (gumReward) gumReward.hidden = true;
-      musicStatus && (musicStatus.textContent = 'Place a record on the turntable to load its audio player.');
+      if (musicTrackButtons[0]) loadMusicRecord(musicTrackButtons[0]);
       giftHint && (giftHint.textContent = 'You won a Nutcracker mini-album performed by Sir Simon Rattle and the Berliner Philharmoniker!');
     } else {
       chocolateReward.hidden = false;
