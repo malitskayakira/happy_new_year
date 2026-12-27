@@ -31,9 +31,8 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
       const hearts = document.createElement('div');
       hearts.className = 'page-transition__hearts';
 
-      const isMobileViewport = window.matchMedia('(max-width: 760px)').matches;
-      const columns = isMobileViewport ? 4 : 6;
-      const rows = isMobileViewport ? 6 : 12;
+      const columns = 6;
+      const rows = 12;
 
       for (let index = 0; index < columns * rows; index += 1) {
         const heart = document.createElement('span');
@@ -62,6 +61,7 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
         heart.style.setProperty('--heart-mid-drift-x', `${horizontalDrift * 0.42}vw`);
         heart.style.setProperty('--heart-duration', `${animationDuration}s`);
         heart.style.setProperty('--heart-delay', `${randomBetween(0, 5.85)}s`);
+        heart.style.setProperty('--heart-twinkle-delay', `${randomBetween(0, 2.8)}s`);
         heart.style.setProperty('--heart-highlight', palette[0]);
         heart.style.setProperty('--heart-color', palette[1]);
         heart.style.setProperty('--heart-shadow', palette[2]);
@@ -73,7 +73,7 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
       if (!firstHeart) return;
 
       const fontSize = Number.parseFloat(window.getComputedStyle(firstHeart).fontSize);
-      const maxHeartHalfSize = fontSize * 1.52 * 0.7;
+      const maxHeartHalfSize = fontSize * 1.52 * 0.54;
       const horizontalInset = Math.min(49, (maxHeartHalfSize / panel.clientWidth) * 100);
       const verticalInset = Math.min(49, (maxHeartHalfSize / panel.clientHeight) * 100);
       const horizontalStart = panelIndex === 0 ? horizontalInset : 0;
