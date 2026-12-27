@@ -58,9 +58,6 @@
       <stop offset=".42" stop-color="#f9d578" />
       <stop offset="1" stop-color="#bd7528" />
     </radialGradient>
-    <filter id="tree-depth" x="-30%" y="-25%" width="160%" height="165%" color-interpolation-filters="sRGB">
-      <feDropShadow dx="5" dy="11" stdDeviation="8" flood-color="#10251f" flood-opacity=".42" />
-    </filter>
     <filter id="tree-light-glow" x="-250%" y="-250%" width="600%" height="600%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="4" result="blur" />
       <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -144,7 +141,7 @@
   <path d="M0 574c143-50 272-35 407-17 147 20 233-11 360-10 138 1 229 45 362 30 105-12 206-56 311-42v165H0V574Z" fill="url(#snow-near)" />
   <path d="M0 614c176-30 293-8 442 5 172 15 262-16 408-17 183-1 323 34 590-4v102H0V614Z" fill="#f5f8fc" fill-opacity=".24" />
 
-  <g class="tree-scene" filter="url(#tree-depth)">
+  <g class="tree-scene">
     <path d="M914 518c-5 34-13 68-22 105h68c-9-37-15-71-17-105h-29Z" fill="url(#tree-trunk)" />
     <path d="M924 526c-3 29-8 58-15 86m26-83c1 26 5 52 11 76" stroke="#d5a16b" stroke-linecap="round" stroke-opacity=".27" stroke-width="4" />
     <path d="M925 267c-13 54-45 102-94 141 23 10 54 8 81-8-28 44-81 77-141 101 38 16 81 9 123-15-41 56-104 91-181 113 53 24 118 12 188-24 64 36 131 48 183 24-76-22-139-57-180-113 42 24 85 31 123 15-61-24-113-57-141-101 27 16 58 18 81 8-49-39-81-87-94-141Z" fill="#0a332a" opacity=".8" />
@@ -204,7 +201,7 @@
     <g fill="#fff" opacity=".86">
       <path d="M889 381c2-4 5-5 8-4-1 4-4 6-8 6Zm62 23c2-4 5-5 8-4-1 4-4 6-8 6Zm-94 28c2-4 5-5 8-4-1 4-4 6-8 6Zm112 23c2-4 5-5 8-4-1 4-4 6-8 6Zm-159 32c2-4 5-5 8-4-1 4-4 6-8 6Zm170 27c2-4 5-5 8-4-1 4-4 6-8 6Z" />
     </g>
-    <path d="M925 229 933 247l20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2 8-18Z" fill="url(#tree-star)" stroke="#fff4bc" stroke-linejoin="round" stroke-width="2" filter="url(#tree-light-glow)" />
+    <path d="M925 229 933 247l20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2 8-18Z" fill="url(#tree-star)" stroke="#fff4bc" stroke-linejoin="round" stroke-width="2" />
     <path d="m925 237 4 12 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1 4-12Z" fill="#fff8d5" fill-opacity=".82" />
     <g class="tree-snowfall" fill="#fff" opacity=".82">
       <circle cx="747" cy="373" r="3" /><circle cx="1092" cy="324" r="2.5" /><circle cx="1138" cy="389" r="3.5" />

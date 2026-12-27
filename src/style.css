@@ -158,7 +158,7 @@ body[data-page='home'] .winter-landscape { display: none; }
 .page-transition__panel--left { left: 0; }
 .page-transition__panel--right { right: 0; }
 .page-transition--champagne-leaving .page-transition__panel { animation: page-transition-white-appear .45s ease-out both; }
-.page-transition__scene { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.page-transition__scene { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 19%, rgb(255 204 112 / 23%), transparent 32%), radial-gradient(ellipse at 14% 82%, rgb(94 145 207 / 22%), transparent 42%), radial-gradient(ellipse at 88% 73%, rgb(111 91 169 / 19%), transparent 40%), linear-gradient(135deg, #0b1425 0%, #1d2b45 48%, #101a2c 100%); }
 .champagne-scene { display: block; width: min(88vw, 760px); max-height: 88vh; overflow: visible; }
 .champagne-scene__bowl { fill: url(#champagne-glass); stroke: #8c6742; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
 .champagne-scene__liquid { fill: url(#champagne-liquid); filter: drop-shadow(0 2px 3px rgb(135 79 15 / 24%)); transform-box: fill-box; transform-origin: center; }
@@ -514,6 +514,14 @@ body[data-page='magic'] .starfall__meteor { position: absolute; width: 140px; he
 body[data-page='magic'] .starfall__meteor--one { top: 13%; left: 57%; animation-delay: -2.4s; }
 body[data-page='magic'] .starfall__meteor--two { top: 29%; left: 22%; width: 105px; animation-delay: -6.1s; animation-duration: 11s; }
 body[data-page='magic'] .starfall__meteor--three { top: 7%; left: 83%; width: 90px; animation-delay: -8.2s; animation-duration: 12s; }
+body[data-page='magic'] .magic-fireworks { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+body[data-page='magic'] .magic-fireworks__burst { --burst-duration: 5.8s; --burst-delay: -1s; position: absolute; width: 5px; height: 5px; border-radius: 50%; color: #ffd479; opacity: 0; filter: drop-shadow(0 0 6px currentColor); animation: magic-firework-bloom var(--burst-duration) ease-out var(--burst-delay) infinite; }
+body[data-page='magic'] .magic-fireworks__burst::before { position: absolute; inset: 0; border-radius: 50%; background: currentColor; box-shadow: 0 -26px 0 -1px currentColor, 18px -18px 0 -1px currentColor, 26px 0 0 -1px currentColor, 18px 18px 0 -1px currentColor, 0 26px 0 -1px currentColor, -18px 18px 0 -1px currentColor, -26px 0 0 -1px currentColor, -18px -18px 0 -1px currentColor, 9px -34px 0 -2px currentColor, 34px -9px 0 -2px currentColor, 34px 9px 0 -2px currentColor, 9px 34px 0 -2px currentColor, -9px 34px 0 -2px currentColor, -34px 9px 0 -2px currentColor, -34px -9px 0 -2px currentColor, -9px -34px 0 -2px currentColor; content: ''; filter: drop-shadow(0 0 5px currentColor); }
+body[data-page='magic'] .magic-fireworks__burst::after { position: absolute; inset: -8px; border: 1px solid currentColor; border-radius: 50%; opacity: 0; content: ''; animation: magic-firework-ring var(--burst-duration) ease-out var(--burst-delay) infinite; }
+body[data-page='magic'] .magic-fireworks__burst--gold { top: 23%; left: 17%; --burst-delay: -1.4s; }
+body[data-page='magic'] .magic-fireworks__burst--blue { top: 27%; right: 18%; color: #83bfff; --burst-duration: 6.4s; --burst-delay: -3.7s; }
+body[data-page='magic'] .magic-fireworks__burst--white { top: 58%; left: 77%; color: #fff8e8; --burst-duration: 6.1s; --burst-delay: -2.5s; }
+body[data-page='magic'] .magic-fireworks__burst--fourth { top: 64%; left: 29%; --burst-duration: 6.7s; --burst-delay: -4.4s; }
 body[data-page='magic']::before { opacity: .27; background-image: radial-gradient(2px 2px at 30px 40px, #fff 50%, transparent 100%), radial-gradient(1.5px 1.5px at 175px 80px, #fff 50%, transparent 100%); background-size: 360px 330px; animation-duration: 44s; }
 body[data-page='magic']::after { opacity: .16; background-image: radial-gradient(1.5px 1.5px at 42px 95px, #fff 50%, transparent 100%), radial-gradient(2px 2px at 145px 25px, #e2e8de 50%, transparent 100%); background-size: 430px 390px; animation-duration: 60s; }
 body[data-page='magic'] .snowfall::before { opacity: .17; background-image: radial-gradient(1.8px 1.8px at 65px 35px, #fff 50%, transparent 100%), radial-gradient(2px 2px at 125px 145px, #fff 50%, transparent 100%); background-size: 430px 390px; animation-duration: 48s; }
@@ -531,6 +539,8 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @keyframes page-snow-sweep-away { from { transform: translateY(0); } to { transform: translateY(-110%); } }
 @keyframes gingerbread-fall { 0% { opacity: 0; transform: translate3d(0, -8vh, 0) rotate(0); } 8%, 84% { opacity: .9; } 50% { transform: translate3d(var(--drift-mid), 50vh, 0) rotate(var(--turn-mid)); } 100% { opacity: 0; transform: translate3d(var(--drift-end), 112vh, 0) rotate(var(--turn-end)); } }
 @keyframes starfall-shoot { 0%, 62% { opacity: 0; transform: rotate(35deg) translateX(0) scaleX(.25); } 66% { opacity: .95; } 76% { opacity: .8; transform: rotate(35deg) translateX(180px) scaleX(1); } 82%, 100% { opacity: 0; transform: rotate(35deg) translateX(270px) scaleX(.4); } }
+@keyframes magic-firework-bloom { 0%, 8%, 100% { opacity: 0; transform: scale(.08); } 17% { opacity: 1; transform: scale(.55); } 35% { opacity: .9; transform: scale(1.22); } 50% { opacity: 0; transform: scale(1.55); } }
+@keyframes magic-firework-ring { 0%, 10%, 100% { opacity: 0; transform: scale(.08); } 19% { opacity: .8; } 48% { opacity: 0; transform: scale(3.4); } }
 @keyframes twinkle { from { opacity: .4; transform: scale(.8) rotate(-12deg); } to { opacity: 1; transform: scale(1.14) rotate(12deg); } }
 @keyframes halo-rotate { to { transform: rotate(360deg); } }
 @keyframes tree-glow { from { filter: drop-shadow(0 18px 28px rgb(0 0 0 / 22%)); } to { filter: drop-shadow(0 18px 35px rgb(215 188 129 / 14%)); } }
@@ -605,6 +615,10 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   body[data-page='magic'] .starfall__meteor { width: 92px; }
   body[data-page='magic'] .starfall__meteor--two { width: 78px; }
   body[data-page='magic'] .starfall__meteor--three { width: 68px; }
+  body[data-page='magic'] .magic-fireworks__burst--gold { top: 24%; left: 11%; }
+  body[data-page='magic'] .magic-fireworks__burst--blue { top: 31%; right: 10%; }
+  body[data-page='magic'] .magic-fireworks__burst--white { top: 63%; left: 84%; }
+  body[data-page='magic'] .magic-fireworks__burst--fourth { top: 67%; left: 15%; }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 64px 0 26px; }
   .hero__winter-art { top: auto; right: auto; bottom: 0; left: 50%; width: 100vw; height: 97.24vw; transform: translateX(-50%); }
   .hero__winter-art-image { position: relative; left: 21%; width: 200vw; max-width: none; height: 100%; transform: translateX(-50%); }
@@ -701,6 +715,8 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .gingerbread-fall { display: none; }
   body[data-page='magic'] .starfall__meteor { animation: none; opacity: .48; }
+  body[data-page='magic'] .magic-fireworks__burst { animation: none; opacity: .6; transform: scale(.9); }
+  body[data-page='magic'] .magic-fireworks__burst::after { display: none; }
   .fireworks__burst { animation: none; opacity: .4; transform: scale(.75); }
   .pulkit-fireworks__message { animation: none; }
   .dedication-book__scene::before, .dedication-book__button, .dedication-book__prompt-arrow, .dedication-book__page--current { animation: none; }
