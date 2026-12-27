@@ -91,29 +91,26 @@ body::after {
 .fireworks__burst--rose { top: 23%; right: 19%; color: #ef9b9e; animation-duration: 5.4s; animation-delay: -3.3s; }
 .fireworks__burst--pearl { top: 55%; left: 75%; color: #fff0c8; animation-duration: 5.8s; animation-delay: -.6s; }
 .fireworks__burst--fourth { top: 16%; left: 53%; color: #f2a66f; animation-duration: 5.1s; animation-delay: -2.5s; }
-.pulkit-fireworks { position: relative; display: grid; width: min(100%, 520px); height: 126px; place-items: center; margin: 20px auto -6px; isolation: isolate; }
-.pulkit-fireworks__message { z-index: 1; color: #ffe4a3; font-family: var(--font-display); font-size: clamp(29px, 5vw, 46px); font-style: italic; letter-spacing: .01em; text-align: center; text-decoration-line: underline; text-decoration-color: #edb4dc; text-decoration-thickness: 2px; text-underline-offset: .18em; text-shadow: 0 0 8px rgb(255 218 145 / 70%), 0 0 24px rgb(244 173 110 / 42%); animation: pulkit-glow 2.4s ease-in-out infinite alternate; }
-.pulkit-fireworks__burst { position: absolute; width: 4px; height: 4px; border-radius: 50%; color: #ffd58a; animation: pulkit-burst 2.8s ease-out infinite; }
-.pulkit-fireworks__burst::before { position: absolute; inset: -2px; border-radius: 50%; background: currentColor; box-shadow: 0 -25px 0 -1px currentColor, 18px -18px 0 -1px currentColor, 25px 0 0 -1px currentColor, 18px 18px 0 -1px currentColor, 0 25px 0 -1px currentColor, -18px 18px 0 -1px currentColor, -25px 0 0 -1px currentColor, -18px -18px 0 -1px currentColor, 9px -27px 0 -1.5px currentColor, 27px -9px 0 -1.5px currentColor, 9px 27px 0 -1.5px currentColor, -27px 9px 0 -1.5px currentColor; content: ''; filter: drop-shadow(0 0 5px currentColor); }
-.pulkit-fireworks__burst--left { top: 51%; left: 11%; color: #f2a2a3; animation-delay: -.9s; }
-.pulkit-fireworks__burst--top { top: 19%; left: 50%; color: #fff0c8; animation-delay: -2s; }
-.pulkit-fireworks__burst--right { top: 54%; right: 10%; color: #f0c879; animation-delay: -1.5s; }
+.pulkit-fireworks { position: relative; display: grid; width: min(100%, 600px); height: 146px; place-items: center; margin: 20px auto 16px; isolation: isolate; }
+.pulkit-fireworks__heart { position: absolute; z-index: 0; top: -4%; left: -4%; width: 108%; height: 108%; overflow: visible; pointer-events: none; transform: rotate(-4deg); transform-origin: center; }
+.pulkit-fireworks__heart path { fill: none; stroke: #ffdda0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .92; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 3px rgb(255 198 108 / 88%)) drop-shadow(0 0 10px rgb(235 137 62 / 64%)); animation: pulkit-heart-draw 4s ease-in-out infinite; }
+.pulkit-fireworks__message { z-index: 1; color: #fff0c8; font-family: var(--font-display); font-size: clamp(18px, 6vw, 32px); font-style: italic; letter-spacing: .01em; text-align: center; text-shadow: 0 0 8px rgb(255 240 200 / 82%), 0 0 24px rgb(255 174 68 / 58%); white-space: nowrap; animation: pulkit-glow 2.4s ease-in-out infinite alternate; }
 .dedication-book { width: min(100%, 840px); margin: 4px auto 0; }
 .dedication-book__scene { position: relative; display: grid; height: 520px; place-items: center; isolation: isolate; perspective: 1000px; }
-.dedication-book__scene::before { position: absolute; z-index: -1; width: min(72%, 520px); height: 72%; border-radius: 50%; background: radial-gradient(ellipse, rgb(244 192 88 / 25%), rgb(215 153 65 / 12%) 43%, transparent 72%); content: ''; filter: blur(25px); animation: dedication-book-glow 3.6s ease-in-out infinite alternate; }
-.dedication-book__button { position: relative; display: block; width: min(360px, calc(100% - 12px)); height: 440px; border: 0; border-radius: 7px 12px 12px 7px; padding: 0; background: transparent; color: inherit; cursor: pointer; transform-style: preserve-3d; animation: dedication-book-float 4.2s ease-in-out infinite; filter: drop-shadow(0 16px 18px rgb(0 0 0 / 35%)) drop-shadow(0 0 12px rgb(246 195 94 / 20%)); transition: width .75s cubic-bezier(.2, .75, .2, 1), height .75s cubic-bezier(.2, .75, .2, 1), filter .25s ease; }
+.dedication-book__scene::before { position: absolute; z-index: -1; width: min(72%, 520px); height: 72%; border-radius: 50%; background: radial-gradient(ellipse, rgb(255 174 68 / 32%), rgb(224 105 37 / 19%) 43%, transparent 72%); content: ''; filter: blur(25px); animation: dedication-book-glow 3.6s ease-in-out infinite alternate; }
+.dedication-book__button { position: relative; display: block; width: min(360px, calc(100% - 12px)); height: 440px; border: 0; border-radius: 7px 12px 12px 7px; padding: 0; background: transparent; color: inherit; cursor: pointer; transform-style: preserve-3d; animation: dedication-book-float 4.2s ease-in-out infinite; filter: drop-shadow(0 16px 18px rgb(0 0 0 / 35%)) drop-shadow(0 0 12px rgb(255 166 57 / 30%)); transition: width .75s cubic-bezier(.2, .75, .2, 1), height .75s cubic-bezier(.2, .75, .2, 1), filter .25s ease; }
 .dedication-book__button::before { position: absolute; z-index: -1; inset: 9px 2px 2px 10px; border: 1px solid #b79659; border-radius: 6px 10px 10px 5px; background: repeating-linear-gradient(0deg, #ddc99c 0 2px, #f8edcf 2px 4px); box-shadow: 3px 4px 0 #71532f, 5px 6px 0 #49351f; content: ''; }
-.dedication-book__button:hover { filter: drop-shadow(0 16px 18px rgb(0 0 0 / 35%)) drop-shadow(0 0 22px rgb(246 195 94 / 52%)) brightness(1.08); }
-.dedication-book__button:focus-visible { outline: 2px solid #ffe4a3; outline-offset: 8px; }
+.dedication-book__button:hover { filter: drop-shadow(0 16px 18px rgb(0 0 0 / 35%)) drop-shadow(0 0 22px rgb(255 145 43 / 64%)) brightness(1.08); }
+.dedication-book__button:focus-visible { outline: 2px solid #ffd27b; outline-offset: 8px; }
 .dedication-book--open .dedication-book__button { width: min(760px, calc(100% - 12px)); height: 440px; animation: none; }
 .dedication-book--open .dedication-book__cover { opacity: .08; transform: rotateY(-105deg); transform-origin: left center; }
-.dedication-book__cover { position: absolute; inset: 0 14px 10px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: visible; border: 2px solid #e4bd64; border-radius: 6px 12px 12px 6px; background: linear-gradient(115deg, rgb(255 218 139 / 16%) 0 1%, transparent 2% 5%, rgb(10 5 4 / 20%) 6% 8%, transparent 9%), linear-gradient(132deg, #754626 0%, #4a2b1d 34%, #704021 68%, #3b2119 100%); box-shadow: inset 0 0 0 4px rgb(241 204 117 / 28%), inset 0 0 34px rgb(15 8 4 / 58%), 7px 6px 0 #c19a55, 10px 9px 0 #70502b; color: #ffe3a0; text-align: center; transition: transform .75s cubic-bezier(.2, .75, .2, 1), opacity .55s ease; }
+.dedication-book__cover { position: absolute; inset: 0 14px 10px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: visible; border: 2px solid #ffd27b; border-radius: 6px 12px 12px 6px; background: linear-gradient(115deg, rgb(255 218 139 / 16%) 0 1%, transparent 2% 5%, rgb(10 5 4 / 20%) 6% 8%, transparent 9%), linear-gradient(132deg, #754626 0%, #4a2b1d 34%, #704021 68%, #3b2119 100%); box-shadow: inset 0 0 0 4px rgb(255 210 123 / 32%), inset 0 0 34px rgb(15 8 4 / 58%), 7px 6px 0 #ffd27b, 10px 9px 0 #70502b; color: #ffe3a0; text-align: center; transition: transform .75s cubic-bezier(.2, .75, .2, 1), opacity .55s ease; }
 .dedication-book__bows { position: absolute; z-index: 2; top: -36px; left: -24px; width: calc(100% + 48px); overflow: visible; pointer-events: none; }
 .dedication-book__bow { fill: url('#dedication-bow-satin'); stroke: #8e1426; stroke-linejoin: round; stroke-width: 1.5; filter: drop-shadow(0 5px 5px rgb(19 5 8 / 55%)) drop-shadow(0 0 7px rgb(255 197 164 / 32%)); }
 .dedication-book__bow ellipse:not(.dedication-book__bow-glint) { fill: url('#dedication-bow-knot'); stroke: #f6817b; stroke-width: 1.2; }
 .dedication-book__bow-highlight { fill: none; stroke: rgb(255 230 218 / 78%); stroke-linecap: round; stroke-width: 2.4; }
 .dedication-book__bow-glint { fill: #fff4e8; stroke: none; filter: drop-shadow(0 0 3px #fff); }
-.dedication-book__cover::before { position: absolute; inset: 12px; border: 1px solid rgb(255 224 154 / 64%); border-radius: 8px; content: ''; pointer-events: none; }
+.dedication-book__cover::before { position: absolute; inset: 12px; border: 1px solid rgb(255 210 123 / 68%); border-radius: 8px; content: ''; pointer-events: none; }
 .dedication-book__cover::after { position: absolute; inset: 20px; border: 1px solid rgb(255 224 154 / 22%); border-radius: 5px; content: ''; pointer-events: none; }
 .dedication-book__cover-garland { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .dedication-book__garland-wire, .dedication-book__garland-drop { fill: none; stroke: #d7b76e; stroke-linecap: round; stroke-width: 1.5; filter: drop-shadow(0 0 3px rgb(255 223 153 / 58%)); }
@@ -255,6 +252,9 @@ main { flex: 1; }
 h1 { margin: 0; font-family: var(--font-display); font-size: clamp(54px, 7vw, 94px); font-weight: 400; letter-spacing: -.055em; line-height: 1.04; }
 h1 span { color: var(--color-gold); font-style: italic; }
 .hero__text, .page-heading__text { max-width: 440px; margin: 26px 0 0; color: #d0d9d2; font-size: 16px; line-height: 1.75; text-shadow: 0 1px 8px #050914; }
+.hero h1, .page-heading h1, .entry-card h1 { animation: text-float 5.8s ease-in-out infinite; }
+.eyebrow, .hero__note, .hero__signoff, .bottom-note p, .entry-card__eyebrow, .entry-card__note { animation: text-float 6.4s ease-in-out -1.8s infinite; }
+.hero__text, .page-heading__text, .entry-card__text { animation: text-float 6.1s ease-in-out -3s infinite; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 37px; }
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 20px; border: 1px solid transparent; border-radius: 2px; padding: 0 20px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
@@ -534,7 +534,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @keyframes gift-sparkle { from { opacity: .35; transform: scale(.72) rotate(-18deg); } to { opacity: 1; transform: scale(1.18) rotate(18deg); } }
 @keyframes gift-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes firework-burst { 0%, 8%, 100% { opacity: 0; transform: scale(.08) rotate(-12deg); } 18% { opacity: .95; transform: scale(.5) rotate(0); } 34% { opacity: .85; transform: scale(1.08) rotate(12deg); } 49% { opacity: 0; transform: scale(1.32) rotate(22deg); } }
-@keyframes pulkit-burst { 0%, 10%, 100% { opacity: 0; transform: scale(.12) rotate(-12deg); } 24% { opacity: 1; transform: scale(.72) rotate(0); } 43% { opacity: .9; transform: scale(1.08) rotate(12deg); } 62% { opacity: 0; transform: scale(1.28) rotate(22deg); } }
+@keyframes pulkit-heart-draw { 0% { stroke-dashoffset: 1000; } 88%, 100% { stroke-dashoffset: 0; } }
 @keyframes pulkit-glow { from { opacity: .82; transform: scale(.98); } to { opacity: 1; transform: scale(1.04); } }
 @keyframes dedication-book-float { 0%, 100% { transform: translateY(0) rotate(-.8deg); } 50% { transform: translateY(-8px) rotate(.8deg); } }
 @keyframes dedication-book-glow { from { opacity: .62; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
@@ -559,6 +559,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @keyframes gift-stockings-glow { from { filter: drop-shadow(0 0 11px rgb(255 227 165 / 76%)) drop-shadow(0 6px 9px rgb(0 0 0 / 28%)); } to { filter: drop-shadow(0 0 23px rgb(255 235 186 / 100%)) drop-shadow(0 0 40px rgb(255 207 113 / 74%)) drop-shadow(0 6px 9px rgb(0 0 0 / 28%)); } }
 @keyframes gift-letter-point { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
 @keyframes gift-next-prompt { 0%, 100% { opacity: .76; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, -6px); } }
+@keyframes text-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes gift-lottery-vanish { 0% { opacity: 1; transform: scale(1.5) rotate(0); filter: brightness(1); clip-path: inset(0 round 12px); } 35% { opacity: 1; transform: scale(1.56) rotate(1deg); filter: brightness(1.7); } 100% { opacity: 0; transform: translateY(-42px) scale(1.08) rotate(-7deg); filter: blur(7px) brightness(2); clip-path: inset(48% 20% 48% round 50%); } }
 @keyframes gum-bag-idle { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
 @keyframes gum-candies-jiggle { from { transform: translateY(1px) rotate(-2deg); } to { transform: translateY(-3px) rotate(2deg); } }
@@ -582,9 +583,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .site-nav__link { gap: 5px; padding: 4px 0 10px; font-size: 12px; }
   .constellation { min-height: 28px; }
   .constellation img { width: 92px; height: 26px; }
-  .pulkit-fireworks { height: 112px; margin-top: 16px; }
-  .pulkit-fireworks__burst--left { left: 6%; }
-  .pulkit-fireworks__burst--right { right: 6%; }
+  .pulkit-fireworks { height: 130px; margin-top: 16px; }
   .dedication-book { margin-top: 2px; }
   .dedication-book__scene { height: 480px; }
   .dedication-book__button { width: min(300px, calc(100% - 4px)); height: 380px; }
@@ -689,13 +688,13 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pulkit-fireworks__heart path { animation: none; stroke-dashoffset: 0; }
   .page-transition--hearts-leaving .page-transition__heart { animation: none; opacity: 1; transform: none; }
   .page-transition--hearts-entering .page-transition__panel { animation-duration: .01ms; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .gingerbread-fall { display: none; }
   body[data-page='magic'] .starfall__meteor { animation: none; opacity: .48; }
   .fireworks__burst { animation: none; opacity: .4; transform: scale(.75); }
-  .pulkit-fireworks__burst { animation: none; opacity: .55; transform: scale(.75); }
   .pulkit-fireworks__message { animation: none; }
   .dedication-book__scene::before, .dedication-book__button, .dedication-book__prompt-arrow, .dedication-book__page--current { animation: none; }
   .gift__box { animation: none; }
