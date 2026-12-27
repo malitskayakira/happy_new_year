@@ -9,6 +9,15 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
   const heartPanels = Array.from(pageTransition.querySelectorAll<HTMLElement>('[data-transition-panel]'));
   let isTransitioning = false;
   let transitionType = '';
+  const heartPalettes = [
+    ['#ffe1e7', '#f27792', '#b72d51'],
+    ['#ffd6eb', '#ee67a6', '#a92365'],
+    ['#ffe1cf', '#f17b79', '#b83a48'],
+    ['#f5d8ff', '#c678d5', '#713979'],
+    ['#ffe3ef', '#ff9ebf', '#cd3b72'],
+    ['#ffd7dc', '#d84761', '#8f2038'],
+  ];
+  const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
 
   try {
     transitionType = window.sessionStorage.getItem('snow-slide-transition') ?? '';
@@ -27,26 +36,59 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
 
       for (let index = 0; index < columns * rows; index += 1) {
         const heart = document.createElement('span');
-        const row = Math.floor(index / columns);
-        const column = index % columns;
-        const rotation = (row * 7 + column * 11 + panelIndex * 13) % 17 - 8;
-        const horizontalJitter = ((row * 7 + column * 11 + panelIndex * 5) % 9 - 4) * 0.1;
-        const verticalJitter = ((row * 5 + column * 3 + panelIndex * 2) % 7 - 3) * 0.05;
-        const sizeScale = 0.9 + ((row * 3 + column * 2 + panelIndex) % 5) * 0.0875;
-        const rowOffset = row % 2 === 0 ? 0 : 0.5;
-        const targetY = ((rows - row - 0.5) / rows) * 100;
+        const sizeScale = randomBetween(0.82, 1.52);
+        const startRotation = randomBetween(-65, 65);
+        const landingRotation = Math.random() < 0.62
+          ? (Math.random() < 0.5 ? -1 : 1) * randomBetween(58, 112)
+          : randomBetween(-28, 28);
+        const midRotation = startRotation + randomBetween(-35, 35);
+        const palette = heartPalettes[(index + Math.floor(Math.random() * heartPalettes.length) + panelIndex) % heartPalettes.length];
+        const horizontalDrift = randomBetween(-14, 14);
+        const animationDuration = randomBetween(0.95, 1.5);
 
         heart.className = 'page-transition__heart';
         heart.textContent = '♥';
-        heart.style.setProperty('--heart-x', `${((column + 0.5 + rowOffset) / columns) * 100 + horizontalJitter}%`);
-        heart.style.setProperty('--heart-y', `calc(${targetY}% + ${verticalJitter}vh)`);
         heart.style.setProperty('--heart-size', String(sizeScale));
-        heart.style.setProperty('--heart-delay', `${row * 0.55 + column * 0.04 + ((row + column) % 3) * 0.035}s`);
-        heart.style.setProperty('--heart-rotation', `${rotation}deg`);
+        heart.style.setProperty('--heart-squash-x', String(sizeScale * 1.08));
+        heart.style.setProperty('--heart-squash-y', String(sizeScale * 0.9));
+        heart.style.setProperty('--heart-stretch-x', String(sizeScale * 0.94));
+        heart.style.setProperty('--heart-stretch-y', String(sizeScale * 1.06));
+        heart.style.setProperty('--heart-start-rotation', `${startRotation}deg`);
+        heart.style.setProperty('--heart-mid-rotation', `${midRotation}deg`);
+        heart.style.setProperty('--heart-rotation', `${landingRotation}deg`);
+        heart.style.setProperty('--heart-bounce-rotation', `${landingRotation + randomBetween(-12, 12)}deg`);
+        heart.style.setProperty('--heart-drift-x', `${horizontalDrift}vw`);
+        heart.style.setProperty('--heart-mid-drift-x', `${horizontalDrift * 0.42}vw`);
+        heart.style.setProperty('--heart-duration', `${animationDuration}s`);
+        heart.style.setProperty('--heart-delay', `${randomBetween(0, 5.85)}s`);
+        heart.style.setProperty('--heart-highlight', palette[0]);
+        heart.style.setProperty('--heart-color', palette[1]);
+        heart.style.setProperty('--heart-shadow', palette[2]);
         hearts.append(heart);
       }
 
       panel.append(hearts);
+      const firstHeart = hearts.firstElementChild;
+      if (!firstHeart) return;
+
+      const fontSize = Number.parseFloat(window.getComputedStyle(firstHeart).fontSize);
+      const maxHeartHalfSize = fontSize * 1.52 * 0.7;
+      const horizontalInset = Math.min(49, (maxHeartHalfSize / panel.clientWidth) * 100);
+      const verticalInset = Math.min(49, (maxHeartHalfSize / panel.clientHeight) * 100);
+      const horizontalStart = panelIndex === 0 ? horizontalInset : 0;
+      const horizontalEnd = panelIndex === 0 ? 100 : 100 - horizontalInset;
+      const horizontalStep = (horizontalEnd - horizontalStart) / (columns - 1);
+      const verticalStep = (100 - verticalInset * 2) / (rows - 1);
+
+      for (let index = 0; index < columns * rows; index += 1) {
+        const row = Math.floor(index / columns);
+        const column = index % columns;
+        const targetX = Math.min(horizontalEnd, Math.max(horizontalStart, horizontalStart + column * horizontalStep + randomBetween(-horizontalStep * 0.2, horizontalStep * 0.2)));
+        const targetY = Math.min(100 - verticalInset, Math.max(verticalInset, 100 - verticalInset - row * verticalStep + randomBetween(-verticalStep * 0.2, verticalStep * 0.2)));
+        const heart = hearts.children[index] as HTMLElement;
+        heart.style.setProperty('--heart-x', `${targetX}%`);
+        heart.style.setProperty('--heart-y', `${targetY}%`);
+      }
     });
   };
 
@@ -305,20 +347,6 @@ bookButton?.addEventListener('click', () => {
   if (bookStatus) {
     bookStatus.textContent = `Page ${currentBookPage + 1} of ${bookPages.length}: ${bookPages[currentBookPage].textContent?.trim()}`;
   }
-});
-
-const teddyScene = document.querySelector<HTMLButtonElement>('[data-teddy-scene]');
-const teddyHint = document.querySelector<HTMLElement>('[data-teddy-hint]');
-const teddyStatus = document.querySelector<HTMLElement>('[data-teddy-status]');
-
-teddyScene?.addEventListener('click', () => {
-  if (teddyScene.getAttribute('aria-pressed') === 'true') return;
-
-  teddyScene.classList.add('teddy-scene--hugged');
-  teddyScene.setAttribute('aria-pressed', 'true');
-  teddyScene.setAttribute('aria-label', 'The gray teddy bear is happily cuddling with his friend');
-  if (teddyHint) teddyHint.textContent = 'A hug makes everything brighter';
-  if (teddyStatus) teddyStatus.textContent = 'His little friend ran over and hugged him. Now they are both glowing with happiness.';
 });
 
 const gift = document.querySelector<HTMLElement>('[data-gift]');
