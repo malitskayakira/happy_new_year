@@ -6,18 +6,122 @@ const currentPageName = typeof window === 'undefined' ? '' : window.location.pat
 
 if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(currentPageName)) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heartPanels = Array.from(pageTransition.querySelectorAll<HTMLElement>('[data-transition-panel]'));
+  const transitionPanels = Array.from(pageTransition.querySelectorAll<HTMLElement>('[data-transition-panel]'));
   let isTransitioning = false;
   let transitionType = '';
-  const heartPalettes = [
-    ['#ffe1e7', '#f27792', '#b72d51'],
-    ['#ffd6eb', '#ee67a6', '#a92365'],
-    ['#ffe1cf', '#f17b79', '#b83a48'],
-    ['#f5d8ff', '#c678d5', '#713979'],
-    ['#ffe3ef', '#ff9ebf', '#cd3b72'],
-    ['#ffd7dc', '#d84761', '#8f2038'],
-  ];
-  const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
+  const createChampagneScene = () => {
+    const scene = document.createElement('div');
+    scene.className = 'page-transition__scene';
+    scene.innerHTML = `
+      <svg class="champagne-scene" viewBox="0 0 800 700" role="img" aria-label="Два бокала шампанского чокаются">
+        <defs>
+          <linearGradient id="champagne-glass" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".58" />
+            <stop offset=".48" stop-color="#f9f4e5" stop-opacity=".12" />
+            <stop offset="1" stop-color="#b8833d" stop-opacity=".22" />
+          </linearGradient>
+          <linearGradient id="champagne-liquid" x1="0" x2=".8" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffeab0" stop-opacity=".83" />
+            <stop offset=".48" stop-color="#e8b64e" stop-opacity=".88" />
+            <stop offset="1" stop-color="#b87820" stop-opacity=".9" />
+          </linearGradient>
+          <linearGradient id="champagne-stem" x1="0" x2="1">
+            <stop stop-color="#fff" stop-opacity=".78" />
+            <stop offset=".5" stop-color="#d6bb8c" stop-opacity=".38" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".76" />
+          </linearGradient>
+          <clipPath id="champagne-left-clip"><path d="M82 124Q215 151 350 124C344 250 320 366 278 421Q252 456 216 460Q180 456 154 421C112 366 88 250 82 124Z" /></clipPath>
+          <clipPath id="champagne-right-clip"><path d="M718 124Q585 151 450 124C456 250 480 366 522 421Q548 456 584 460Q620 456 646 421C688 366 712 250 718 124Z" /></clipPath>
+        </defs>
+        <text class="champagne-scene__ding" x="400" y="72" text-anchor="middle">ДЗЫНЬ!</text>
+        <g class="champagne-scene__glass champagne-scene__glass--left">
+          <path class="champagne-scene__bowl" d="M82 124Q215 151 350 124C344 250 320 366 278 421Q252 456 216 460Q180 456 154 421C112 366 88 250 82 124Z" />
+          <path class="champagne-scene__liquid" clip-path="url(#champagne-left-clip)" d="M78 246Q220 272 355 239L342 470H90Z" />
+          <path class="champagne-scene__liquid-glint" d="M97 249Q210 270 337 245" />
+          <g class="champagne-scene__bubbles" clip-path="url(#champagne-left-clip)">
+            <circle class="champagne-scene__bubble" cx="155" cy="372" r="5" style="--bubble-delay:-.3s" />
+            <circle class="champagne-scene__bubble" cx="238" cy="345" r="4" style="--bubble-delay:-1.1s" />
+            <circle class="champagne-scene__bubble" cx="190" cy="302" r="3" style="--bubble-delay:-1.8s" />
+            <circle class="champagne-scene__bubble" cx="276" cy="392" r="5" style="--bubble-delay:-.8s" />
+            <circle class="champagne-scene__bubble" cx="295" cy="321" r="3" style="--bubble-delay:-1.5s" />
+            <circle class="champagne-scene__bubble" cx="128" cy="325" r="3" style="--bubble-delay:-2.1s" />
+          </g>
+          <path class="champagne-scene__rim" d="M82 124Q215 151 350 124" />
+          <path class="champagne-scene__outline" d="M82 124C88 250 112 366 154 421Q180 456 216 460Q252 456 278 421C320 366 344 250 350 124" />
+          <path class="champagne-scene__shine" d="M105 150Q112 276 155 365M123 154Q132 236 140 266M324 155Q316 230 303 276" />
+          <path class="champagne-scene__stem" d="M202 458Q216 464 230 458L238 594Q216 602 194 594Z" />
+          <path class="champagne-scene__base" d="M194 592Q216 606 238 592Q263 598 289 615Q302 625 284 630Q216 645 148 630Q130 625 143 615Q169 598 194 592Z" />
+          <path class="champagne-scene__shine" d="M208 469L211 587M159 620Q212 632 273 620" />
+          <path class="champagne-scene__leaf" d="M190 510Q146 470 130 487Q145 516 190 520Q153 522 145 548Q172 548 198 519Q180 546 190 562Q210 544 207 516Z" />
+          <path class="champagne-scene__leaf" d="M238 510Q279 467 295 486Q282 516 239 520Q278 522 285 548Q258 548 232 519Q250 546 240 562Q220 544 223 516Z" />
+          <path class="champagne-scene__bow" d="M214 515C185 480 156 487 170 507Q184 519 214 515Q246 481 263 499Q276 518 218 520Q193 550 171 556" />
+          <circle class="champagne-scene__berry" cx="165" cy="496" r="13" /><circle class="champagne-scene__berry" cx="259" cy="495" r="12" /><circle class="champagne-scene__berry" cx="214" cy="528" r="11" />
+        </g>
+        <g class="champagne-scene__glass champagne-scene__glass--right">
+          <path class="champagne-scene__bowl" d="M718 124Q585 151 450 124C456 250 480 366 522 421Q548 456 584 460Q620 456 646 421C688 366 712 250 718 124Z" />
+          <path class="champagne-scene__liquid" clip-path="url(#champagne-right-clip)" d="M445 239Q580 272 722 246L710 470H458Z" />
+          <path class="champagne-scene__liquid-glint" d="M463 245Q590 270 703 249" />
+          <g class="champagne-scene__bubbles" clip-path="url(#champagne-right-clip)">
+            <circle class="champagne-scene__bubble" cx="644" cy="370" r="5" style="--bubble-delay:-.7s" />
+            <circle class="champagne-scene__bubble" cx="561" cy="345" r="4" style="--bubble-delay:-1.4s" />
+            <circle class="champagne-scene__bubble" cx="610" cy="303" r="3" style="--bubble-delay:-.4s" />
+            <circle class="champagne-scene__bubble" cx="526" cy="391" r="5" style="--bubble-delay:-1.9s" />
+            <circle class="champagne-scene__bubble" cx="505" cy="320" r="3" style="--bubble-delay:-1s" />
+            <circle class="champagne-scene__bubble" cx="676" cy="326" r="3" style="--bubble-delay:-2.2s" />
+          </g>
+          <path class="champagne-scene__rim" d="M718 124Q585 151 450 124" />
+          <path class="champagne-scene__outline" d="M718 124C712 250 688 366 646 421Q620 456 584 460Q548 456 522 421C480 366 456 250 450 124" />
+          <path class="champagne-scene__shine" d="M695 150Q688 276 645 365M677 154Q668 236 660 266M476 155Q484 230 497 276" />
+          <path class="champagne-scene__stem" d="M570 458Q584 464 598 458L606 594Q584 602 562 594Z" />
+          <path class="champagne-scene__base" d="M562 592Q584 606 606 592Q631 598 657 615Q670 625 652 630Q584 645 516 630Q498 625 511 615Q537 598 562 592Z" />
+          <path class="champagne-scene__shine" d="M576 469L579 587M527 620Q580 632 641 620" />
+          <path class="champagne-scene__leaf" d="M558 510Q514 470 498 487Q513 516 558 520Q521 522 513 548Q540 548 566 519Q548 546 558 562Q578 544 575 516Z" />
+          <path class="champagne-scene__leaf" d="M606 510Q647 467 663 486Q650 516 607 520Q646 522 653 548Q626 548 600 519Q618 546 608 562Q588 544 591 516Z" />
+          <path class="champagne-scene__bow" d="M582 515C553 480 524 487 538 507Q552 519 582 515Q614 481 631 499Q644 518 586 520Q561 550 539 556" />
+          <circle class="champagne-scene__berry" cx="533" cy="496" r="13" /><circle class="champagne-scene__berry" cx="627" cy="495" r="12" /><circle class="champagne-scene__berry" cx="582" cy="528" r="11" />
+        </g>
+        <g class="champagne-scene__splash champagne-scene__splash--left">
+          <path d="M394 138Q371 107 346 111Q363 124 354 145Q341 126 320 132Q344 142 352 163Q368 146 394 138Z" />
+          <circle cx="340" cy="101" r="7" /><circle cx="322" cy="119" r="4" /><circle cx="370" cy="91" r="5" /><circle cx="354" cy="78" r="3" />
+        </g>
+        <g class="champagne-scene__splash champagne-scene__splash--right">
+          <path d="M406 138Q429 107 454 111Q437 124 446 145Q459 126 480 132Q456 142 448 163Q432 146 406 138Z" />
+          <circle cx="460" cy="101" r="7" /><circle cx="478" cy="119" r="4" /><circle cx="430" cy="91" r="5" /><circle cx="446" cy="78" r="3" />
+        </g>
+        <g class="champagne-scene__sparkles">
+          <path d="M400 102V127M388 114H412M392 106L408 122M408 106L392 122" />
+          <circle cx="384" cy="144" r="3" /><circle cx="416" cy="144" r="3" />
+        </g>
+      </svg>`;
+    pageTransition.append(scene);
+  };
+
+  const playChampagneChime = () => {
+    try {
+      const context = new window.AudioContext();
+      const startAt = context.currentTime + 1.05;
+      void context.resume().catch(() => undefined);
+
+      [[1318.51, 0.16], [1975.53, 0.08], [2637.02, 0.045]].forEach(([frequency, volume]) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(frequency, startAt);
+        oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, startAt + 0.72);
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.82);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + 0.85);
+      });
+
+      window.setTimeout(() => void context.close(), 2500);
+    } catch {
+      // The visual toast animation still works when browser audio is unavailable.
+    }
+  };
 
   try {
     transitionType = window.sessionStorage.getItem('snow-slide-transition') ?? '';
@@ -26,78 +130,10 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
     transitionType = '';
   }
 
-  const populateTransitionHearts = () => {
-    heartPanels.forEach((panel, panelIndex) => {
-      const hearts = document.createElement('div');
-      hearts.className = 'page-transition__hearts';
-
-      const columns = 6;
-      const rows = 12;
-
-      for (let index = 0; index < columns * rows; index += 1) {
-        const heart = document.createElement('span');
-        const sizeScale = randomBetween(0.82, 1.52);
-        const startRotation = randomBetween(-65, 65);
-        const landingRotation = Math.random() < 0.62
-          ? (Math.random() < 0.5 ? -1 : 1) * randomBetween(58, 112)
-          : randomBetween(-28, 28);
-        const midRotation = startRotation + randomBetween(-35, 35);
-        const palette = heartPalettes[(index + Math.floor(Math.random() * heartPalettes.length) + panelIndex) % heartPalettes.length];
-        const horizontalDrift = randomBetween(-14, 14);
-        const animationDuration = randomBetween(0.95, 1.5);
-
-        heart.className = 'page-transition__heart';
-        heart.textContent = '♥';
-        heart.style.setProperty('--heart-size', String(sizeScale));
-        heart.style.setProperty('--heart-squash-x', String(sizeScale * 1.08));
-        heart.style.setProperty('--heart-squash-y', String(sizeScale * 0.9));
-        heart.style.setProperty('--heart-stretch-x', String(sizeScale * 0.94));
-        heart.style.setProperty('--heart-stretch-y', String(sizeScale * 1.06));
-        heart.style.setProperty('--heart-start-rotation', `${startRotation}deg`);
-        heart.style.setProperty('--heart-mid-rotation', `${midRotation}deg`);
-        heart.style.setProperty('--heart-rotation', `${landingRotation}deg`);
-        heart.style.setProperty('--heart-bounce-rotation', `${landingRotation + randomBetween(-12, 12)}deg`);
-        heart.style.setProperty('--heart-drift-x', `${horizontalDrift}vw`);
-        heart.style.setProperty('--heart-mid-drift-x', `${horizontalDrift * 0.42}vw`);
-        heart.style.setProperty('--heart-duration', `${animationDuration}s`);
-        heart.style.setProperty('--heart-delay', `${randomBetween(0, 5.85)}s`);
-        heart.style.setProperty('--heart-twinkle-delay', `${randomBetween(0, 2.8)}s`);
-        heart.style.setProperty('--heart-highlight', palette[0]);
-        heart.style.setProperty('--heart-color', palette[1]);
-        heart.style.setProperty('--heart-shadow', palette[2]);
-        hearts.append(heart);
-      }
-
-      panel.append(hearts);
-      const firstHeart = hearts.firstElementChild;
-      if (!firstHeart) return;
-
-      const fontSize = Number.parseFloat(window.getComputedStyle(firstHeart).fontSize);
-      const maxHeartHalfSize = fontSize * 1.52 * 0.54;
-      const horizontalInset = Math.min(49, (maxHeartHalfSize / panel.clientWidth) * 100);
-      const verticalInset = Math.min(49, (maxHeartHalfSize / panel.clientHeight) * 100);
-      const horizontalStart = panelIndex === 0 ? horizontalInset : 0;
-      const horizontalEnd = panelIndex === 0 ? 100 : 100 - horizontalInset;
-      const horizontalStep = (horizontalEnd - horizontalStart) / (columns - 1);
-      const verticalStep = (100 - verticalInset * 2) / (rows - 1);
-
-      for (let index = 0; index < columns * rows; index += 1) {
-        const row = Math.floor(index / columns);
-        const column = index % columns;
-        const targetX = Math.min(horizontalEnd, Math.max(horizontalStart, horizontalStart + column * horizontalStep + randomBetween(-horizontalStep * 0.2, horizontalStep * 0.2)));
-        const targetY = Math.min(100 - verticalInset, Math.max(verticalInset, 100 - verticalInset - row * verticalStep + randomBetween(-verticalStep * 0.2, verticalStep * 0.2)));
-        const heart = hearts.children[index] as HTMLElement;
-        heart.style.setProperty('--heart-x', `${targetX}%`);
-        heart.style.setProperty('--heart-y', `${targetY}%`);
-      }
-    });
-  };
-
   if (transitionType && !reducedMotion) {
-    if (transitionType === 'hearts' && currentPageName === 'wishes.html' && heartPanels.length === 2) {
-      populateTransitionHearts();
-      pageTransition.classList.add('page-transition--hearts-entering');
-      window.setTimeout(() => pageTransition.classList.remove('page-transition--hearts-entering'), 1450);
+    if (transitionType === 'champagne' && currentPageName === 'wishes.html' && transitionPanels.length === 2) {
+      pageTransition.classList.add('page-transition--champagne-entering');
+      window.setTimeout(() => pageTransition.classList.remove('page-transition--champagne-entering'), 1050);
     } else if (transitionType === 'entering') {
       pageTransition.classList.add('page-snow-transition--entering');
     }
@@ -112,14 +148,14 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
     const destination = new URL(link.href, window.location.href);
     const destinationName = destination.pathname.split('/').pop() ?? '';
     if (destination.origin !== window.location.origin || !slidePageNames.has(destinationName) || destination.pathname === window.location.pathname) return;
-    const useHeartTransition = currentPageName === 'greeting.html' && destinationName === 'wishes.html' && heartPanels.length === 2;
+    const useChampagneTransition = currentPageName === 'greeting.html' && destinationName === 'wishes.html' && transitionPanels.length === 2;
 
     event.preventDefault();
     if (isTransitioning) return;
     isTransitioning = true;
 
     try {
-      window.sessionStorage.setItem('snow-slide-transition', useHeartTransition ? 'hearts' : 'entering');
+      window.sessionStorage.setItem('snow-slide-transition', useChampagneTransition ? 'champagne' : 'entering');
     } catch {
       // Continue with the exit transition when session storage is unavailable.
     }
@@ -129,10 +165,11 @@ if (typeof window !== 'undefined' && pageTransition && slidePageNames.has(curren
       return;
     }
 
-    if (useHeartTransition) {
-      populateTransitionHearts();
-      pageTransition.classList.add('page-transition--hearts-leaving');
-      window.setTimeout(() => window.location.assign(destination.href), 8000);
+    if (useChampagneTransition) {
+      createChampagneScene();
+      playChampagneChime();
+      pageTransition.classList.add('page-transition--champagne-leaving');
+      window.setTimeout(() => window.location.assign(destination.href), 4100);
       return;
     }
 

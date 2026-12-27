@@ -154,23 +154,47 @@ body[data-page='home'] .winter-landscape { display: none; }
 .page-snow-transition::after { position: absolute; right: -8%; bottom: -16%; left: -8%; height: 34%; border-radius: 50% 50% 0 0 / 20% 20% 0 0; background: linear-gradient(180deg, #fff 0%, #eef4ff 100%); box-shadow: 0 -18px 34px rgb(255 255 255 / 82%); content: ''; }
 .page-snow-transition--leaving { visibility: visible; animation: page-snow-fall .85s cubic-bezier(.2, .75, .2, 1) forwards; }
 .page-snow-transition--entering { visibility: visible; animation: page-snow-sweep-away 1s cubic-bezier(.55, .05, .75, .4) .2s forwards; }
-.page-transition--hearts-leaving, .page-transition--hearts-entering { visibility: visible; transform: none; background: transparent; }
-.page-transition--hearts-leaving::before, .page-transition--hearts-leaving::after,
-.page-transition--hearts-entering::before, .page-transition--hearts-entering::after { display: none; }
-.page-transition__panel { position: absolute; top: 0; width: 50.5%; height: 100%; overflow: visible; background: #fff; }
+.page-transition--champagne-leaving, .page-transition--champagne-entering { visibility: visible; transform: none; background: transparent; }
+.page-transition--champagne-leaving::before, .page-transition--champagne-leaving::after,
+.page-transition--champagne-entering::before, .page-transition--champagne-entering::after { display: none; }
+.page-transition__panel { position: absolute; z-index: 1; top: 0; width: 50.5%; height: 100%; overflow: visible; background: #fff; }
 .page-transition__panel--left { left: 0; }
 .page-transition__panel--right { right: 0; }
-.page-transition--hearts-leaving .page-transition__panel { animation: page-transition-white-appear 1.2s ease-out both; }
-.page-transition__hearts { display: contents; }
-.page-transition__heart { --heart-x: 50%; --heart-y: 50%; --heart-size: 1; --heart-start-rotation: 0deg; --heart-mid-rotation: 0deg; --heart-rotation: 0deg; --heart-bounce-rotation: 0deg; --heart-drift-x: 0vw; --heart-mid-drift-x: 0vw; --heart-duration: 1.2s; --heart-delay: 0s; --heart-twinkle-delay: 0s; --heart-highlight: #ffe1e7; --heart-color: #f27792; --heart-shadow: #b72d51; --heart-squash-x: 1; --heart-squash-y: .9; --heart-stretch-x: .94; --heart-stretch-y: 1.06; position: absolute; top: var(--heart-y); left: var(--heart-x); display: block; color: transparent; font-size: min(max(80px, 18vw, 18vh), 20vw, 22vh); font-weight: 700; line-height: 1; opacity: 0; translate: -50% -50%; scale: var(--heart-size); transform: translate3d(0, -112vh, 0) rotate(var(--heart-start-rotation)); background: radial-gradient(ellipse at 31% 22%, rgb(255 255 255 / 88%) 0%, rgb(255 255 255 / 32%) 13%, transparent 32%), radial-gradient(ellipse at 34% 24%, var(--heart-highlight) 0%, var(--heart-color) 48%, var(--heart-shadow) 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 -2px 3px rgb(255 255 255 / 70%), 0 0 5px color-mix(in srgb, var(--heart-highlight) 58%, transparent), 0 6px 9px rgb(93 11 35 / 34%); filter: blur(.3px); }
-.page-transition__heart::after { position: absolute; inset: 0; display: block; color: transparent; background: linear-gradient(118deg, transparent 28%, rgb(255 255 255 / 92%) 39%, rgb(255 255 255 / 22%) 45%, transparent 54%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; content: '♥'; opacity: 0; pointer-events: none; animation: page-transition-heart-glint 3.2s ease-in-out var(--heart-twinkle-delay) infinite; }
-.page-transition--hearts-leaving .page-transition__heart { animation: page-transition-heart-fall var(--heart-duration) cubic-bezier(.15, .72, .2, 1) var(--heart-delay) both; }
-.page-transition--hearts-entering .page-transition__heart { opacity: 1; transform: rotate(var(--heart-rotation)); scale: var(--heart-size); }
-.page-transition--hearts-entering .page-transition__panel--left { animation: page-transition-open-left 1.2s cubic-bezier(.2, .75, .2, 1) forwards; }
-.page-transition--hearts-entering .page-transition__panel--right { animation: page-transition-open-right 1.2s cubic-bezier(.2, .75, .2, 1) forwards; }
+.page-transition--champagne-leaving .page-transition__panel { animation: page-transition-white-appear .45s ease-out both; }
+.page-transition__scene { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.champagne-scene { display: block; width: min(88vw, 760px); max-height: 88vh; overflow: visible; }
+.champagne-scene__bowl { fill: url(#champagne-glass); stroke: #8c6742; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+.champagne-scene__liquid { fill: url(#champagne-liquid); }
+.champagne-scene__liquid-glint { fill: none; stroke: rgb(255 247 214 / 82%); stroke-linecap: round; stroke-width: 5; }
+.champagne-scene__outline, .champagne-scene__rim { fill: none; stroke: #805d3c; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+.champagne-scene__rim { stroke: #a17b51; stroke-width: 6; }
+.champagne-scene__shine { fill: none; stroke: rgb(255 255 255 / 82%); stroke-linecap: round; stroke-width: 5; }
+.champagne-scene__stem, .champagne-scene__base { fill: url(#champagne-stem); stroke: #a17b51; stroke-linejoin: round; stroke-width: 2; }
+.champagne-scene__leaf { fill: #627b45; stroke: #415b37; stroke-linejoin: round; stroke-width: 3; }
+.champagne-scene__bow { fill: none; stroke: #a5773b; stroke-linecap: round; stroke-linejoin: round; stroke-width: 8; }
+.champagne-scene__berry { fill: #c32b3c; stroke: #8b1c2a; stroke-width: 3; }
+.champagne-scene__bubbles { fill: rgb(255 255 255 / 90%); stroke: rgb(255 247 214 / 92%); stroke-width: 1.5; }
+.champagne-scene__bubble { --bubble-delay: 0s; opacity: .8; animation: champagne-bubble 2.4s ease-in-out var(--bubble-delay) infinite; transform-box: fill-box; transform-origin: center; }
+.champagne-scene__ding { fill: #b17a24; stroke: #fff8e9; stroke-width: 2px; paint-order: stroke; font-family: 'Playfair Display', Georgia, serif; font-size: 38px; font-style: italic; font-weight: 600; opacity: 0; filter: drop-shadow(0 3px 4px rgb(148 97 25 / 25%)); }
+.champagne-scene__splash { fill: #e5ae43; stroke: #fff2c3; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.champagne-scene__sparkles { fill: #f0bf56; stroke: #d29a31; stroke-linecap: round; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.page-transition--champagne-leaving .page-transition__scene { animation: champagne-scene-fade 4.1s linear both; }
+.page-transition--champagne-leaving .champagne-scene__glass { transform-box: fill-box; transform-origin: center; }
+.page-transition--champagne-leaving .champagne-scene__glass--left { animation: champagne-toast-left 1.42s cubic-bezier(.2, .8, .2, 1) .12s both; }
+.page-transition--champagne-leaving .champagne-scene__glass--right { animation: champagne-toast-right 1.42s cubic-bezier(.2, .8, .2, 1) .12s both; }
+.page-transition--champagne-leaving .champagne-scene__ding { animation: champagne-ding .7s cubic-bezier(.18, .8, .25, 1.35) 1.04s both; }
+.page-transition--champagne-leaving .champagne-scene__splash { animation: champagne-splash .9s cubic-bezier(.2, .75, .2, 1) 1.08s both; }
+.page-transition--champagne-leaving .champagne-scene__sparkles { animation: champagne-sparkle .7s ease-out 1.08s both; }
+.page-transition--champagne-entering .page-transition__panel--left { animation: page-transition-open-left .9s cubic-bezier(.2, .75, .2, 1) forwards; }
+.page-transition--champagne-entering .page-transition__panel--right { animation: page-transition-open-right .9s cubic-bezier(.2, .75, .2, 1) forwards; }
 @keyframes page-transition-white-appear { from { opacity: 0; } to { opacity: 1; } }
-@keyframes page-transition-heart-fall { 0% { opacity: 0; transform: translate3d(var(--heart-drift-x), -112vh, 0) rotate(var(--heart-start-rotation)); scale: var(--heart-size); } 48% { opacity: 1; transform: translate3d(var(--heart-mid-drift-x), -9vh, 0) rotate(var(--heart-mid-rotation)); scale: var(--heart-stretch-x) var(--heart-stretch-y); } 64% { transform: translate3d(0, 1.3vh, 0) rotate(var(--heart-rotation)); scale: var(--heart-squash-x) var(--heart-squash-y); } 75% { transform: translate3d(0, -1.2vh, 0) rotate(var(--heart-bounce-rotation)); scale: var(--heart-stretch-x) var(--heart-stretch-y); } 86% { transform: translate3d(0, .55vh, 0) rotate(var(--heart-rotation)); scale: var(--heart-squash-x) var(--heart-squash-y); } 94% { transform: translate3d(0, -.25vh, 0) rotate(var(--heart-bounce-rotation)); scale: var(--heart-stretch-x) var(--heart-stretch-y); } to { opacity: 1; transform: rotate(var(--heart-rotation)); scale: var(--heart-size); } }
-@keyframes page-transition-heart-glint { 0%, 65%, 100% { opacity: 0; } 74% { opacity: .4; } 80% { opacity: .16; } 88% { opacity: .5; } }
+@keyframes champagne-scene-fade { 0% { opacity: 0; transform: scale(.97); } 8%, 86% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.015); } }
+@keyframes champagne-toast-left { 0% { opacity: 0; transform: translate(-24px, 12px) rotate(-5deg); } 16% { opacity: 1; } 64% { transform: translate(60px, -1px) rotate(3deg); } 76% { transform: translate(54px, 2px) rotate(-1deg); } 100% { opacity: 1; transform: translate(56px, 0) rotate(0); } }
+@keyframes champagne-toast-right { 0% { opacity: 0; transform: translate(24px, 12px) rotate(5deg); } 16% { opacity: 1; } 64% { transform: translate(-60px, -1px) rotate(-3deg); } 76% { transform: translate(-54px, 2px) rotate(1deg); } 100% { opacity: 1; transform: translate(-56px, 0) rotate(0); } }
+@keyframes champagne-bubble { 0%, 100% { opacity: .22; transform: translateY(8px) scale(.8); } 45% { opacity: 1; transform: translateY(-13px) scale(1.08); } }
+@keyframes champagne-ding { 0% { opacity: 0; transform: translateY(12px) scale(.5) rotate(-8deg); } 65% { opacity: 1; transform: translateY(-3px) scale(1.12) rotate(2deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+@keyframes champagne-splash { 0% { opacity: 0; transform: translateY(8px) scale(.3); } 25% { opacity: 1; transform: translateY(-7px) scale(1); } 100% { opacity: 0; transform: translateY(-27px) scale(.84); } }
+@keyframes champagne-sparkle { 0%, 100% { opacity: 0; transform: scale(.35) rotate(-15deg); } 28%, 72% { opacity: 1; transform: scale(1) rotate(0); } }
 @keyframes page-transition-open-left { to { transform: translateX(-105%); } }
 @keyframes page-transition-open-right { to { transform: translateX(105%); } }
 
@@ -540,7 +564,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 }
 
 @media (max-width: 760px) {
-  .page-transition__heart { font-size: min(max(84px, 20vw, 10vh), 24vw, 15vh); }
+  .champagne-scene { width: min(96vw, 620px); max-height: 82vh; }
   .site-shell { width: min(100% - 44px, 600px); }
   .site-header { min-height: 82px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 11px; }
   .wordmark { font-size: 12px; }
