@@ -502,19 +502,19 @@
                 <div class="gift__vinyl-scene">
                   <div class="gift__record-shelf" data-record-shelf role="group" aria-label="Three Nutcracker records">
                     <article class="gift__record-card">
-                      <button class="gift__record gift__record--pas" type="button" data-music-track data-track-title="No. 14a · Pas de deux: Andante maestoso" data-track-src="/audio/nutcracker-record-1.mp3" aria-label="Move No. 14a, Pas de deux, to the turntable" aria-pressed="false">
+                      <button class="gift__record gift__record--pas" type="button" data-music-track data-track-title="No. 14a · Pas de deux: Andante maestoso" data-track-src="%BASE_URL%audio/nutcracker-record-1.mp3" aria-label="Move No. 14a, Pas de deux, to the turntable" aria-pressed="false">
                         <span class="gift__record-label" aria-hidden="true"><strong>14a</strong><small>PAS DE DEUX</small></span>
                       </button>
                       <span class="gift__record-caption">No. 14a · Pas de deux</span>
                     </article>
                     <article class="gift__record-card">
-                      <button class="gift__record gift__record--trepak" type="button" data-music-track data-track-title="No. 12d · Trepak (Russian Dance)" data-track-src="/audio/nutcracker-record-2.mp3" aria-label="Move No. 12d, Trepak, to the turntable" aria-pressed="false">
+                      <button class="gift__record gift__record--trepak" type="button" data-music-track data-track-title="No. 12d · Trepak (Russian Dance)" data-track-src="%BASE_URL%audio/nutcracker-record-2.mp3" aria-label="Move No. 12d, Trepak, to the turntable" aria-pressed="false">
                         <span class="gift__record-label" aria-hidden="true"><strong>12d</strong><small>TREPAK</small></span>
                       </button>
                       <span class="gift__record-caption">No. 12d · Trepak</span>
                     </article>
                     <article class="gift__record-card">
-                      <button class="gift__record gift__record--waltz" type="button" data-music-track data-track-title="No. 13 · Waltz of the Flowers" data-track-src="/audio/nutcracker-record-3.mp3" aria-label="Move No. 13, Waltz of the Flowers, to the turntable" aria-pressed="false">
+                      <button class="gift__record gift__record--waltz" type="button" data-music-track data-track-title="No. 13 · Waltz of the Flowers" data-track-src="%BASE_URL%audio/nutcracker-record-3.mp3" aria-label="Move No. 13, Waltz of the Flowers, to the turntable" aria-pressed="false">
                         <span class="gift__record-label" aria-hidden="true"><strong>13</strong><small>WALTZ</small></span>
                       </button>
                       <span class="gift__record-caption">No. 13 · Waltz of the Flowers</span>
@@ -544,7 +544,7 @@
                     <span data-music-time>0:00 / 0:00</span>
                   </div>
                 </div>
-                <audio data-music-audio preload="none"></audio>
+                <audio class="gift__native-audio" data-music-audio controls preload="metadata" aria-label="Play selected Nutcracker recording"></audio>
                 <p class="gift__music-status" data-music-status aria-live="polite">Place a record on the turntable, then press play.</p>
               </div>
             </div>
