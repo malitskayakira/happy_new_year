@@ -318,7 +318,11 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
     winterMessageText.textContent = fullMessage.slice(0, characterIndex + 1);
 
     if (characterIndex + 1 < fullMessage.length) {
-      window.setTimeout(() => typeMessage(characterIndex + 1), 22);
+      const character = fullMessage.charAt(characterIndex);
+      const nextCharacter = fullMessage.charAt(characterIndex + 1);
+      const isSentenceEnding = /[.!?]/.test(character) && !/[.!?]/.test(nextCharacter);
+      const typingDelay = character === '\n' ? 260 : isSentenceEnding ? 150 : character === ',' ? 70 : 32;
+      window.setTimeout(() => typeMessage(characterIndex + 1), typingDelay);
       return;
     }
 
