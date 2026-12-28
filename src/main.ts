@@ -694,7 +694,7 @@ const resetGiftSurprise = () => {
   }
   if (giftLottery) {
     giftLottery.hidden = true;
-    giftLottery.classList.remove('gift__lottery--vanishing');
+    giftLottery.classList.remove('gift__lottery--vanishing', 'gift__lottery--gum-revealed');
   }
   if (giftTicketArrows) giftTicketArrows.hidden = true;
   if (giftFinale) giftFinale.hidden = true;
@@ -858,6 +858,7 @@ lotteryAttempts.forEach((attempt, index) => {
     const label = attempt.querySelector<HTMLElement>('[data-lottery-attempt-label]');
     const isMusicPrize = index === 1;
     const isGumPrize = index === 2;
+    giftLottery?.classList.toggle('gift__lottery--gum-revealed', isGumPrize);
     if (label) label.textContent = isGumPrize ? 'Bag revealed!' : isMusicPrize ? 'Music!' : 'You won!';
     attempt.setAttribute('aria-label', isGumPrize ? 'Love Is gum bag revealed; tap it to draw a random gum' : isMusicPrize ? 'Music prize selected' : 'Chocolate prize selected');
     lotteryAttempts.forEach((otherAttempt) => { otherAttempt.disabled = true; });

@@ -18,6 +18,9 @@
 
 * { box-sizing: border-box; }
 
+.corner-garlands { position: fixed; z-index: 20; inset: 0; overflow: hidden; pointer-events: none; }
+.corner-garlands__strings { display: block; width: 100%; height: 100%; opacity: .7; filter: drop-shadow(0 0 5px rgb(232 241 255 / 38%)); animation: corner-garland-shimmer 3.4s ease-in-out infinite alternate; }
+
 html { min-width: 320px; min-height: 100%; }
 
 body {
@@ -395,7 +398,13 @@ body[data-page='wishes'] .next-page-link:not(.next-page-link--back):hover span:l
 .gift__ticket-arrow { width: 38px; height: 30px; overflow: visible; fill: none; stroke: #ffe2a0; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgb(255 224 160 / 92%)) drop-shadow(0 0 12px rgb(255 190 82 / 72%)); animation: gift-ticket-point .8s ease-in-out infinite alternate; }
 .gift__ticket-arrow:nth-child(2) { animation-delay: .16s; }
 .gift__ticket-arrow:nth-child(3) { animation-delay: .32s; }
-.gift__lottery { position: relative; z-index: 1; margin: 16px auto 50%; border: 1px solid rgb(233 199 119 / 74%); border-radius: 12px; padding: 16px; background: #f5e8ca; box-shadow: inset 0 0 0 4px rgb(255 255 255 / 36%), 0 12px 24px rgb(0 0 0 / 28%), 0 0 28px rgb(255 221 143 / 62%), 0 0 64px rgb(255 205 102 / 30%); color: #56371f; transform: scale(1.5); transform-origin: top center; }
+.gift__lottery { position: relative; z-index: 1; margin: 16px auto 50%; border: 1px solid rgb(233 199 119 / 74%); border-radius: 12px; padding: 16px; background: #f5e8ca; box-shadow: inset 0 0 0 4px rgb(255 255 255 / 36%), 0 12px 24px rgb(0 0 0 / 28%), 0 0 28px rgb(255 221 143 / 62%), 0 0 64px rgb(255 205 102 / 30%); color: #56371f; transform: scale(1.5); transform-origin: top center; transition: background .4s ease, border-color .4s ease, box-shadow .4s ease, color .4s ease; }
+.gift__lottery--gum-revealed { border-color: #e85b74; background: linear-gradient(135deg, #fff0f2, #f8c3ce 52%, #e99aaa); box-shadow: inset 0 0 0 4px rgb(255 255 255 / 48%), 0 12px 24px rgb(0 0 0 / 28%), 0 0 30px rgb(255 117 143 / 72%), 0 0 64px rgb(224 45 76 / 46%); color: #782536; }
+.gift__lottery.gift__lottery--gum-revealed .gift__lottery-title { color: #8d1d39; }
+.gift__lottery--gum-revealed .gift__lottery-note { color: #873b4b !important; }
+.gift__lottery--gum-revealed .gift__lottery-stars span { color: #a62245; text-shadow: 0 0 5px #ffedf0, 0 0 12px rgb(186 37 74 / 78%); }
+.gift__lottery--gum-revealed .gift__lottery-attempt:disabled { border-color: #b73d58; background: linear-gradient(145deg, #f7a9b8, #d95570); box-shadow: inset 0 1px rgb(255 255 255 / 68%), 0 3px 0 #9c2c48; color: #fff8f8; }
+.gift__lottery--gum-revealed .gift__gum-draw-panel { border-color: rgb(191 54 81 / 52%); background: rgb(255 238 241 / 78%); }
 .gift__lottery > :not(.gift__lottery-stars) { position: relative; z-index: 1; }
 .gift__lottery-stars { position: absolute; z-index: 0; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .gift__lottery-stars span { position: absolute; display: block; color: #0b1425; font-size: 13px; line-height: 1; text-shadow: 0 0 4px #183052, 0 0 9px rgb(24 48 82 / 78%); opacity: .46; animation: gift-lottery-star-twinkle 1.4s ease-in-out infinite alternate; }
@@ -563,6 +572,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 }
 
 @keyframes snowfall { to { transform: translateY(100vh); } }
+@keyframes corner-garland-shimmer { from { opacity: .56; filter: drop-shadow(0 0 3px rgb(222 233 255 / 28%)); } to { opacity: .76; filter: drop-shadow(0 0 6px rgb(247 250 255 / 56%)); } }
 @keyframes hero-wishes-star { from { opacity: .5; transform: scale(.78) rotate(-16deg); } to { opacity: 1; transform: scale(1.18) rotate(16deg); } }
 @keyframes hero-wishes-arrow { from { transform: translate(0, 1px) scale(.92); } to { transform: translate(3px, -3px) scale(1.1); } }
 @keyframes next-page-arrow { from { transform: translateX(-3px); } to { transform: translateX(6px); } }
@@ -937,6 +947,7 @@ body[data-page='home'] .site-shell { animation: greeting-page-arrive 1.4s cubic-
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .corner-garlands__strings { animation: none; opacity: .68; }
   .password-starfall__meteor { animation: none; opacity: .48; transform: rotate(35deg); }
   .entry-card__star { animation: none; }
   .winter-countdown__nebula, .winter-countdown__vortex, .winter-countdown__snow::before, .winter-countdown__snow::after { animation: none; }
