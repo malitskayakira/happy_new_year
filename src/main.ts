@@ -321,7 +321,7 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
       const character = fullMessage.charAt(characterIndex);
       const nextCharacter = fullMessage.charAt(characterIndex + 1);
       const isSentenceEnding = /[.!?]/.test(character) && !/[.!?]/.test(nextCharacter);
-      const typingDelay = character === '\n' ? 260 : isSentenceEnding ? 150 : character === ',' ? 70 : 32;
+      const typingDelay = character === '\n' ? 320 : isSentenceEnding ? 190 : character === ',' ? 90 : 40;
       window.setTimeout(() => typeMessage(characterIndex + 1), typingDelay);
       return;
     }
