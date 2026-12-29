@@ -385,12 +385,12 @@ const yearWishMessages = [
   'For every feeling to bring you warmth, not stress.',
   'Purchases that fit you perfectly and make you happy for a long time.',
   "The feeling that your interests matter, even if people around you don't fully get them.",
-  'Beautiful sunsets that you actually have time to stop and notice.',
+  'Situations that make you even more experienced, sharper, and stronger.',
   'New places that become your favorites.',
   'Awesome trips, walks, and spontaneous hangouts.',
   'For your skin, hair, and overall well-being to be on point with minimal effort.',
-  'Great ideas on how to bring your plans and visions to life.',
-  "The feeling that your interests matter, even if people around you don't fully get them.",
+  'Never settle for "good enough" when you can make it top-notch.',
+  'A keen instinct  for people -- the ability to see at once with whom you are headed in the same direction, and with whom you are not',
   'Little pleasant surprises just because, for no reason at all.',
   'For your morning alarm to make you smile, not want to fly off to Mars.',
   'Finding a craft or skill you genuinely want to get really good at.',
@@ -1057,6 +1057,7 @@ const treeGarlandPaths = [
   'M147 222Q240 269 333 222',
   'M123 294Q240 344 357 294',
   'M103 358Q240 407 377 358',
+  'M98 366Q240 414 382 366',
 ];
 const treeRainbowColors = ['#f3c75e', '#e65d64', '#82cde0', '#a8d58d', '#ef9cb3'];
 const keyboardTreePositions = [
@@ -1100,13 +1101,13 @@ const addTreeGarland = (color: string, isRainbow: boolean) => {
   wire.setAttribute('stroke', color);
   garland.append(wire);
 
-  const firstX = [185, 164, 144, 126][treeGarlandCount] ?? 144;
-  const lastX = [295, 316, 336, 354][treeGarlandCount] ?? 336;
-  const startY = [157, 229, 301, 365][treeGarlandCount] ?? 301;
+  const firstX = [185, 164, 144, 126, 98][treeGarlandCount] ?? 144;
+  const lastX = [295, 316, 336, 354, 382][treeGarlandCount] ?? 336;
+  const startY = [157, 229, 301, 365, 366][treeGarlandCount] ?? 301;
   for (let lightIndex = 0; lightIndex < 7; lightIndex += 1) {
     const progress = (lightIndex + 1) / 8;
     const x = firstX + (lastX - firstX) * progress;
-    const curveDepth = [34, 41, 44, 49][treeGarlandCount] ?? 44;
+    const curveDepth = [34, 41, 44, 49, 48][treeGarlandCount] ?? 44;
     const y = startY + curveDepth * 4 * progress * (1 - progress);
     const light = createTreeSvgElement('circle');
     light.classList.add('tree-studio__garland-light');
@@ -1150,32 +1151,53 @@ const addTreeOrnament = (type: string, color: string, x: number, y: number) => {
     shine.setAttribute('opacity', '.78');
     ornament.append(cap, ball, shine);
   } else if (type === 'snowflake') {
-    const snowflake = createTreeSvgElement('text');
-    snowflake.textContent = '✦';
-    snowflake.setAttribute('x', '0');
-    snowflake.setAttribute('y', '8');
-    snowflake.setAttribute('fill', color);
-    snowflake.setAttribute('font-size', '25');
-    snowflake.setAttribute('text-anchor', 'middle');
-    snowflake.setAttribute('font-family', 'serif');
+    const snowflake = createTreeSvgElement('g');
+    snowflake.setAttribute('fill', 'none');
+    snowflake.setAttribute('stroke', color);
+    snowflake.setAttribute('stroke-width', '1.8');
+    snowflake.setAttribute('stroke-linecap', 'round');
+    for (let arm = 0; arm < 3; arm += 1) {
+      const branch = createTreeSvgElement('path');
+      branch.setAttribute('d', 'M0 -12V12M0 -7l-3 -3M0 -7l3 -3M0 7l-3 3M0 7l3 3');
+      branch.setAttribute('transform', `rotate(${arm * 60})`);
+      snowflake.append(branch);
+    }
+    const center = createTreeSvgElement('circle');
+    center.setAttribute('r', '1.5');
+    center.setAttribute('fill', color);
+    center.setAttribute('stroke', 'none');
+    snowflake.append(center);
     ornament.append(snowflake);
   } else if (type === 'bell') {
     const bellLoop = createTreeSvgElement('path');
-    bellLoop.setAttribute('d', 'M-3 -12Q-3 -18 0 -18Q3 -18 3 -12');
+    bellLoop.setAttribute('d', 'M-3 -11V-14a3 3 0 0 1 6 0v3');
     bellLoop.setAttribute('fill', 'none');
     bellLoop.setAttribute('stroke', '#fff0c8');
     bellLoop.setAttribute('stroke-width', '2');
     const bell = createTreeSvgElement('path');
-    bell.setAttribute('d', 'M-7 -10Q-9 -2 -12 5Q-14 8 -10 8H10Q14 8 12 5Q9 -2 7 -10Z');
+    bell.setAttribute('d', 'M-7 -10C-7 -6 -9 -2 -9 3Q-9 5 -12 8Q-13 10 -10 10H10Q13 10 12 8Q9 5 9 3C9 -2 7 -6 7 -10Z');
     bell.setAttribute('fill', color);
     bell.setAttribute('stroke', '#fff0c8');
     bell.setAttribute('stroke-width', '1.3');
+    bell.setAttribute('stroke-linejoin', 'round');
+    const bellHighlight = createTreeSvgElement('path');
+    bellHighlight.setAttribute('d', 'M-4 -7C-5 -4 -5 0 -5 2');
+    bellHighlight.setAttribute('fill', 'none');
+    bellHighlight.setAttribute('stroke', '#fff8df');
+    bellHighlight.setAttribute('stroke-opacity', '.8');
+    bellHighlight.setAttribute('stroke-linecap', 'round');
+    bellHighlight.setAttribute('stroke-width', '1.5');
+    const bellBand = createTreeSvgElement('path');
+    bellBand.setAttribute('d', 'M-11 7Q0 10 11 7');
+    bellBand.setAttribute('fill', 'none');
+    bellBand.setAttribute('stroke', '#fff0c8');
+    bellBand.setAttribute('stroke-width', '1.2');
     const clapper = createTreeSvgElement('circle');
     clapper.setAttribute('cx', '0');
-    clapper.setAttribute('cy', '10');
+    clapper.setAttribute('cy', '12');
     clapper.setAttribute('r', '2.5');
     clapper.setAttribute('fill', '#fff0c8');
-    ornament.append(bellLoop, bell, clapper);
+    ornament.append(bellLoop, bell, bellHighlight, bellBand, clapper);
   } else if (type === 'candy') {
     const canePath = 'M-7 11V-3A7 7 0 0 1 7 -3V-5';
     const caneBase = createTreeSvgElement('path');
@@ -1228,7 +1250,7 @@ treeDecorationOptions.forEach((option) => {
       if (treeDecorationStatus) {
         treeDecorationStatus.textContent = added
           ? `${name} added — the lights are twinkling!`
-          : 'All four garlands are on the tree. Choose another decoration or start over.';
+          : 'All five garlands are on the tree. Choose another decoration or start over.';
       }
     } else if (treeDecorationStatus) {
       treeDecorationStatus.textContent = `${name} selected. Tap a branch to place it.`;
