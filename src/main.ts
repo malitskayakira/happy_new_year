@@ -374,7 +374,9 @@ const yearWishButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(
 const yearWishDialog = document.querySelector<HTMLDialogElement>('[data-year-wish-dialog]');
 const yearWishTitle = document.querySelector<HTMLElement>('[data-year-wish-title]');
 const yearWishText = document.querySelector<HTMLElement>('[data-year-wish-text]');
+const yearWishLetter = document.querySelector<HTMLElement>('.year-wishes__letter');
 const yearWishClose = document.querySelector<HTMLButtonElement>('[data-year-wish-close]');
+let yearWishScrollPosition = 0;
 const yearWishMessages = [
   'People around you with whom you can be 100% yourself.',
   'Great new connections that will stay with you for a long time.',
@@ -397,22 +399,33 @@ const yearWishMessages = [
   'For your dreams to turn into plans, and your plans into reality.',
   'Beautiful sunsets that you actually have time to stop and notice.',
 ];
+const yearWishBorderColors = [
+  '#bd5264', '#d17b52', '#bd963f', '#7f9b58', '#4c9a7c',
+  '#4e9a9f', '#4d83b4', '#665fa8', '#8a65ae', '#b35e91',
+  '#d05f6d', '#a28c48', '#658e67', '#4987a0', '#765a9a',
+  '#c17a43', '#5f8c83', '#aa6d52', '#6277a8', '#a95370',
+];
 
 yearWishButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const wishNumber = button.getAttribute('data-year-wish-open');
-    if (!yearWishDialog || !yearWishTitle || !yearWishText || !wishNumber) return;
+    if (!yearWishDialog || !yearWishTitle || !yearWishText || !yearWishLetter || !wishNumber) return;
 
     yearWishTitle.textContent = `Wish ${Number(wishNumber)} for your 2027`;
     const wishMessage = yearWishMessages[Number(wishNumber) - 1];
     if (!wishMessage) return;
 
     yearWishText.textContent = wishMessage;
+    yearWishLetter.style.setProperty('--year-wish-accent', yearWishBorderColors[Number(wishNumber) - 1]);
+    yearWishScrollPosition = window.scrollY;
     yearWishDialog.showModal();
   });
 });
 
 yearWishClose?.addEventListener('click', () => yearWishDialog?.close());
+yearWishDialog?.addEventListener('close', () => {
+  window.requestAnimationFrame(() => window.scrollTo(0, yearWishScrollPosition));
+});
 yearWishDialog?.addEventListener('click', (event) => {
   if (event.target === yearWishDialog) yearWishDialog.close();
 });
