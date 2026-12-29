@@ -357,30 +357,64 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
   }, 9200);
 }
 
-const wishes = [
-  'May the new year bring you people you can be yourself with.',
-  'May you have the courage to dream and time for everything that truly matters.',
-  'May every day bring at least one little joy.',
-  'May every change lead you somewhere brighter.',
-  'May your home be cozy, your heart at peace, and the days ahead full of possibility.',
-  'May all the good you give to the world come back to you twice over.',
+const yearWishGrid = document.querySelector<HTMLOListElement>('.year-wishes__grid');
+const yearWishGridButtons = Array.from(yearWishGrid?.querySelectorAll<HTMLButtonElement>('[data-year-wish-open]') ?? []);
+
+yearWishGridButtons.forEach((button, index) => {
+  const wishNumber = index + 1;
+  const formattedNumber = String(wishNumber).padStart(2, '0');
+
+  button.setAttribute('data-year-wish-open', formattedNumber);
+  button.setAttribute('aria-label', `Open wish ${wishNumber} for 2027`);
+  const numberLabel = button.querySelector<HTMLElement>('.year-wishes__number');
+  if (numberLabel) numberLabel.textContent = formattedNumber;
+});
+
+const yearWishButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-wish-open]'));
+const yearWishDialog = document.querySelector<HTMLDialogElement>('[data-year-wish-dialog]');
+const yearWishTitle = document.querySelector<HTMLElement>('[data-year-wish-title]');
+const yearWishText = document.querySelector<HTMLElement>('[data-year-wish-text]');
+const yearWishClose = document.querySelector<HTMLButtonElement>('[data-year-wish-close]');
+const yearWishMessages = [
+  'People around you with whom you can be 100% yourself.',
+  'Great new connections that will stay with you for a long time.',
+  'Warm compliments that genuinely make you smile.',
+  "Beautiful moments that you'll want to hold onto in your memory.",
+  'For every feeling to bring you warmth, not stress.',
+  'Purchases that fit you perfectly and make you happy for a long time.',
+  "The feeling that your interests matter, even if people around you don't fully get them.",
+  'Beautiful sunsets that you actually have time to stop and notice.',
+  'New places that become your favorites.',
+  'Awesome trips, walks, and spontaneous hangouts.',
+  'For your skin, hair, and overall well-being to be on point with minimal effort.',
+  'Great ideas on how to bring your plans and visions to life.',
+  "The feeling that your interests matter, even if people around you don't fully get them.",
+  'Little pleasant surprises just because, for no reason at all.',
+  'For your morning alarm to make you smile, not want to fly off to Mars.',
+  'Finding a craft or skill you genuinely want to get really good at.',
+  "Waking up thinking, \"Let's go, today's going to be a great day.\"",
+  'At the end of 2027, looking back and saying, "I really grew and made it happen."',
+  'For your dreams to turn into plans, and your plans into reality.',
+  'Beautiful sunsets that you actually have time to stop and notice.',
 ];
 
-const wishButton = document.querySelector<HTMLButtonElement>('[data-wish-button]');
-const wishText = document.querySelector<HTMLElement>('[data-wish]');
+yearWishButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const wishNumber = button.getAttribute('data-year-wish-open');
+    if (!yearWishDialog || !yearWishTitle || !yearWishText || !wishNumber) return;
 
-wishButton?.addEventListener('click', () => {
-  if (!wishText) return;
+    yearWishTitle.textContent = `Wish ${Number(wishNumber)} for your 2027`;
+    const wishMessage = yearWishMessages[Number(wishNumber) - 1];
+    if (!wishMessage) return;
 
-  const currentWish = wishText.textContent;
-  const otherWishes = wishes.filter((wish) => wish !== currentWish);
-  const nextWish = otherWishes[Math.floor(Math.random() * otherWishes.length)];
-  wishText.classList.add('wish-card__text--changing');
+    yearWishText.textContent = wishMessage;
+    yearWishDialog.showModal();
+  });
+});
 
-  window.setTimeout(() => {
-    wishText.textContent = nextWish;
-    wishText.classList.remove('wish-card__text--changing');
-  }, 160);
+yearWishClose?.addEventListener('click', () => yearWishDialog?.close());
+yearWishDialog?.addEventListener('click', (event) => {
+  if (event.target === yearWishDialog) yearWishDialog.close();
 });
 
 const book = document.querySelector<HTMLElement>('[data-book]');
@@ -467,10 +501,12 @@ const recordShelf = document.querySelector<HTMLElement>('[data-record-shelf]');
 const turntable = document.querySelector<HTMLElement>('[data-turntable-drop]');
 const turntableSlot = document.querySelector<HTMLElement>('[data-turntable-slot]');
 const kittenPurrSound = document.querySelector<HTMLAudioElement>('[data-kitten-purr-sound]');
+const kittenMeowSound = document.querySelector<HTMLAudioElement>('[data-kitten-meow-sound]');
 let giftShakeTimer: number | undefined;
 let giftContentTimer: number | undefined;
 let giftFinaleTimer: number | undefined;
 let gumDrawTimer: number | undefined;
+let kittenMeowTimer: number | undefined;
 let giftStage = 0;
 let chocolateBites = 0;
 let activeMusicTrackSrc: string | undefined;
@@ -656,11 +692,19 @@ document.addEventListener('pointercancel', (event) => {
 });
 
 const stopKittenPurrSound = () => {
-  if (!kittenPurrSound) return;
+  window.clearTimeout(kittenMeowTimer);
+  kittenMeowTimer = undefined;
 
-  kittenPurrSound.pause();
-  kittenPurrSound.currentTime = 0;
-  kittenPurrSound.volume = 0;
+  if (kittenPurrSound) {
+    kittenPurrSound.pause();
+    kittenPurrSound.currentTime = 0;
+    kittenPurrSound.volume = 0;
+  }
+  if (kittenMeowSound) {
+    kittenMeowSound.pause();
+    kittenMeowSound.currentTime = 0;
+    kittenMeowSound.volume = 0;
+  }
 };
 
 const stopGiftOpeningSound = () => {
@@ -671,22 +715,39 @@ const stopGiftOpeningSound = () => {
 };
 
 const prepareKittenPurrSound = () => {
-  if (!kittenPurrSound) return;
-
-  kittenPurrSound.pause();
-  kittenPurrSound.currentTime = 0;
-  kittenPurrSound.volume = 0;
-  void kittenPurrSound.play().catch(() => {});
+  if (kittenPurrSound) {
+    kittenPurrSound.pause();
+    kittenPurrSound.currentTime = 0;
+    kittenPurrSound.volume = 0;
+    void kittenPurrSound.play().catch(() => {});
+  }
+  if (kittenMeowSound) {
+    kittenMeowSound.pause();
+    kittenMeowSound.currentTime = 0;
+    kittenMeowSound.volume = 0;
+    void kittenMeowSound.play().catch(() => {});
+  }
 };
 
 const startKittenPurrSound = () => {
-  if (!kittenPurrSound) return;
-
-  if (kittenPurrSound.paused) {
-    kittenPurrSound.currentTime = 0;
-    void kittenPurrSound.play().catch(() => {});
+  if (kittenPurrSound) {
+    if (kittenPurrSound.paused) {
+      kittenPurrSound.currentTime = 0;
+      void kittenPurrSound.play().catch(() => {});
+    }
+    kittenPurrSound.volume = .4;
   }
-  kittenPurrSound.volume = .4;
+  window.clearTimeout(kittenMeowTimer);
+  if (!kittenMeowSound) return;
+
+  kittenMeowTimer = window.setTimeout(() => {
+    kittenMeowTimer = undefined;
+    if (giftStage !== 1 || giftButton?.getAttribute('aria-expanded') !== 'true') return;
+
+    kittenMeowSound.currentTime = 0;
+    kittenMeowSound.volume = .4;
+    if (kittenMeowSound.paused) void kittenMeowSound.play().catch(() => {});
+  }, 3_000);
 };
 
 const resetGiftSurprise = () => {

@@ -295,22 +295,51 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .page-heading .eyebrow { margin-bottom: 22px; }
 .page-heading h1 { font-size: clamp(48px, 6vw, 76px); }
 .page-heading__text { max-width: 520px; margin-top: 20px; font-size: 15px; }
-.wish-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(180px, .55fr); align-items: center; gap: 70px; margin-top: 52px; }
-.wish-card { position: relative; display: flex; min-height: 220px; flex-direction: column; justify-content: center; border: 1px solid rgb(215 188 129 / 23%); background: linear-gradient(120deg, rgb(244 240 227 / 7%), rgb(244 240 227 / 2%)); padding: 39px 48px 27px; }
-.wish-card::before { position: absolute; top: -1px; left: 0; width: 52px; height: 1px; background: var(--color-gold); content: ''; }
-.wish-card__quote { position: absolute; top: 11px; left: 24px; color: rgb(215 188 129 / 52%); font-family: var(--font-display); font-size: 65px; line-height: 1; }
-.wish-card__arrow { position: absolute; z-index: 1; color: #ffe6a4; font-size: 26px; line-height: 1; pointer-events: none; text-shadow: 0 0 7px rgb(255 218 145 / 78%), 0 0 18px rgb(255 190 96 / 62%); animation: wish-arrow-glow 1.7s ease-in-out infinite alternate; }
-.wish-card__arrow--first { top: 17px; right: 23px; }
-.wish-card__arrow--second { top: 17px; left: 58px; animation-delay: .85s; }
-.wish-card__text { max-width: 580px; margin: 0; font-family: var(--font-display); font-size: clamp(23px, 3vw, 34px); line-height: 1.45; transition: opacity .16s ease, transform .16s ease; }
-.wish-card__text--changing { transform: translateY(4px); opacity: 0; }
-.wish-card__footer { display: flex; align-items: center; gap: 9px; margin-top: 24px; color: #c2cec5; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
-.wish-card__star { color: var(--color-gold); font-size: 13px; }
-.wish-aside { display: flex; flex-direction: column; align-items: flex-start; }
-.wish-aside__ornament { width: 38px; height: 38px; margin-bottom: 13px; opacity: .85; }
-.wish-aside p { margin: 0; color: var(--color-cream); font-family: var(--font-display); font-size: 20px; }
-.wish-aside > span { max-width: 220px; margin-top: 9px; color: #c1ccc4; font-size: 13px; line-height: 1.7; }
-.wish-aside .button { margin-top: 20px; }
+.year-wishes { margin-top: 48px; padding: 46px clamp(16px, 5vw, 54px) 52px; border: 1px solid rgb(215 188 129 / 26%); background: linear-gradient(145deg, rgb(255 244 222 / 5%), rgb(255 244 222 / 1%)); box-shadow: inset 0 0 32px rgb(255 219 160 / 3%); }
+.year-wishes__heading { text-align: center; }
+.year-wishes__heading .eyebrow { justify-content: center; }
+.year-wishes__heading h2 { margin: 0; color: #fff0d0; font-family: var(--font-display); font-size: clamp(30px, 5vw, 48px); font-weight: 500; line-height: 1.18; text-shadow: 0 2px 3px rgb(0 0 0 / 28%), 0 0 22px rgb(255 209 128 / 22%); }
+.year-wishes__heading h2 span { color: #ffe2a0; text-shadow: 0 0 12px rgb(255 222 153 / 86%), 0 0 28px rgb(255 184 96 / 62%); }
+.year-wishes__heading > p:last-child { margin: 13px 0 0; color: #c8d1d1; font-size: 14px; }
+.year-wishes__grid { display: grid; width: min(100%, 700px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(9px, 2vw, 18px); margin: 35px auto 0; padding: 0; list-style: none; }
+.year-wishes__grid li { min-width: 0; }
+.year-wishes__tile { position: relative; isolation: isolate; display: grid; width: 100%; aspect-ratio: 1; place-items: center; overflow: hidden; border: 1px solid rgb(255 228 219 / 84%); border-radius: 9px; padding: 0; background: radial-gradient(ellipse at 30% 14%, rgb(255 174 158 / 56%), transparent 48%), linear-gradient(145deg, #c82b43, #981a32 58%, #6f1228); box-shadow: inset 0 1px 1px rgb(255 255 255 / 54%), inset 0 -7px 12px rgb(54 4 17 / 29%), 0 7px 13px rgb(0 0 0 / 24%), 0 0 15px rgb(188 39 61 / 20%); color: #fff8f1; cursor: pointer; transition: transform .24s ease, filter .24s ease, box-shadow .24s ease; }
+.year-wishes__tile::before { position: absolute; z-index: -1; inset: 5px; border: 1px solid rgb(255 242 222 / 34%); border-radius: 5px; content: ''; }
+.year-wishes__tile:hover { z-index: 1; filter: brightness(1.13); transform: translateY(-4px) scale(1.035); box-shadow: inset 0 1px 1px rgb(255 255 255 / 64%), inset 0 -7px 12px rgb(54 4 17 / 24%), 0 12px 21px rgb(0 0 0 / 32%), 0 0 22px rgb(255 133 138 / 45%); }
+.year-wishes__tile:focus-visible, .year-wishes__close:focus-visible { outline: 2px solid #fff4d8; outline-offset: 4px; }
+.year-wishes__number { position: absolute; z-index: 2; top: 8%; left: 9%; display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgb(255 244 224 / 72%); border-radius: 50%; background: rgb(84 10 28 / 72%); color: #fff5e3; font-size: clamp(9px, 1.4vw, 12px); font-weight: 700; text-shadow: 0 1px 2px #641326; }
+.year-wishes__ribbon { position: absolute; z-index: 0; inset: 0; }
+.year-wishes__ribbon::before, .year-wishes__ribbon::after { position: absolute; border: 1px solid rgb(255 255 255 / 76%); background: linear-gradient(90deg, #dce5eb, #fff 24%, #f8fbff 52%, #dce4ec 76%, #fff); box-shadow: 0 1px 4px rgb(53 23 32 / 45%), inset 0 0 5px rgb(255 255 255 / 90%); content: ''; }
+.year-wishes__ribbon::before { top: 0; bottom: 0; left: 50%; width: 13%; transform: translateX(-50%); }
+.year-wishes__ribbon::after { top: 50%; right: 0; left: 0; height: 13%; transform: translateY(-50%); }
+.year-wishes__bow { position: absolute; z-index: 1; top: 50%; left: 50%; width: 58%; height: 37%; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 3px rgb(49 10 20 / 44%)); }
+.year-wishes__bow-loop { position: absolute; top: 10%; width: 43%; height: 58%; border: 1px solid #fff; background: linear-gradient(145deg, #fff, #d9e2e8 52%, #fff); box-shadow: inset 0 2px 3px rgb(255 255 255 / 90%), 0 1px 4px rgb(44 17 26 / 40%); }
+.year-wishes__bow-loop--left { left: 4%; border-radius: 80% 28% 72% 32%; transform: rotate(25deg); }
+.year-wishes__bow-loop--right { right: 4%; border-radius: 28% 80% 32% 72%; transform: rotate(-25deg); }
+.year-wishes__bow-knot { position: absolute; z-index: 2; top: 31%; left: 43%; width: 14%; height: 26%; border: 1px solid #fff; border-radius: 45%; background: radial-gradient(circle at 30% 25%, #fff, #d7e0e7 72%); box-shadow: 0 1px 3px rgb(44 17 26 / 48%); }
+.year-wishes__bow-tail { position: absolute; top: 48%; width: 29%; height: 42%; border: 1px solid #fefeff; background: linear-gradient(90deg, #d8e1e8, #fff 48%, #e1e8ed); clip-path: polygon(20% 0, 100% 0, 74% 100%, 0 72%); }
+.year-wishes__bow-tail--left { left: 23%; transform: rotate(7deg); }
+.year-wishes__bow-tail--right { right: 23%; transform: scaleX(-1) rotate(7deg); }
+.year-wishes__dialog { position: fixed; width: min(440px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); overflow: visible; border: 0; margin: auto; padding: 0; background: transparent; color: inherit; }
+.year-wishes__dialog[open] { display: grid; place-items: center; }
+.year-wishes__dialog::backdrop { background: rgb(4 7 17 / 84%); backdrop-filter: blur(5px); }
+.year-wishes__letter { position: relative; display: flex; min-height: 300px; align-items: center; justify-content: center; flex-direction: column; border: 1px solid rgb(255 240 210 / 82%); border-radius: 14px; padding: 76px clamp(24px, 7vw, 48px) 36px; background: radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 90%), transparent 58%), linear-gradient(145deg, #fff7e8, #f3e3c9 62%, #e7d0ac); box-shadow: inset 0 0 0 5px rgb(255 255 255 / 45%), inset 0 -18px 34px rgb(119 76 41 / 11%), 0 25px 70px rgb(0 0 0 / 55%), 0 0 35px rgb(255 221 160 / 44%); color: #543329; text-align: center; animation: year-wish-open .42s cubic-bezier(.2, .75, .2, 1) both; }
+.year-wishes__letter::before { position: absolute; inset: 12px; border: 1px solid rgb(166 107 67 / 24%); border-radius: 9px; content: ''; pointer-events: none; }
+.year-wishes__close { position: absolute; z-index: 3; top: 16px; right: 17px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgb(132 75 55 / 26%); border-radius: 50%; background: rgb(255 255 255 / 48%); color: #643645; cursor: pointer; }
+.year-wishes__close span { font-size: 27px; line-height: 1; }
+.year-wishes__letter-bow { position: absolute; top: -28px; left: 50%; width: 150px; height: 96px; filter: drop-shadow(0 6px 5px rgb(32 13 18 / 40%)); transform: translateX(-50%); }
+.year-wishes__letter-loop { position: absolute; top: 9px; width: 68px; height: 42px; border: 1px solid #fff; background: linear-gradient(145deg, #fff, #dbe4eb 52%, #fff); box-shadow: inset 0 2px 4px rgb(255 255 255 / 88%); }
+.year-wishes__letter-loop--left { left: 4px; border-radius: 78% 28% 72% 30%; transform: rotate(22deg); }
+.year-wishes__letter-loop--right { right: 4px; border-radius: 28% 78% 30% 72%; transform: rotate(-22deg); }
+.year-wishes__letter-knot { position: absolute; z-index: 2; top: 35px; left: 65px; width: 20px; height: 19px; border: 1px solid #fff; border-radius: 45%; background: radial-gradient(circle at 30% 24%, #fff, #d8e1e8 74%); }
+.year-wishes__letter-tail { position: absolute; top: 46px; width: 43px; height: 47px; background: linear-gradient(90deg, #d8e1e8, #fff 48%, #e1e8ed); clip-path: polygon(20% 0, 100% 0, 74% 100%, 0 72%); }
+.year-wishes__letter-tail--left { left: 43px; transform: rotate(7deg); }
+.year-wishes__letter-tail--right { right: 42px; transform: scaleX(-1) rotate(7deg); }
+.year-wishes__letter-label { position: relative; margin: 0 0 10px; color: #a15950; font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+.year-wishes__letter h2 { position: relative; margin: 0; color: #6f2436; font-family: var(--font-display); font-size: clamp(26px, 6vw, 36px); font-weight: 500; }
+.year-wishes__letter-text { position: relative; max-width: 320px; margin: 19px 0 0; color: #49352f; font-family: var(--font-display); font-size: clamp(18px, 4vw, 23px); line-height: 1.55; }
+.year-wishes__letter-star { position: relative; margin-top: 22px; color: #ae764a; font-size: 22px; text-shadow: 0 0 12px rgb(255 205 119 / 74%); }
+@keyframes year-wish-open { from { opacity: 0; transform: translateY(15px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .next-page-link { display: flex; align-items: center; justify-content: space-between; align-self: flex-end; gap: 22px; margin-top: 47px; color: #c1cbc2; font-size: 12px; text-decoration: none; }
 .next-page-link span:last-child { color: var(--color-gold); font-size: 18px; transition: transform .2s ease; }
 .next-page-link:hover span:last-child { transform: translateX(4px); }
@@ -585,7 +614,6 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @keyframes tree-glow { from { filter: drop-shadow(0 18px 28px rgb(0 0 0 / 22%)); } to { filter: drop-shadow(0 18px 35px rgb(215 188 129 / 14%)); } }
 @keyframes tree-backlight { from { opacity: .64; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
 @keyframes moon-glow { from { filter: brightness(1.14) drop-shadow(0 0 16px rgb(255 235 167 / 88%)) drop-shadow(0 0 36px rgb(255 214 117 / 70%)); } to { filter: brightness(1.3) drop-shadow(0 0 26px rgb(255 245 198 / 100%)) drop-shadow(0 0 60px rgb(255 214 117 / 90%)); } }
-@keyframes wish-arrow-glow { from { opacity: .58; transform: translateY(-2px) scale(.92); } to { opacity: 1; transform: translateY(3px) scale(1.08); } }
 @keyframes gift-glow { from { opacity: .48; transform: scale(.92); } to { opacity: 1; transform: scale(1.05); } }
 @keyframes gift-sparkle { from { opacity: .35; transform: scale(.72) rotate(-18deg); } to { opacity: 1; transform: scale(1.18) rotate(18deg); } }
 @keyframes gift-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
@@ -682,17 +710,12 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .page-moon--magic { top: 220px; right: -20px; left: auto; width: 76px; opacity: .72; }
   .page-heading h1 { font-size: clamp(40px, 9vw, 56px); }
   .page-heading__text { font-size: 14px; }
-  .wish-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }
-  .wish-card { min-height: 190px; padding: 40px 25px 24px; }
-  .wish-card__quote { left: 14px; }
-  .wish-card__arrow { font-size: 22px; }
-  .wish-card__arrow--first { top: 17px; right: 15px; }
-  .wish-card__arrow--second { top: 17px; left: 54px; }
-  .wish-aside { display: grid; grid-template-columns: 40px 1fr; column-gap: 13px; align-items: center; }
-  .wish-aside__ornament { grid-row: span 3; margin: 0; }
-  .wish-aside p { font-size: 18px; }
-  .wish-aside > span { max-width: none; margin-top: 3px; }
-  .wish-aside .button { grid-column: 2; justify-self: start; margin-top: 13px; }
+  .year-wishes { margin-top: 38px; padding: 34px 14px 38px; }
+  .year-wishes__heading h2 { font-size: clamp(27px, 7.1vw, 38px); }
+  .year-wishes__grid { gap: 8px; margin-top: 27px; }
+  .year-wishes__tile { border-radius: 7px; }
+  .year-wishes__number { width: 23px; height: 23px; font-size: 9px; }
+  .year-wishes__letter { min-height: 280px; padding-top: 70px; }
   .next-page-link { width: 100%; align-self: stretch; gap: 10px; margin-top: 34px; }
   body[data-page='wishes'] .next-page-link:not(.next-page-link--back) { font-size: clamp(17px, 5vw, 22px); }
   body[data-page='wishes'] .next-page-link:not(.next-page-link--back) span:last-child { font-size: 26px; }
