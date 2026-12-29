@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#05091e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
     <meta name="description" content="A white rabbit runs through a dark, starry winter sky as your greeting loads." />
     <title>Well Done — Happy New Year</title>
   </head>
@@ -116,11 +116,30 @@
         <path class="winter-countdown__loader-snake" d="M0 50c40-47 82-47 122 0s82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0 82 47 122 0 82-47 122 0" pathLength="1000" />
       </svg>
       <div class="winter-countdown__cover">
-        <div class="winter-countdown__message" aria-hidden="true">
-          <p class="winter-countdown__message-text"><span class="winter-countdown__message-sizer" aria-hidden="true">Hihi, my Babe!!!&#10;This gift was made especially for you - with all my heart!&#10;Happy New Year, my Joy, my Soulmate! I truly hope it brings a smile to your lovely face, fills you with the New Year spirit, and lets you experience all the magic of this wonderful holiday!!!</span><span class="winter-countdown__message-content" data-winter-message-text></span></p>
-          <div class="winter-countdown__hearts" aria-hidden="true"><span>❤</span><span>❤</span><span>❤</span></div>
-          <a class="winter-countdown__continue" href="greeting.html" data-winter-continue aria-hidden="true" tabindex="-1">Continue to your greeting <span aria-hidden="true">→</span></a>
-        </div>
+        <button class="winter-countdown__scroll-trigger" type="button" data-winter-scroll aria-expanded="false" aria-controls="winter-letter" aria-hidden="true" tabindex="-1">
+          <span class="winter-countdown__scroll-roll" aria-hidden="true">
+            <span class="winter-countdown__scroll-end winter-countdown__scroll-end--left"></span>
+            <span class="winter-countdown__scroll-end winter-countdown__scroll-end--right"></span>
+            <span class="winter-countdown__scroll-ribbon"></span>
+            <span class="winter-countdown__scroll-bow">
+              <span class="winter-countdown__scroll-loop winter-countdown__scroll-loop--left"></span>
+              <span class="winter-countdown__scroll-loop winter-countdown__scroll-loop--right"></span>
+              <span class="winter-countdown__scroll-knot"></span>
+              <span class="winter-countdown__scroll-tail winter-countdown__scroll-tail--left"></span>
+              <span class="winter-countdown__scroll-tail winter-countdown__scroll-tail--right"></span>
+            </span>
+          </span>
+          <span class="winter-countdown__scroll-prompt">Untie your wish <span aria-hidden="true">✦</span></span>
+        </button>
+        <article class="winter-countdown__message" id="winter-letter" tabindex="-1" aria-hidden="true">
+          <div class="winter-countdown__message-paper">
+            <div class="winter-countdown__message-paper-content">
+              <p class="winter-countdown__message-text"><span class="winter-countdown__message-sizer" aria-hidden="true">Hihi, my Babe!!!&#10;This gift was made especially for you - with all my heart!&#10;Happy New Year, my Joy, my Soulmate! I truly hope it brings a smile to your lovely face, fills you with the New Year spirit, and lets you experience all the magic of this wonderful holiday!!!</span><span class="winter-countdown__message-content" data-winter-message-text></span></p>
+              <div class="winter-countdown__hearts" aria-hidden="true"><span>❤</span><span>❤</span><span>❤</span></div>
+              <a class="winter-countdown__continue" href="greeting.html" data-winter-continue aria-hidden="true" tabindex="-1">Continue to your greeting <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
         <div class="winter-countdown__snow-bury" aria-hidden="true"></div>
       </div>
     </main>

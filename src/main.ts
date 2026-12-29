@@ -289,8 +289,9 @@ const winterMessage = document.querySelector<HTMLElement>('.winter-countdown__me
 const winterMessageText = document.querySelector<HTMLElement>('[data-winter-message-text]');
 const winterMessageSizer = document.querySelector<HTMLElement>('.winter-countdown__message-sizer');
 const winterContinueLink = document.querySelector<HTMLAnchorElement>('[data-winter-continue]');
+const winterScrollTrigger = document.querySelector<HTMLButtonElement>('[data-winter-scroll]');
 
-if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage && winterMessageText && winterMessageSizer && winterContinueLink) {
+if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit && winterMessage && winterMessageText && winterMessageSizer && winterContinueLink && winterScrollTrigger) {
   let hasNavigated = false;
   let isLeaving = false;
   const navigateToGreeting = () => {
@@ -314,22 +315,35 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
   winterContinueLink.addEventListener('click', continueToGreeting);
 
   const fullMessage = winterMessageSizer.textContent?.trim() ?? '';
-  const typeMessage = (characterIndex = 0) => {
-    winterMessageText.textContent = fullMessage.slice(0, characterIndex + 1);
-
-    if (characterIndex + 1 < fullMessage.length) {
-      const character = fullMessage.charAt(characterIndex);
-      const nextCharacter = fullMessage.charAt(characterIndex + 1);
-      const isSentenceEnding = /[.!?]/.test(character) && !/[.!?]/.test(nextCharacter);
-      const typingDelay = character === '\n' ? 320 : isSentenceEnding ? 190 : character === ',' ? 90 : 40;
-      window.setTimeout(() => typeMessage(characterIndex + 1), typingDelay);
-      return;
-    }
-
+  const reduceWinterMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finishMessage = () => {
     winterCountdown.classList.add('winter-countdown--message-complete');
     winterContinueLink.removeAttribute('aria-hidden');
     winterContinueLink.removeAttribute('tabindex');
   };
+  const revealMessage = () => {
+    winterCountdown.classList.add('winter-countdown--message-revealing');
+    if (reduceWinterMotion) {
+      finishMessage();
+      return;
+    }
+
+    window.setTimeout(finishMessage, 2700);
+  };
+
+  winterScrollTrigger.addEventListener('click', () => {
+    if (winterScrollTrigger.disabled || isLeaving) return;
+
+    winterScrollTrigger.disabled = true;
+    winterScrollTrigger.setAttribute('aria-expanded', 'true');
+    winterScrollTrigger.setAttribute('aria-hidden', 'true');
+    winterScrollTrigger.setAttribute('tabindex', '-1');
+    winterMessageText.textContent = fullMessage;
+    winterCountdown.classList.add('winter-countdown--letter-opening', 'winter-countdown--message-visible');
+    winterMessage.setAttribute('aria-hidden', 'false');
+    winterMessage.focus({ preventScroll: true });
+    window.setTimeout(revealMessage, reduceWinterMotion ? 0 : 2050);
+  });
 
   winterMessageText.textContent = '';
   winterCountdown.classList.add('winter-countdown--loading');
@@ -337,9 +351,9 @@ if (document.body.dataset.page === 'success' && winterCountdown && runningRabbit
   window.setTimeout(() => winterCountdown.classList.add('winter-countdown--rabbit-running'), 850);
   window.setTimeout(() => winterCountdown.classList.add('winter-countdown--finale'), 8000);
   window.setTimeout(() => {
-    winterCountdown.classList.add('winter-countdown--message-visible');
-    winterMessage.setAttribute('aria-hidden', 'false');
-    window.setTimeout(() => typeMessage(), 650);
+    winterCountdown.classList.add('winter-countdown--scroll-visible');
+    winterScrollTrigger.setAttribute('aria-hidden', 'false');
+    winterScrollTrigger.removeAttribute('tabindex');
   }, 9200);
 }
 
@@ -438,6 +452,7 @@ const gumResults = Array.from(document.querySelectorAll<HTMLElement>('[data-gum-
 const chocolateButton = document.querySelector<HTMLButtonElement>('[data-chocolate]');
 const chocolateStatus = document.querySelector<HTMLElement>('[data-chocolate-status]');
 const chocolateSound = document.querySelector<HTMLAudioElement>('[data-chocolate-sound]');
+const giftOpeningSound = document.querySelector<HTMLAudioElement>('[data-gift-opening-sound]');
 const musicReward = document.querySelector<HTMLElement>('[data-music-reward]');
 const musicTrackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-music-track]'));
 const musicTrackTitle = document.querySelector<HTMLElement>('[data-music-track-title]');
@@ -648,6 +663,13 @@ const stopKittenPurrSound = () => {
   kittenPurrSound.volume = 0;
 };
 
+const stopGiftOpeningSound = () => {
+  if (!giftOpeningSound) return;
+
+  giftOpeningSound.pause();
+  giftOpeningSound.currentTime = 0;
+};
+
 const prepareKittenPurrSound = () => {
   if (!kittenPurrSound) return;
 
@@ -672,6 +694,7 @@ const resetGiftSurprise = () => {
   window.clearTimeout(giftFinaleTimer);
   window.clearTimeout(gumDrawTimer);
   stopKittenPurrSound();
+  stopGiftOpeningSound();
   giftContentTimer = undefined;
   giftFinaleTimer = undefined;
   gumDrawTimer = undefined;
@@ -799,6 +822,7 @@ giftButton?.addEventListener('click', () => {
     window.clearTimeout(giftShakeTimer);
     giftShakeTimer = undefined;
     stopKittenPurrSound();
+    stopGiftOpeningSound();
     giftButton.setAttribute('aria-label', 'Open the gift');
     giftHint.textContent = 'Tap the box to start again.';
     return;
@@ -828,6 +852,10 @@ giftButton?.addEventListener('click', () => {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   resetGiftSurprise();
+  if (giftOpeningSound) {
+    giftOpeningSound.currentTime = 0;
+    void giftOpeningSound.play().catch(() => {});
+  }
   prepareKittenPurrSound();
   if (reduceMotion) {
     openGift();
