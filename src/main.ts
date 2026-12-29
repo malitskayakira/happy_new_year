@@ -1045,3 +1045,236 @@ chocolateButton?.addEventListener('click', () => {
   chocolateStatus.textContent = `Yum! ${bitesLeft} ${bitesLeft === 1 ? 'bite' : 'bites'} left.`;
   chocolateButton.setAttribute('aria-label', `Eat the chocolate: ${bitesLeft} ${bitesLeft === 1 ? 'bite' : 'bites'} left`);
 });
+
+const treeCanvas = document.querySelector<HTMLButtonElement>('[data-tree-canvas]');
+const treeDecorationLayer = document.querySelector<SVGGElement>('[data-tree-decoration-layer]');
+const treeDecorationOptions = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tree-decoration]'));
+const treeDecorationStatus = document.querySelector<HTMLElement>('[data-tree-status]');
+const treeClearButton = document.querySelector<HTMLButtonElement>('[data-tree-clear]');
+const treeGarlandPaths = [
+  'M174 151Q240 191 306 151',
+  'M147 222Q240 269 333 222',
+  'M123 294Q240 344 357 294',
+  'M103 358Q240 407 377 358',
+];
+const treeRainbowColors = ['#f3c75e', '#e65d64', '#82cde0', '#a8d58d', '#ef9cb3'];
+const keyboardTreePositions = [
+  { x: 215, y: 145 },
+  { x: 265, y: 185 },
+  { x: 201, y: 235 },
+  { x: 280, y: 285 },
+  { x: 190, y: 330 },
+];
+const treeSvgNamespace = 'http://www.w3.org/2000/svg';
+let selectedTreeDecoration: HTMLButtonElement | undefined;
+let treeGarlandCount = 0;
+let keyboardTreePositionIndex = 0;
+
+const createTreeSvgElement = (tagName: string) => document.createElementNS(treeSvgNamespace, tagName);
+
+const selectTreeDecoration = (option: HTMLButtonElement) => {
+  selectedTreeDecoration = option;
+  treeDecorationOptions.forEach((decoration) => {
+    decoration.setAttribute('aria-pressed', String(decoration === option));
+  });
+};
+
+const addTreeStar = (color: string) => {
+  if (!treeDecorationLayer) return;
+  treeDecorationLayer.querySelector('.tree-studio__placed-star')?.remove();
+  const star = createTreeSvgElement('path');
+  star.classList.add('tree-studio__placed-star');
+  star.setAttribute('d', 'M240 23 247 40 265 41 251 52 256 70 240 60 224 70 229 52 215 41 233 40Z');
+  star.setAttribute('fill', color);
+  treeDecorationLayer.append(star);
+};
+
+const addTreeGarland = (color: string, isRainbow: boolean) => {
+  if (!treeDecorationLayer || treeGarlandCount >= treeGarlandPaths.length) return false;
+  const garland = createTreeSvgElement('g');
+  garland.classList.add('tree-studio__placed-garland');
+  const wire = createTreeSvgElement('path');
+  wire.classList.add('tree-studio__garland-wire');
+  wire.setAttribute('d', treeGarlandPaths[treeGarlandCount] ?? '');
+  wire.setAttribute('stroke', color);
+  garland.append(wire);
+
+  const firstX = [185, 164, 144, 126][treeGarlandCount] ?? 144;
+  const lastX = [295, 316, 336, 354][treeGarlandCount] ?? 336;
+  const startY = [157, 229, 301, 365][treeGarlandCount] ?? 301;
+  for (let lightIndex = 0; lightIndex < 7; lightIndex += 1) {
+    const progress = (lightIndex + 1) / 8;
+    const x = firstX + (lastX - firstX) * progress;
+    const curveDepth = [34, 41, 44, 49][treeGarlandCount] ?? 44;
+    const y = startY + curveDepth * 4 * progress * (1 - progress);
+    const light = createTreeSvgElement('circle');
+    light.classList.add('tree-studio__garland-light');
+    light.setAttribute('cx', String(x));
+    light.setAttribute('cy', String(y));
+    light.setAttribute('r', '3.2');
+    light.setAttribute('fill', isRainbow ? treeRainbowColors[lightIndex % treeRainbowColors.length] ?? color : color);
+    light.style.setProperty('--light-delay', `${lightIndex * -.19}s`);
+    garland.append(light);
+  }
+
+  treeDecorationLayer.append(garland);
+  treeGarlandCount += 1;
+  return true;
+};
+
+const addTreeOrnament = (type: string, color: string, x: number, y: number) => {
+  if (!treeDecorationLayer) return;
+  const ornament = createTreeSvgElement('g');
+  ornament.classList.add('tree-studio__placed-ornament');
+  ornament.setAttribute('transform', `translate(${x} ${y})`);
+
+  if (type === 'bauble') {
+    const cap = createTreeSvgElement('path');
+    cap.setAttribute('d', 'M-4 -9v-4h8v4');
+    cap.setAttribute('fill', 'none');
+    cap.setAttribute('stroke', '#e8dcae');
+    cap.setAttribute('stroke-width', '2');
+    const ball = createTreeSvgElement('circle');
+    ball.setAttribute('r', '9');
+    ball.setAttribute('fill', color);
+    ball.setAttribute('stroke', '#fff4d8');
+    ball.setAttribute('stroke-opacity', '.78');
+    ball.setAttribute('stroke-width', '1.2');
+    const shine = createTreeSvgElement('ellipse');
+    shine.setAttribute('cx', '-3');
+    shine.setAttribute('cy', '-3');
+    shine.setAttribute('rx', '2');
+    shine.setAttribute('ry', '3');
+    shine.setAttribute('fill', '#fff');
+    shine.setAttribute('opacity', '.78');
+    ornament.append(cap, ball, shine);
+  } else if (type === 'snowflake') {
+    const snowflake = createTreeSvgElement('text');
+    snowflake.textContent = '✦';
+    snowflake.setAttribute('x', '0');
+    snowflake.setAttribute('y', '8');
+    snowflake.setAttribute('fill', color);
+    snowflake.setAttribute('font-size', '25');
+    snowflake.setAttribute('text-anchor', 'middle');
+    snowflake.setAttribute('font-family', 'serif');
+    ornament.append(snowflake);
+  } else if (type === 'bell') {
+    const bellLoop = createTreeSvgElement('path');
+    bellLoop.setAttribute('d', 'M-3 -12Q-3 -18 0 -18Q3 -18 3 -12');
+    bellLoop.setAttribute('fill', 'none');
+    bellLoop.setAttribute('stroke', '#fff0c8');
+    bellLoop.setAttribute('stroke-width', '2');
+    const bell = createTreeSvgElement('path');
+    bell.setAttribute('d', 'M-7 -10Q-9 -2 -12 5Q-14 8 -10 8H10Q14 8 12 5Q9 -2 7 -10Z');
+    bell.setAttribute('fill', color);
+    bell.setAttribute('stroke', '#fff0c8');
+    bell.setAttribute('stroke-width', '1.3');
+    const clapper = createTreeSvgElement('circle');
+    clapper.setAttribute('cx', '0');
+    clapper.setAttribute('cy', '10');
+    clapper.setAttribute('r', '2.5');
+    clapper.setAttribute('fill', '#fff0c8');
+    ornament.append(bellLoop, bell, clapper);
+  } else if (type === 'candy') {
+    const canePath = 'M-7 11V-3A7 7 0 0 1 7 -3V-5';
+    const caneBase = createTreeSvgElement('path');
+    caneBase.setAttribute('d', canePath);
+    caneBase.setAttribute('fill', 'none');
+    caneBase.setAttribute('stroke', '#fff6e8');
+    caneBase.setAttribute('stroke-width', '10');
+    caneBase.setAttribute('stroke-linecap', 'round');
+    const caneStripe = createTreeSvgElement('path');
+    caneStripe.setAttribute('d', canePath);
+    caneStripe.setAttribute('fill', 'none');
+    caneStripe.setAttribute('stroke', color);
+    caneStripe.setAttribute('stroke-width', '10');
+    caneStripe.setAttribute('stroke-linecap', 'round');
+    caneStripe.setAttribute('stroke-dasharray', '4 8');
+    ornament.append(caneBase, caneStripe);
+  } else if (type === 'bow') {
+    const loops = createTreeSvgElement('path');
+    loops.setAttribute('d', 'M-2 0C-12 -12 -24 -8 -21 0Q-16 9 -2 3Q12 -12 24 -8Q29 0 2 4Z');
+    loops.setAttribute('fill', color);
+    loops.setAttribute('stroke', '#fff0d6');
+    loops.setAttribute('stroke-width', '1.1');
+    const tails = createTreeSvgElement('path');
+    tails.setAttribute('d', 'M-4 3-10 15-2 12 1 5 5 14 12 16 5 3Z');
+    tails.setAttribute('fill', color);
+    tails.setAttribute('stroke', '#fff0d6');
+    tails.setAttribute('stroke-width', '1');
+    const knot = createTreeSvgElement('circle');
+    knot.setAttribute('r', '4');
+    knot.setAttribute('fill', '#fff0d6');
+    ornament.append(tails, loops, knot);
+  }
+
+  treeDecorationLayer.append(ornament);
+};
+
+treeDecorationOptions.forEach((option) => {
+  const color = option.dataset.decorationColor ?? '#f5c55b';
+  option.style.setProperty('--decoration-color', color);
+  option.addEventListener('click', () => {
+    selectTreeDecoration(option);
+    const type = option.dataset.decorationType;
+    const name = option.dataset.decorationName ?? 'Decoration';
+
+    if (type === 'star') {
+      addTreeStar(color);
+      if (treeDecorationStatus) treeDecorationStatus.textContent = 'A golden star is glowing at the top of your tree.';
+    } else if (type === 'garland') {
+      const added = addTreeGarland(color, option.dataset.decorationMulticolor === 'true');
+      if (treeDecorationStatus) {
+        treeDecorationStatus.textContent = added
+          ? `${name} added — the lights are twinkling!`
+          : 'All four garlands are on the tree. Choose another decoration or start over.';
+      }
+    } else if (treeDecorationStatus) {
+      treeDecorationStatus.textContent = `${name} selected. Tap a branch to place it.`;
+    }
+  });
+});
+
+treeCanvas?.addEventListener('click', (event) => {
+  if (!selectedTreeDecoration || !treeDecorationLayer) {
+    if (treeDecorationStatus) treeDecorationStatus.textContent = 'Choose an ornament below, then tap a branch to place it.';
+    return;
+  }
+
+  const type = selectedTreeDecoration.dataset.decorationType;
+  if (type === 'star' || type === 'garland') return;
+
+  let x: number;
+  let y: number;
+  if (event.detail === 0) {
+    const position = keyboardTreePositions[keyboardTreePositionIndex % keyboardTreePositions.length] ?? keyboardTreePositions[0];
+    if (!position) return;
+    x = position.x;
+    y = position.y;
+    keyboardTreePositionIndex += 1;
+  } else {
+    const bounds = treeCanvas.getBoundingClientRect();
+    x = ((event.clientX - bounds.left) / bounds.width) * 480;
+    y = ((event.clientY - bounds.top) / bounds.height) * 520;
+  }
+
+  const branchHalfWidth = 13 + (y - 65) * .54;
+  if (y < 76 || y > 405 || Math.abs(x - 240) > branchHalfWidth) {
+    if (treeDecorationStatus) treeDecorationStatus.textContent = 'Tap one of the green branches to place your decoration.';
+    return;
+  }
+
+  const color = selectedTreeDecoration.dataset.decorationColor ?? '#f5c55b';
+  const name = selectedTreeDecoration.dataset.decorationName ?? 'Decoration';
+  addTreeOrnament(type ?? 'bauble', color, x, y);
+  if (treeDecorationStatus) treeDecorationStatus.textContent = `${name} placed. Keep tapping to add more, or choose another decoration.`;
+});
+
+treeClearButton?.addEventListener('click', () => {
+  treeDecorationLayer?.replaceChildren();
+  treeGarlandCount = 0;
+  keyboardTreePositionIndex = 0;
+  selectedTreeDecoration = undefined;
+  treeDecorationOptions.forEach((option) => option.setAttribute('aria-pressed', 'false'));
+  if (treeDecorationStatus) treeDecorationStatus.textContent = 'Your tree is ready for a fresh look. Choose an ornament below.';
+});

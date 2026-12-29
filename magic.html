@@ -554,6 +554,85 @@
           </div>
         </section>
 
+        <section class="tree-studio" aria-labelledby="tree-studio-title">
+          <div class="tree-studio__heading">
+            <p class="eyebrow"><span class="eyebrow__line"></span> A little winter tradition</p>
+            <h2 id="tree-studio-title">Make the tree <span>your own</span></h2>
+            <p>Pick a decoration, then tap a branch to place it. The star and garlands go straight onto the tree.</p>
+          </div>
+
+          <div class="tree-studio__scene">
+            <button class="tree-studio__tree-button" type="button" data-tree-canvas aria-label="Christmas tree. Choose an ornament and tap a branch to place it.">
+              <svg class="tree-studio__tree" viewBox="0 0 480 520" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tree-studio-needles" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#397c55" />
+                    <stop offset=".48" stop-color="#205c42" />
+                    <stop offset="1" stop-color="#123d31" />
+                  </linearGradient>
+                  <linearGradient id="tree-studio-trunk" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#563b2b" />
+                    <stop offset=".5" stop-color="#9b7045" />
+                    <stop offset="1" stop-color="#4c352a" />
+                  </linearGradient>
+                  <radialGradient id="tree-studio-ground-glow">
+                    <stop stop-color="#fff5d5" stop-opacity=".26" />
+                    <stop offset="1" stop-color="#fff5d5" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="240" cy="470" rx="186" ry="34" fill="url(#tree-studio-ground-glow)" />
+                <path class="tree-studio__snowbank" d="M0 475Q72 452 145 472T285 470Q384 451 480 474V520H0Z" />
+                <ellipse cx="240" cy="467" rx="28" ry="8" fill="#071a1a" opacity=".55" />
+                <path d="M218 382h44l9 84q-29 12-61 0Z" fill="url(#tree-studio-trunk)" />
+                <g class="tree-studio__bough tree-studio__bough--lower">
+                  <path d="M240 190C216 244 177 280 105 320Q143 337 193 307 159 347 83 365 130 386 198 350 184 380 143 397 190 416 240 379 290 416 337 397 296 380 282 350 350 386 397 365 321 347 287 307 337 337 375 320 303 280 264 244Z" fill="url(#tree-studio-needles)" />
+                  <path d="M200 292Q158 339 115 349M218 321Q177 367 137 373M228 349Q193 386 167 389M280 292Q322 339 365 349M262 321Q303 367 343 373M252 349Q287 386 313 389" fill="none" stroke="#76a26b" stroke-linecap="round" stroke-opacity=".22" stroke-width="5" />
+                </g>
+                <g class="tree-studio__bough tree-studio__bough--middle">
+                  <path d="M240 104C218 151 183 183 132 215Q164 230 201 206 174 240 119 257 160 275 205 240 190 268 149 286 193 305 240 277 287 305 331 286 290 268 275 240 320 275 361 257 306 240 279 206 316 230 348 215 297 183 262 151Z" fill="#236344" />
+                  <path d="M203 196Q174 231 142 241M219 225Q183 265 151 270M228 249Q198 282 172 280M277 196Q306 231 338 241M261 225Q297 265 329 270M252 249Q282 282 308 280" fill="none" stroke="#8ab272" stroke-linecap="round" stroke-opacity=".2" stroke-width="4.5" />
+                </g>
+                <g class="tree-studio__bough tree-studio__bough--upper">
+                  <path d="M240 30C220 72 196 98 157 128Q186 143 214 119 190 150 145 167 180 186 215 154 203 181 170 196 205 215 240 191 275 215 310 196 277 181 265 154 300 186 335 167 290 150 266 119 294 143 323 128 284 98 260 72Z" fill="#2c6e49" />
+                  <path d="M214 105Q192 137 167 144M224 139Q199 170 175 175M230 163Q207 190 188 190M266 105Q288 137 313 144M256 139Q281 170 305 175M250 163Q273 190 292 190" fill="none" stroke="#a0c17b" stroke-linecap="round" stroke-opacity=".23" stroke-width="4" />
+                </g>
+                <path d="M240 40v9" stroke="#b4d18c" stroke-linecap="round" stroke-opacity=".6" stroke-width="3" />
+                <g data-tree-decoration-layer></g>
+              </svg>
+            </button>
+            <div class="tree-studio__snow" aria-hidden="true"></div>
+            <span class="tree-studio__scene-caption" aria-hidden="true">A little sparkle, a little love</span>
+          </div>
+
+          <div class="tree-studio__controls">
+            <div class="tree-studio__options" role="group" aria-label="Choose a tree decoration">
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bauble" data-decoration-color="#e65d64" data-decoration-name="Ruby bauble" aria-label="Ruby bauble" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">●</span><span>Ruby</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bauble" data-decoration-color="#f5c55b" data-decoration-name="Golden bauble" aria-label="Golden bauble" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">●</span><span>Gold</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bauble" data-decoration-color="#82cde0" data-decoration-name="Blue bauble" aria-label="Blue bauble" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">●</span><span>Blue</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bauble" data-decoration-color="#9ed09b" data-decoration-name="Emerald bauble" aria-label="Emerald bauble" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">●</span><span>Emerald</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bauble" data-decoration-color="#ef9cb3" data-decoration-name="Rose bauble" aria-label="Rose bauble" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">●</span><span>Rose</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="snowflake" data-decoration-color="#e5f6ff" data-decoration-name="Pearl snowflake" aria-label="Pearl snowflake" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">❄</span><span>Snowflake</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="snowflake" data-decoration-color="#91d8f0" data-decoration-name="Blue snowflake" aria-label="Blue snowflake" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">✣</span><span>Frost</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bell" data-decoration-color="#f5c55b" data-decoration-name="Golden bell" aria-label="Golden bell" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">♬</span><span>Bell</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bell" data-decoration-color="#e65d64" data-decoration-name="Ruby bell" aria-label="Ruby bell" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">♬</span><span>Red bell</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="candy" data-decoration-color="#e65d64" data-decoration-name="Candy cane" aria-label="Candy cane" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">🍬</span><span>Candy cane</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="candy" data-decoration-color="#9c8bd7" data-decoration-name="Violet candy cane" aria-label="Violet candy cane" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">🍬</span><span>Sweet</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bow" data-decoration-color="#ee8291" data-decoration-name="Rose bow" aria-label="Rose bow" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">🎀</span><span>Rose bow</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bow" data-decoration-color="#f5c55b" data-decoration-name="Golden bow" aria-label="Golden bow" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">🎀</span><span>Gold bow</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="bow" data-decoration-color="#82cde0" data-decoration-name="Blue bow" aria-label="Blue bow" aria-pressed="false"><span class="tree-studio__swatch" aria-hidden="true">🎀</span><span>Blue bow</span></button>
+              <button class="tree-studio__option" type="button" data-tree-decoration data-decoration-type="star" data-decoration-color="#ffe38a" data-decoration-name="Golden treetop star" aria-label="Place the golden star on the treetop"><span class="tree-studio__swatch" aria-hidden="true">✦</span><span>Top star</span></button>
+              <button class="tree-studio__option tree-studio__option--garland" type="button" data-tree-decoration data-decoration-type="garland" data-decoration-color="#f6d57b" data-decoration-name="Golden lights garland" aria-label="Add a golden lights garland"><span class="tree-studio__swatch" aria-hidden="true">〰</span><span>Golden lights</span></button>
+              <button class="tree-studio__option tree-studio__option--garland" type="button" data-tree-decoration data-decoration-type="garland" data-decoration-color="#e65d64" data-decoration-name="Ruby lights garland" aria-label="Add a ruby lights garland"><span class="tree-studio__swatch" aria-hidden="true">〰</span><span>Ruby lights</span></button>
+              <button class="tree-studio__option tree-studio__option--garland" type="button" data-tree-decoration data-decoration-type="garland" data-decoration-color="#82cde0" data-decoration-name="Blue lights garland" aria-label="Add a blue lights garland"><span class="tree-studio__swatch" aria-hidden="true">〰</span><span>Blue lights</span></button>
+              <button class="tree-studio__option tree-studio__option--garland" type="button" data-tree-decoration data-decoration-type="garland" data-decoration-color="#f6d57b" data-decoration-multicolor="true" data-decoration-name="Rainbow lights garland" aria-label="Add a multicolour lights garland"><span class="tree-studio__swatch" aria-hidden="true">〰</span><span>Rainbow</span></button>
+            </div>
+            <div class="tree-studio__toolbar">
+              <p class="tree-studio__status" data-tree-status role="status" aria-live="polite">Choose an ornament, then tap a branch to place it.</p>
+              <button class="tree-studio__clear" type="button" data-tree-clear>Start over</button>
+            </div>
+          </div>
+        </section>
+
         <a class="next-page-link next-page-link--back" href="index.html"><span aria-hidden="true">←</span><span>Back to the beginning</span></a>
       </main>
 
