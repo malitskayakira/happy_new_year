@@ -299,7 +299,6 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .year-wishes__heading { text-align: center; }
 .year-wishes__heading .eyebrow { justify-content: center; }
 .year-wishes__heading h2 { margin: 0; color: #fff0d0; font-family: var(--font-display); font-size: clamp(30px, 5vw, 48px); font-weight: 500; line-height: 1.18; text-shadow: 0 2px 3px rgb(0 0 0 / 28%), 0 0 22px rgb(255 209 128 / 22%); }
-.year-wishes__heading h2 span { color: #ffe2a0; text-shadow: 0 0 12px rgb(255 222 153 / 86%), 0 0 28px rgb(255 184 96 / 62%); }
 .year-wishes__star { display: block; width: clamp(42px, 5vw, 58px); height: auto; margin: 13px auto 8px; overflow: visible; fill: #ffe2a0; stroke: #fff7da; stroke-width: 2; filter: drop-shadow(0 0 7px rgb(255 222 153 / 88%)) drop-shadow(0 0 17px rgb(255 184 96 / 72%)); transform-origin: center; animation: year-wishes-star-twinkle 2.8s ease-in-out infinite; }
 .year-wishes__heading > p:last-child { margin: 13px 0 0; color: #c8d1d1; font-size: 14px; }
 .year-wishes__grid { display: grid; width: min(100%, 700px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(9px, 2vw, 18px); margin: 35px auto 0; padding: 0; list-style: none; }
@@ -339,7 +338,7 @@ h1 span { color: var(--color-gold); font-style: italic; }
 .year-wishes__letter-label { position: relative; margin: 0 0 10px; color: #a15950; font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
 .year-wishes__letter h2 { position: relative; margin: 0; color: #6f2436; font-family: var(--font-display); font-size: clamp(26px, 6vw, 36px); font-weight: 500; }
 .year-wishes__letter-text { position: relative; max-width: 320px; margin: 19px 0 0; color: #49352f; font-family: var(--font-display); font-size: clamp(18px, 4vw, 23px); line-height: 1.55; }
-.year-wishes__letter-star { position: relative; margin-top: 22px; color: #ae764a; font-size: 22px; text-shadow: 0 0 12px rgb(255 205 119 / 74%); }
+.year-wishes__letter-tree { position: relative; display: block; width: 24px; height: 30px; margin-top: 22px; overflow: visible; color: #c99b68; filter: drop-shadow(0 0 8px rgb(255 205 119 / 74%)); }
 @keyframes year-wishes-star-twinkle { 0%, 100% { opacity: .78; transform: rotate(-5deg) scale(.92); } 50% { opacity: 1; transform: rotate(5deg) scale(1.08); } }
 @keyframes year-wish-open { from { opacity: 0; transform: translateY(15px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .next-page-link { display: flex; align-items: center; justify-content: space-between; align-self: flex-end; gap: 22px; margin-top: 47px; color: #c1cbc2; font-size: 12px; text-decoration: none; }
@@ -738,6 +737,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
   .gift__letter-arrow { font-size: 42px; }
   .gift__letter-icon { font-size: 50px; }
   .gift__lottery { width: 64%; margin-bottom: 32%; padding: 10px; }
+  .gift__lottery--music-revealed { width: 100%; margin-bottom: 16px; transform: none; }
   .gift__lottery-attempts { gap: 6px; }
   .gift__lottery-attempt { min-height: 62px; padding: 6px 4px; font-size: 12px; }
   .gift__gum-bag { width: clamp(145px, 48vw, 190px); }
@@ -846,7 +846,7 @@ body[data-page='magic'] .snowfall::after { opacity: .1; background-image: radial
 @media (max-width: 760px) {
   .tree-studio { margin-top: 48px; padding-top: 34px; }
   .tree-studio__heading > p:last-child { font-size: 12px; }
-  .tree-studio__scene { width: min(100%, 440px); margin-top: 19px; }
+  .tree-studio__scene { width: min(100%, 440px); aspect-ratio: 12 / 13; flex: 0 0 auto; margin-top: 19px; }
   .tree-studio__options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .tree-studio__option { min-height: 66px; font-size: 9px; }
   .tree-studio__toolbar { align-items: flex-start; }
